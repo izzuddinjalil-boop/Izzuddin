@@ -1,5 +1,5 @@
 // Naval Strike 50 — keeps the game on the phone so it plays with no internet.
-const CACHE = "navalstrike-v1";
+const CACHE = "navalstrike-v2";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

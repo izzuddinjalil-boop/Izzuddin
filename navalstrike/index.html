@@ -6,6 +6,16 @@
 <title>Naval Strike 50</title>
 <meta name="description" content="Naval Strike 50 — sink the enemy fleet across 50 levels. Plays offline.">
 <meta name="theme-color" content="#0b3d4a">
+<!-- link preview on Threads, Facebook, Instagram, WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naval Strike 50">
+<meta property="og:description" content="Sink the enemy fleet across 50 levels. Free to play on your phone, even offline.">
+<meta property="og:url" content="https://izzuddinjalil-boop.github.io/Izzuddin/navalstrike/">
+<meta property="og:image" content="https://izzuddinjalil-boop.github.io/Izzuddin/navalstrike/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Naval Strike 50 — a sea grid with hits and misses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -67,12 +77,16 @@ button{font:inherit;cursor:pointer}
 .cell.sunk{background:#2a3439}
 .cell.sunk::after{background:#ff7a5c}
 .cell.last{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
-.fleet{display:flex;flex-wrap:nowrap;gap:6px;justify-content:safe center;margin:8px 0 12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.fleet::-webkit-scrollbar{display:none}.pip{flex:none}
+.fleet{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 12px}
+.pip{flex:none}
+.tip{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:22px}
+.tipnote{color:var(--muted);font-size:14px;text-align:center;margin:8px 0 0}
+.card .tiplink{display:block;margin-top:14px;color:#0f5566;font-weight:700;font-size:15px}
 .side{display:flex;flex-direction:column;align-items:stretch}
 .side .label{width:max(var(--bw,300px),180px);white-space:nowrap;max-width:100%;align-self:center}
 .sizer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--muted);font-size:14px;flex-wrap:wrap}
 .sizer .btn{min-height:44px;min-width:48px;padding:0 12px;font-size:18px}
+#play .sizer.inbar{margin:0;flex-wrap:nowrap;gap:6px}.sizer.inbar>span{display:none}
 .sizer #zoomFit{font-size:14px}
 @media (orientation:landscape) and (min-width:640px){
   .wrap.wide{max-width:1100px}
@@ -128,6 +142,8 @@ button{font:inherit;cursor:pointer}
   </div>
   <p class="sub">Sink the enemy fleet before it sinks yours. Win a level to unlock the next one.</p>
   <div class="levels" id="levels"></div>
+  <a class="btn tip hidden" id="tipBtn" target="_blank" rel="noopener">☕ Enjoying it? Leave a tip</a>
+  <p class="tipnote hidden" id="tipNote">The game is free. Tips help me make more.</p>
   <button class="reset" id="resetBtn">Reset progress</button>
 </section>
 
@@ -171,6 +187,7 @@ button{font:inherit;cursor:pointer}
       <button class="btn ghost" id="mRetry">Play again</button>
       <button class="btn" id="mNext">Next level</button>
     </div>
+    <a class="tiplink hidden" id="mTip" target="_blank" rel="noopener">☕ Enjoying the game? Leave a tip</a>
   </div>
 </div>
 
@@ -178,6 +195,12 @@ button{font:inherit;cursor:pointer}
 
 <script>
 {
+/* ---------- YOUR TIP LINK ----------
+   Paste your tip page link between the quotes, for example
+   "https://ko-fi.com/yourname"  or  "https://paypal.me/yourname".
+   Leave it empty ("") and the tip buttons stay hidden. */
+const TIP_URL = "";
+
 /* ---------- level design ---------- */
 const TOTAL = 50;
 function levelSpec(L){
@@ -440,6 +463,7 @@ function finish(won){
     ? `${G.shots} shots, ${Math.round(acc*100)}% accuracy.` + (G.L===TOTAL?" You beat all 50 levels!":" Fewer misses earn more stars.")
     : `The ${AI_NAME[G.ai]} wins this time. You hit ${G.hits} of ${G.shots} shots.`;
   $("mNext").classList.toggle("hidden", !won || G.L===TOTAL);
+  $("mTip").classList.toggle("hidden", !won || !TIP_URL);
   setStatus(won?"Enemy fleet destroyed!":"Your fleet is gone.", won?"you":"foe");
   $("modal").classList.remove("hidden");
 }
@@ -454,6 +478,11 @@ function fit(){
   const W = $("play").clientWidth;
   const land = matchMedia("(orientation:landscape) and (min-width:640px)").matches;
   wrap.classList.toggle("wide", land);
+  // sideways phone: put the board-size buttons in the top bar so they never fall off the screen
+  const sz = $("sizer"), btns = document.querySelector("#play .bar .btns");
+  if(land && sz.parentNode !== btns) btns.prepend(sz);
+  else if(!land && sz.parentNode === btns) $("arena").after(sz);
+  sz.classList.toggle("inbar", land);
   const h = el => el && !el.classList.contains("hidden") ? el.getBoundingClientRect().height : 0;
   const style = getComputedStyle(wrap);
   const pad = parseFloat(style.paddingTop) + 12;
@@ -461,16 +490,20 @@ function fit(){
   const lab = h(document.querySelector("#foeSide .label")) + h($("foeFleet")) + 22;
   const extra = h($("setupCtl")) + h($("sizer")) + 18;
   let foe, you;
+  const battle = !!(G && G.started);
+  let minFoe = 200, minYou = 180;
   if(land){
     const avail = vh - pad - top - lab - extra;
     foe = Math.min(W*0.56, avail);
     you = Math.min(W*0.42, avail);
   } else {
+    // placing ships: your board gets more room. In battle: the enemy board (the one you tap) gets it.
     const avail = vh - pad - top - lab*2 - extra;
-    foe = Math.min(W, avail*0.54);
-    you = Math.min(W, avail*0.46);
+    if(battle){ minYou = 130; } else { minFoe = 140; }
+    you = Math.max(minYou, Math.min(W, avail*(battle?0.36:0.58)));
+    foe = Math.min(W, avail - you);
   }
-  foe = Math.max(200, foe) * zoom; you = Math.max(180, you) * zoom;
+  foe = Math.max(minFoe, foe) * zoom; you = Math.max(minYou, you) * zoom;
   foe = Math.min(foe, W); you = Math.min(you, W);
   $("foeBoard").style.width = foe+"px"; $("youBoard").style.width = you+"px";
   $("foeSide").style.setProperty("--bw", foe+"px"); $("youSide").style.setProperty("--bw", you+"px");
@@ -520,6 +553,7 @@ $("resetBtn").addEventListener("click", ()=>{
 const sb=$("soundBtn"); const paintSb=()=>{ sb.textContent = soundOn?"Sound on":"Sound off"; };
 sb.addEventListener("click", ()=>{ soundOn=!soundOn; try{ localStorage.setItem("bs50snd", soundOn?"on":"off"); }catch(e){} paintSb(); if(soundOn) audio(); });
 paintSb();
+if(TIP_URL){ for(const id of ["tipBtn","mTip"]) $(id).href = TIP_URL; $("tipBtn").classList.remove("hidden"); $("tipNote").classList.remove("hidden"); }
 for(const ev of ["pointerdown","touchend","click"]) document.addEventListener(ev, ()=>audio(), {passive:true});
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && ac) ac.resume().catch(()=>{}); });
 drawMenu();

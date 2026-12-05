@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World History: From Before Christ to Today</title>
+<meta name="description" content="A timeline of world history from the first humans, through the ancient world before Christ, to today. Works offline on Android, iPhone and computer.">
+<meta property="og:title" content="World History: From Before Christ to Today">
+<meta property="og:description" content="Over 200 key events from the first humans to today. Free, offline, installable.">
+<meta property="og:image" content="https://izzuddinjalil-boop.github.io/Izzuddin/worldhistory/icon-512.png">
+<meta name="theme-color" content="#2b1d14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="World History">
+<style>
+:root{--paper:#f6efe2;--paper2:#ece1cc;--ink:#2b1d14;--ink2:#5a4636;--muted:#7d6a58;--rule:#d8c7aa;--gold:#b5862b;--red:#9e2f22;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;text-wrap:balance}
+a{color:var(--red)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+header.hero{background:var(--ink);color:var(--paper);padding:48px 0 36px;border-bottom:6px solid var(--gold)}
+.kicker{font:700 13px var(--sans);letter-spacing:3px;text-transform:uppercase;color:#e2c27d}
+.hero h1{font-size:clamp(36px,7vw,64px);margin:10px 0 12px}
+.hero p{max-width:40em;color:#e9dcc6;margin:0 0 20px;font-size:18px}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;font:700 16px var(--sans);border:none;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b1{background:var(--gold);color:var(--ink)}.b2{background:transparent;color:var(--paper);border:2px solid #8a735b}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:26px;font-size:14px;color:#cdbba0}
+.stats b{display:block;font:700 26px var(--serif);color:var(--paper)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,239,226,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);padding:10px 0}
+.tools{display:flex;gap:8px}
+.tools input{flex:1 1 0;min-height:46px;border:2px solid var(--rule);border-radius:10px;padding:8px 14px;font:16px var(--sans);background:#fffdf8;color:var(--ink)}
+.tools select{flex:0 0 auto;max-width:42%;min-height:46px;border:2px solid var(--rule);border-radius:10px;padding:8px 10px;font:16px var(--sans);background:#fffdf8;color:var(--ink)}
+.eras{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scrollbar-width:thin}
+.eras a{flex:none;font:600 14px var(--sans);text-decoration:none;color:var(--ink2);background:var(--paper2);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.eras a:hover{background:var(--rule)}
+.count{font-size:14px;color:var(--muted);margin-top:6px;min-height:1.2em}
+section.era{padding:34px 0 10px}
+.era-h{border-left:6px solid var(--gold);padding-left:14px;margin-bottom:18px}
+.era-h small{display:block;font:700 13px var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.era-h h2{font-size:clamp(26px,4vw,36px);margin:4px 0 6px}
+.era-h p{margin:0;color:var(--ink2);max-width:46em}
+ol.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--rule)}
+ol.tl li{position:relative;margin:0 0 14px;padding:12px 16px;background:#fffdf8;border:1px solid var(--rule);border-radius:12px}
+ol.tl li::before{content:"";position:absolute;left:-30px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
+.yr{font:700 15px var(--serif);color:var(--red)}
+.rg{display:inline-block;font:700 11px var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+ol.tl h3{font-size:19px;margin:3px 0 4px}
+ol.tl p{margin:0;color:var(--ink2);font-size:16px}
+mark{background:#f3d98f;color:inherit;border-radius:3px}
+.empty{display:none;text-align:center;padding:40px 0;color:var(--muted)}
+.install{background:var(--paper2);border-top:1px solid var(--rule);padding:40px 0;margin-top:30px}
+.install h2{font-size:30px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.card{background:#fffdf8;border:1px solid var(--rule);border-radius:14px;padding:16px}
+.card b{display:block;font:700 19px var(--serif);margin-bottom:6px}
+.card i{font-style:normal;font-weight:700;color:var(--ink)}
+.card ol{margin:0;padding-left:20px;color:var(--ink2)}
+.iab{display:none;background:#fff3bf;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 50px}
+.top{position:fixed;right:16px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--paper);border:none;font-size:22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">A timeline of humankind</div>
+  <h1>World History: From Before Christ to Today</h1>
+  <p>From the first humans in Africa, through the empires of the ancient world, the rise of Islam, the age of empires and revolutions, two world wars, to the world we live in today. Search, filter by region, or scroll through time.</p>
+  <div class="row">
+    <a class="btn b1" href="#install">Install on your phone</a>
+    <a class="btn b2" href="#prehistory">Start reading</a>
+  </div>
+  <div class="stats"><div><b id="nEv">200+</b>key events</div><div><b>9</b>eras</div><div><b>300,000</b>years</div><div><b>Free</b>works offline</div></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search: Melaka, Ottoman…" aria-label="Search events" autocomplete="off">
+    <select id="rg" aria-label="Filter by region"><option value="">All regions</option></select>
+  </div>
+  <nav class="eras" id="eraNav" aria-label="Jump to era"></nav>
+  <div class="count" id="count" aria-live="polite"></div>
+</div></div>
+
+<main class="wrap" id="main"></main>
+<p class="empty wrap" id="empty">No events match your search. Try another word or choose <b>All regions</b>.</p>
+
+<section class="install" id="install"><div class="wrap">
+  <div class="iab" id="iab"><b>Opened from Facebook, Instagram, TikTok, X or YouTube?</b><br>These apps cannot install websites. Tap <b>⋯</b> or <b>⋮</b> at the top, choose <b>Open in browser</b> (Chrome or Safari), then follow the steps below.</div>
+  <h2>Install it like an app</h2>
+  <p>Once installed, World History opens from an icon on your screen and works without internet.</p>
+  <div class="grid">
+    <div class="card"><b>🤖 Android</b><ol><li>Open this page in <i>Chrome</i>.</li><li>Tap <i>Install</i> below, or tap <i>⋮</i> at the top and choose <i>Install app</i> / <i>Add to Home screen</i>.</li><li>The <i>World History</i> icon appears on your phone.</li></ol><p><button class="btn b1" id="installBtn" type="button" hidden>Install</button></p></div>
+    <div class="card"><b>🍎 iPhone / iPad</b><ol><li>Open this page in <i>Safari</i>.</li><li>Tap the <i>Share</i> button ⬆️ at the bottom.</li><li>Choose <i>Add to Home Screen</i>, then <i>Add</i>.</li><li>The <i>World History</i> icon appears on your screen.</li></ol></div>
+    <div class="card"><b>💻 Computer</b><ol><li>In Chrome or Edge, click the <i>Install</i> icon ⊕ at the right of the address bar.</li><li>Or download the page as one file and open it any time, even offline.</li></ol><p><a class="btn b1" href="index.html" download="World-History.html">Download file</a></p></div>
+  </div>
+</div></section>
+
+<footer>World History: From Before Christ to Today · by Izzuddin Jalil · Dates marked “c.” are approximate. Many early dates are estimates that historians still debate.</footer>
+<button class="top" id="top" type="button" aria-label="Back to top">↑</button>
+
+<script>
+const REG = {AF:'Africa',AM:'Americas',AS:'Asia',EU:'Europe',ME:'Middle East',SEA:'Southeast Asia',GL:'Global'};
+
+const ERAS = [
+ {id:'prehistory', name:'Prehistory', span:'to 3500 BC', to:-3501,
+  text:'Modern humans appear in Africa and spread across every continent. People live by hunting and gathering, make art, and finally learn to farm, settling in the first villages.'},
+ {id:'ancient', name:'The First Civilizations', span:'3500 – 800 BC', to:-801,
+  text:'Cities, writing, kings and law codes appear along great rivers: the Tigris and Euphrates, the Nile, the Indus and the Yellow River.'},
+ {id:'classical', name:'The Classical World', span:'800 BC – AD 500', to:500,
+  text:'Great empires and ideas: Persia, Greece, Rome, the Maurya and Han empires. Philosophies and faiths that still shape billions of lives take root.'},
+ {id:'medieval', name:'The Middle Ages and the Rise of Islam', span:'500 – 1450', to:1452,
+  text:'Islam spreads from Arabia to Spain and Asia, and Baghdad becomes a centre of learning. The Tang and Song lead China, the Mongols build the largest land empire, and Srivijaya, Majapahit and Melaka rule the seas of Southeast Asia.'},
+ {id:'early-modern', name:'The Early Modern World', span:'1450 – 1750', to:1759,
+  text:'Ocean voyages link the whole world. The Ottoman, Safavid and Mughal empires flourish, Europeans build sea empires, and printing and science change how people think.'},
+ {id:'revolutions', name:'Revolutions and Empires', span:'1750 – 1914', to:1913,
+  text:'Machines and factories transform work. Revolutions in America, France and Haiti spread new ideas of rights, while European powers colonise much of Africa and Asia, including the Malay states.'},
+ {id:'world-wars', name:'The World Wars', span:'1914 – 1945', to:1945,
+  text:'Two world wars, a global pandemic and a great depression. Empires fall and tens of millions die.'},
+ {id:'cold-war', name:'The Cold War and Independence', span:'1945 – 1991', to:1991,
+  text:'The United States and the Soviet Union compete for influence. Dozens of nations win independence, including Malaya in 1957, and humans walk on the Moon.'},
+ {id:'today', name:'The World Today', span:'1991 – today', to:9999,
+  text:'The internet, globalisation, new conflicts, a pandemic, climate change and artificial intelligence shape our times.'}
+];
+
+// [year (negative = BC), approximate, region, title, description]
+const EV = [
+ [-300000,1,'AF','Modern humans appear','The oldest known fossils of Homo sapiens, found at Jebel Irhoud in Morocco, date to about 300,000 years ago.'],
+ [-60000,1,'GL','Humans spread out of Africa','Groups of modern humans leave Africa and, over tens of thousands of years, settle Asia, Australia and Europe.'],
+ [-45000,1,'SEA','Cave paintings in Sulawesi','A painting of a wild pig in a cave in Sulawesi, Indonesia, is among the oldest known figurative artworks in the world.'],
+ [-14000,1,'AM','People reach the Americas','By this time humans have crossed from Asia into the Americas, probably over a land bridge and along the Pacific coast.'],
+ [-9500,1,'ME','Göbekli Tepe is built','Huge carved stone pillars are raised in what is now Türkiye, thousands of years before the pyramids.'],
+ [-9000,1,'ME','Farming begins','In the Fertile Crescent people begin growing wheat and barley and keeping animals. Farming later starts on its own in China, the Americas and elsewhere.'],
+ [-7000,1,'AS','Rice farming in China','Farmers along the Yangtze River grow rice, the crop that will feed much of Asia.'],
+ [-7000,1,'ME','Çatalhöyük','One of the world’s first large towns grows in Anatolia, home to thousands of people.'],
+
+ [-3200,1,'ME','Writing is invented','The Sumerians of Mesopotamia develop cuneiform, one of the earliest writing systems, pressed into clay tablets.'],
+ [-3100,1,'AF','Egypt is united','Upper and Lower Egypt are joined under one king, beginning about 3,000 years of pharaohs.'],
+ [-2600,1,'AS','Cities of the Indus Valley','Harappa and Mohenjo-daro in today’s Pakistan have planned streets, drains and public baths.'],
+ [-2560,1,'AF','The Great Pyramid of Giza','Built for the pharaoh Khufu, it remains the tallest human-made structure for nearly 4,000 years.'],
+ [-2334,1,'ME','Sargon of Akkad','Sargon conquers the Sumerian cities and creates what is often called the first empire.'],
+ [-1754,1,'ME','Code of Hammurabi','The king of Babylon sets down nearly 300 laws on a stone pillar, one of the oldest written law codes.'],
+ [-1600,1,'AS','Shang dynasty in China','The first Chinese dynasty with written records, inscribed on oracle bones.'],
+ [-1274,1,'ME','Battle of Kadesh','Egypt and the Hittites fight one of the largest chariot battles; later they sign one of the earliest known peace treaties.'],
+ [-1200,1,'AM','The Olmec','The Olmec of Mexico build ceremonial centres and carve giant stone heads, the first major civilisation of Mesoamerica.'],
+ [-1177,1,'ME','Bronze Age collapse','Around this time many kingdoms of the eastern Mediterranean collapse within a few decades.'],
+ [-1046,0,'AS','Zhou dynasty','The Zhou overthrow the Shang and rule China for about 800 years, the longest dynasty in its history.'],
+
+ [-776,0,'EU','First Olympic Games','According to tradition, the first recorded Olympic Games are held at Olympia in Greece.'],
+ [-753,0,'EU','Rome is founded','By legend, Romulus founds the city of Rome.'],
+ [-551,0,'AS','Confucius is born','His teachings on family, duty and good government shape China and East Asia for over 2,000 years.'],
+ [-550,1,'ME','The Persian Empire','Cyrus the Great founds the Achaemenid Empire, which becomes the largest the world had yet seen.'],
+ [-500,1,'AS','The Buddha teaches','Siddhartha Gautama teaches in northern India; Buddhism later spreads across Asia.'],
+ [-509,0,'EU','The Roman Republic','By tradition the Romans expel their last king and set up a republic.'],
+ [-507,0,'EU','Democracy in Athens','Cleisthenes’ reforms let Athenian citizens vote directly on laws.'],
+ [-490,0,'EU','Battle of Marathon','Athens defeats a Persian invasion force.'],
+ [-334,0,'EU','Alexander the Great','Alexander of Macedon begins his conquest of the Persian Empire, reaching Egypt and India before dying in Babylon in 323 BC.'],
+ [-321,1,'AS','The Maurya Empire','Chandragupta Maurya unites most of the Indian subcontinent.'],
+ [-261,1,'AS','Ashoka turns to peace','After the bloody Kalinga war, Emperor Ashoka embraces Buddhism and promotes non-violence.'],
+ [-221,0,'AS','China is unified','Qin Shi Huang becomes the first emperor of China, standardises writing and coins, and begins joining walls into the Great Wall.'],
+ [-218,0,'EU','Hannibal crosses the Alps','The Carthaginian general marches elephants over the Alps to attack Rome.'],
+ [-202,0,'AS','The Han dynasty','The Han rule China for four centuries; the Chinese still call themselves the Han people.'],
+ [-146,0,'EU','Rome destroys Carthage','Rome becomes the master of the western Mediterranean.'],
+ [-130,1,'AS','The Silk Road opens','Han envoy Zhang Qian’s journeys open trade routes linking China with Central Asia, Persia and Rome.'],
+ [-44,0,'EU','Julius Caesar is killed','Caesar is assassinated in Rome on the Ides of March.'],
+ [-27,0,'EU','The Roman Empire','Augustus becomes the first Roman emperor.'],
+ [30,1,'ME','Jesus (Isa) and the rise of Christianity','Jesus of Nazareth preaches in Judea. His followers spread Christianity across the Roman world. The BC/AD system counts years from his birth.'],
+ [79,0,'EU','Vesuvius buries Pompeii','The eruption preserves a Roman town under ash.'],
+ [100,1,'AF','The Kingdom of Aksum','Aksum in today’s Ethiopia and Eritrea becomes a great trading power.'],
+ [100,1,'SEA','The Kingdom of Funan','Funan, in today’s Cambodia and southern Vietnam, becomes an early trading kingdom linking India and China.'],
+ [105,0,'AS','Paper','Court official Cai Lun improves papermaking in China.'],
+ [220,0,'AS','End of the Han','China splits into the Three Kingdoms.'],
+ [250,1,'AM','Classic Maya civilisation','Maya cities such as Tikal build pyramids and develop writing, astronomy and the concept of zero.'],
+ [313,0,'EU','Edict of Milan','Emperor Constantine allows Christians to worship freely.'],
+ [320,1,'AS','The Gupta Empire','A golden age in India for mathematics, astronomy and the arts.'],
+ [330,0,'EU','Constantinople','Constantine makes the city, now Istanbul, the new capital of the empire.'],
+ [476,0,'EU','Fall of the Western Roman Empire','The last emperor in the west is deposed. The eastern (Byzantine) empire continues for nearly 1,000 years.'],
+
+ [537,0,'EU','Hagia Sophia','Emperor Justinian completes the great church in Constantinople.'],
+ [570,1,'ME','Birth of Prophet Muhammad ﷺ','The Prophet Muhammad is born in Mecca.'],
+ [610,0,'ME','The first revelation','The Prophet Muhammad receives the first revelation of the Qur’an in the Cave of Hira.'],
+ [618,0,'AS','The Tang dynasty','China enters a golden age of poetry, trade and cosmopolitan cities.'],
+ [622,0,'ME','The Hijrah','The Prophet and his followers migrate from Mecca to Medina. This marks year 1 of the Islamic calendar.'],
+ [632,0,'ME','The Rashidun Caliphate','The Prophet passes away; Abu Bakr becomes the first caliph.'],
+ [636,0,'ME','Battle of Yarmouk','Muslim armies defeat the Byzantines and soon take Syria, Jerusalem and Egypt.'],
+ [651,0,'ME','End of the Sasanian Empire','The Persian empire falls, and Persia gradually becomes part of the Muslim world.'],
+ [661,0,'ME','The Umayyad Caliphate','The Umayyads rule from Damascus, building the Dome of the Rock in Jerusalem.'],
+ [682,0,'SEA','Srivijaya','The Kedukan Bukit inscription near Palembang is the earliest record of Srivijaya, which comes to control the Straits of Melaka.'],
+ [711,0,'EU','Muslims enter Spain','Tariq ibn Ziyad crosses into Iberia. Al-Andalus becomes a centre of learning for nearly 800 years.'],
+ [732,0,'EU','Battle of Tours','Frankish forces halt the Umayyad advance into France.'],
+ [750,0,'ME','The Abbasid Caliphate','The Abbasids take power and soon found Baghdad (762) as their capital.'],
+ [793,0,'EU','The Viking Age','Viking raiders attack Lindisfarne in England; Norse sailors later reach North America.'],
+ [800,0,'EU','Charlemagne crowned emperor','The Frankish king is crowned in Rome, uniting much of western Europe.'],
+ [800,1,'SEA','Borobudur','The great Buddhist monument is built in central Java.'],
+ [802,0,'SEA','The Khmer Empire','Jayavarman II founds the empire that will later build Angkor.'],
+ [830,1,'ME','The House of Wisdom','Under Caliph al-Ma’mun, Baghdad’s scholars translate Greek and Indian works. Al-Khwarizmi’s book gives us the word algebra.'],
+ [960,0,'AS','The Song dynasty','China invents movable type and gunpowder weapons and uses paper money.'],
+ [970,1,'AF','Al-Azhar in Cairo','The Fatimids found al-Azhar, one of the oldest universities still operating.'],
+ [1037,0,'ME','Ibn Sina','The great physician and philosopher dies. His Canon of Medicine is used in Europe for 600 years.'],
+ [1054,0,'EU','The Great Schism','Christianity splits into the Catholic Church and the Eastern Orthodox Church.'],
+ [1066,0,'EU','Norman conquest of England','William of Normandy wins the Battle of Hastings.'],
+ [1099,0,'ME','The First Crusade','European crusaders capture Jerusalem.'],
+ [1111,0,'ME','Al-Ghazali','The great theologian and Sufi, author of Ihya Ulum al-Din, passes away.'],
+ [1150,1,'SEA','Angkor Wat','Built under Suryavarman II, it becomes the largest religious monument in the world.'],
+ [1187,0,'ME','Salahuddin retakes Jerusalem','Salahuddin al-Ayyubi defeats the crusaders at Hattin and recovers Jerusalem.'],
+ [1206,0,'AS','Genghis Khan','Temujin unites the Mongol tribes; the Mongol Empire becomes the largest land empire in history.'],
+ [1215,0,'EU','Magna Carta','English barons force King John to accept limits on royal power.'],
+ [1235,1,'AF','The Mali Empire','Sundiata Keita founds the empire of Mali in West Africa.'],
+ [1240,0,'ME','Ibn Arabi','The great Sufi master, author of al-Futuhat al-Makkiyya and Fusus al-Hikam, passes away in Damascus.'],
+ [1258,0,'ME','The Mongols sack Baghdad','The Abbasid capital is destroyed and its libraries lost.'],
+ [1271,0,'AS','Marco Polo','The Venetian sets out on his journey to the court of Kublai Khan.'],
+ [1273,0,'ME','Rumi','The poet Jalaluddin Rumi, author of the Masnavi, passes away in Konya.'],
+ [1293,0,'SEA','Majapahit','The Majapahit kingdom is founded in eastern Java and becomes a great sea power.'],
+ [1299,1,'ME','The Ottoman state','Osman I founds a small state in Anatolia that grows into a world empire.'],
+ [1303,0,'SEA','Terengganu Inscription Stone','The stone, dated 702 AH (1303), is the oldest known Jawi writing in Malaysia and records Islamic law.'],
+ [1324,0,'AF','Mansa Musa’s pilgrimage','The ruler of Mali travels to Mecca with so much gold that he affects prices in Cairo.'],
+ [1325,0,'AF','Ibn Battuta','The Moroccan traveller begins nearly 30 years of journeys across Africa, Asia and Europe.'],
+ [1325,1,'AM','Tenochtitlan','The Aztecs found their capital on a lake island, where Mexico City stands today.'],
+ [1347,0,'GL','The Black Death','Plague kills perhaps a third of Europe’s people and many in the Middle East and Asia.'],
+ [1368,0,'AS','The Ming dynasty','The Ming drive out the Mongols and later build the Forbidden City.'],
+ [1400,1,'SEA','The Melaka Sultanate','Parameswara founds Melaka, which embraces Islam and becomes the greatest port of Southeast Asia.'],
+ [1405,0,'AS','Zheng He’s voyages','Admiral Zheng He leads seven great fleets to Southeast Asia, India, Arabia and Africa, visiting Melaka.'],
+ [1438,1,'AM','The Inca Empire','Pachacuti begins expanding the Inca state, which becomes the largest empire in the Americas.'],
+ [1440,1,'EU','The printing press','Johannes Gutenberg develops movable-type printing in Europe.'],
+ [1453,0,'EU','Constantinople falls','Sultan Mehmed II conquers the city, ending the Byzantine Empire.'],
+
+ [1492,0,'AM','Columbus reaches the Americas','His voyage begins lasting contact between Europe and the Americas.'],
+ [1492,0,'EU','Fall of Granada','The last Muslim kingdom in Spain falls, ending al-Andalus.'],
+ [1498,0,'AS','Vasco da Gama reaches India','The first sea voyage from Europe to India around Africa.'],
+ [1500,1,'GL','The Atlantic slave trade','Over the next three and a half centuries, about 12.5 million Africans are forced onto ships to the Americas.'],
+ [1511,0,'SEA','The Portuguese capture Melaka','Afonso de Albuquerque takes Melaka. The sultan’s family later founds the Johor and Perak sultanates.'],
+ [1517,0,'EU','The Reformation','Martin Luther’s 95 Theses split Western Christianity into Catholic and Protestant churches.'],
+ [1517,0,'ME','Ottomans take Egypt','The Ottomans defeat the Mamluks; the empire now guards Mecca and Medina.'],
+ [1521,0,'AM','Fall of Tenochtitlan','Spanish forces under Hernán Cortés and their local allies conquer the Aztec capital.'],
+ [1522,0,'GL','First voyage around the world','The expedition begun by Magellan returns to Spain under Elcano.'],
+ [1526,0,'AS','The Mughal Empire','Babur wins the Battle of Panipat and founds the Mughal Empire in India.'],
+ [1529,0,'EU','Suleiman the Magnificent','Ottoman forces besiege Vienna at the height of Ottoman power.'],
+ [1543,0,'EU','Copernicus','He argues that the Earth goes around the Sun.'],
+ [1600,0,'AS','The East India Companies','The English (1600) and Dutch (1602) East India Companies are founded to trade in Asia.'],
+ [1603,0,'AS','The Tokugawa shogunate','Japan enters over 250 years of peace and isolation.'],
+ [1632,0,'AS','The Taj Mahal','Emperor Shah Jahan begins building the tomb for his wife Mumtaz Mahal.'],
+ [1641,0,'SEA','The Dutch take Melaka','The Dutch East India Company captures Melaka from the Portuguese.'],
+ [1644,0,'AS','The Qing dynasty','The Manchus take Beijing and rule China until 1912.'],
+ [1648,0,'EU','Peace of Westphalia','The treaties end the Thirty Years’ War and shape the idea of sovereign states.'],
+ [1683,0,'EU','Siege of Vienna','The Ottoman defeat at Vienna marks the start of their slow retreat from Europe.'],
+ [1687,0,'EU','Newton’s laws','Isaac Newton publishes the laws of motion and gravity.'],
+
+ [1760,1,'EU','The Industrial Revolution','Steam engines and factories in Britain begin to change how the world works and lives.'],
+ [1776,0,'AM','American independence','Thirteen British colonies declare independence as the United States.'],
+ [1786,0,'SEA','Penang','Francis Light occupies Penang Island for the British East India Company.'],
+ [1789,0,'EU','The French Revolution','The monarchy is overthrown and ideas of liberty and equality spread.'],
+ [1804,0,'AM','Haiti becomes free','After a revolution of enslaved people, Haiti becomes the first Black republic.'],
+ [1815,0,'EU','Battle of Waterloo','Napoleon is finally defeated.'],
+ [1819,0,'SEA','Singapore','Stamford Raffles sets up a British trading post in Singapore.'],
+ [1824,0,'SEA','Anglo-Dutch Treaty','Britain and the Netherlands divide the Malay world, the basis of today’s border between Malaysia and Indonesia.'],
+ [1825,1,'AM','Latin American independence','Led by Simón Bolívar, José de San Martín and others, most of Spanish America becomes independent.'],
+ [1833,0,'GL','Slavery abolished in the British Empire','Parliament passes the Slavery Abolition Act.'],
+ [1839,0,'AS','The Opium Wars','Britain goes to war with China over the opium trade and takes Hong Kong.'],
+ [1857,0,'AS','The Indian Rebellion','After the uprising, the British Crown takes direct rule of India (1858).'],
+ [1859,0,'EU','Darwin’s Origin of Species','Charles Darwin publishes his theory of evolution by natural selection.'],
+ [1861,0,'AM','The American Civil War','The war ends with the abolition of slavery in the United States (1865).'],
+ [1868,0,'AS','The Meiji Restoration','Japan modernises rapidly and becomes an industrial power.'],
+ [1869,0,'AF','The Suez Canal','The canal opens, linking the Mediterranean and the Red Sea.'],
+ [1874,0,'SEA','Treaty of Pangkor','Perak accepts a British Resident, beginning British control over the Malay states.'],
+ [1876,0,'AM','The telephone','Alexander Graham Bell patents the telephone.'],
+ [1884,0,'AF','The Scramble for Africa','At the Berlin Conference European powers set rules for dividing Africa among themselves.'],
+ [1896,0,'SEA','Federated Malay States','Perak, Selangor, Negeri Sembilan and Pahang are joined under British administration, with Kuala Lumpur as capital.'],
+ [1903,0,'AM','The first aeroplane flight','The Wright brothers fly at Kitty Hawk.'],
+ [1905,0,'EU','Einstein','Albert Einstein publishes his theory of special relativity.'],
+ [1912,0,'AS','The Republic of China','The last emperor abdicates, ending over 2,000 years of imperial rule.'],
+
+ [1914,0,'EU','World War I begins','The assassination of Archduke Franz Ferdinand leads to a war that kills about 20 million people.'],
+ [1917,0,'EU','The Russian Revolution','The Bolsheviks seize power; the Soviet Union is formed in 1922.'],
+ [1918,0,'GL','War ends; flu pandemic','World War I ends in November. The influenza pandemic of 1918–1920 kills tens of millions.'],
+ [1923,0,'ME','The Republic of Turkey','The Ottoman Empire ends. The caliphate is abolished in 1924.'],
+ [1928,0,'EU','Penicillin','Alexander Fleming discovers the first antibiotic.'],
+ [1929,0,'GL','The Great Depression','The Wall Street Crash leads to a worldwide economic collapse.'],
+ [1933,0,'EU','Hitler takes power','The Nazis rule Germany.'],
+ [1939,0,'EU','World War II begins','Germany invades Poland. The war kills about 70–85 million people.'],
+ [1941,0,'SEA','Japan invades Malaya','On 8 December Japanese forces land at Kota Bharu, the same day as the attack on Pearl Harbor (7 December in Hawaii).'],
+ [1942,0,'SEA','The fall of Singapore','The British surrender Singapore on 15 February. The Japanese occupation of Malaya lasts until 1945.'],
+ [1942,1,'EU','The Holocaust','Nazi Germany murders about six million Jews and millions of others.'],
+ [1945,0,'GL','World War II ends','Atomic bombs destroy Hiroshima and Nagasaki; Japan surrenders. The United Nations is founded.'],
+ [1945,0,'SEA','Indonesia declares independence','Sukarno and Hatta proclaim independence on 17 August.'],
+
+ [1946,0,'SEA','The Malayan Union','Malay opposition to the Malayan Union leads to the founding of UMNO and, in 1948, the Federation of Malaya.'],
+ [1947,0,'AS','India and Pakistan','British India becomes independent and is partitioned, displacing millions.'],
+ [1948,0,'ME','Israel and the Nakba','The State of Israel is declared. About 700,000 Palestinians flee or are driven from their homes.'],
+ [1948,0,'GL','Universal Declaration of Human Rights','The UN adopts it on 10 December.'],
+ [1948,0,'SEA','The Malayan Emergency','A guerrilla war against communist insurgents lasts until 1960.'],
+ [1949,0,'AS','People’s Republic of China','Mao Zedong proclaims the PRC.'],
+ [1950,0,'AS','The Korean War','The war (1950–1953) leaves Korea divided.'],
+ [1955,0,'AS','Bandung Conference','Leaders of newly independent Asian and African nations meet in Indonesia.'],
+ [1957,0,'SEA','Merdeka!','The Federation of Malaya becomes independent on 31 August, with Tunku Abdul Rahman as first Prime Minister.'],
+ [1957,0,'GL','Sputnik','The Soviet Union launches the first satellite; the space race begins.'],
+ [1960,0,'AF','The Year of Africa','Seventeen African countries become independent.'],
+ [1962,0,'AM','The Cuban Missile Crisis','The world comes close to nuclear war.'],
+ [1963,0,'SEA','Malaysia is formed','Malaya, Singapore, Sabah and Sarawak form Malaysia on 16 September.'],
+ [1965,0,'SEA','Singapore separates','Singapore leaves Malaysia and becomes independent on 9 August.'],
+ [1967,0,'SEA','ASEAN is founded','Indonesia, Malaysia, the Philippines, Singapore and Thailand sign the Bangkok Declaration.'],
+ [1969,0,'GL','Humans on the Moon','Neil Armstrong and Buzz Aldrin walk on the Moon.'],
+ [1975,0,'SEA','The Vietnam War ends','Saigon falls; Vietnam is reunited under communist rule.'],
+ [1979,0,'ME','The Iranian Revolution','The Shah is overthrown and an Islamic Republic is founded. The Soviet Union invades Afghanistan the same year.'],
+ [1981,0,'SEA','Dr Mahathir becomes Prime Minister','He leads Malaysia for 22 years, through rapid industrialisation.'],
+ [1989,0,'EU','The Berlin Wall falls','Communist rule ends across Eastern Europe.'],
+ [1991,0,'GL','End of the Soviet Union','The USSR breaks up into 15 countries, ending the Cold War. The World Wide Web is opened to the public.'],
+
+ [1994,0,'AF','Mandela and Rwanda','Nelson Mandela becomes South Africa’s first Black president. In Rwanda, about 800,000 people are killed in genocide.'],
+ [1997,0,'SEA','The Asian financial crisis','Currencies collapse across Southeast and East Asia.'],
+ [2001,0,'AM','September 11 attacks','Attacks on the United States lead to wars in Afghanistan (2001) and Iraq (2003).'],
+ [2003,0,'GL','The human genome','Scientists complete the map of human DNA.'],
+ [2004,0,'SEA','Indian Ocean tsunami','On 26 December a huge earthquake and tsunami kill about 230,000 people, most in Aceh.'],
+ [2007,0,'GL','The smartphone age','The iPhone launches; smartphones soon put the internet in billions of pockets.'],
+ [2008,0,'GL','Global financial crisis','A banking crisis that began in the United States causes a worldwide recession.'],
+ [2011,0,'ME','The Arab Spring','Protests topple leaders in Tunisia, Egypt, Libya and Yemen; war breaks out in Syria.'],
+ [2015,0,'GL','Paris Climate Agreement','Nearly every country agrees to limit global warming.'],
+ [2018,0,'SEA','Malaysia’s first change of government','After 61 years of rule by the same coalition, Pakatan Harapan wins the general election and Dr Mahathir becomes Prime Minister again at 92.'],
+ [2020,0,'GL','The COVID-19 pandemic','A new coronavirus spreads worldwide, killing millions and closing borders, schools and businesses.'],
+ [2022,0,'EU','Russia invades Ukraine','The largest war in Europe since 1945 begins in February.'],
+ [2022,0,'GL','Eight billion people','The world’s population passes eight billion in November. The same month, ChatGPT brings AI chatbots to the public.'],
+ [2023,0,'ME','War in Gaza','After the Hamas-led attack on Israel on 7 October, Israel’s military campaign in Gaza causes a huge loss of life and a humanitarian crisis.'],
+ [2024,0,'GL','The hottest year on record','2024 becomes the first calendar year more than 1.5 °C warmer than before the industrial age.'],
+ [2025,0,'SEA','Timor-Leste joins ASEAN','On 26 October, at the ASEAN Summit in Kuala Lumpur under Malaysia’s chairmanship, Timor-Leste becomes ASEAN’s 11th member.'],
+];
+
+const fmt = ([y,c]) => (c ? 'c. ' : '') + (y < 0 ? Math.abs(y).toLocaleString('en-US') + ' BC' : (y < 1000 ? 'AD ' + y : String(y)));
+const esc = s => s.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+const main = document.getElementById('main'), q = document.getElementById('q'), rg = document.getElementById('rg');
+document.getElementById('nEv').textContent = EV.length;
+Object.entries(REG).forEach(([k,v]) => rg.add(new Option(v,k)));
+document.getElementById('eraNav').innerHTML = ERAS.map(e => `<a href="#${e.id}">${e.name}</a>`).join('');
+
+const sorted = EV.slice().sort((a,b) => a[0]-b[0]);
+function eraOf(y){ return ERAS.findIndex(e => y <= e.to); }
+
+function render(){
+  const term = q.value.trim().toLowerCase(), r = rg.value;
+  let shown = 0, html = '';
+  ERAS.forEach((e,i) => {
+    const items = sorted.filter(ev => eraOf(ev[0]) === i && (!r || ev[2] === r) &&
+      (!term || (ev[3] + ' ' + ev[4] + ' ' + REG[ev[2]] + ' ' + fmt(ev)).toLowerCase().includes(term)));
+    if (!items.length) return;
+    shown += items.length;
+    const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return s.replace(new RegExp(t,'gi'), m => `<mark>${m}</mark>`); };
+    html += `<section class="era" id="${e.id}"><div class="era-h"><small>${e.span}</small><h2>${e.name}</h2>${term||r ? '' : `<p>${e.text}</p>`}</div><ol class="tl">` +
+      items.map(ev => `<li><span class="yr">${fmt(ev)}</span><span class="rg">${REG[ev[2]]}</span><h3>${hl(ev[3])}</h3><p>${hl(ev[4])}</p></li>`).join('') + `</ol></section>`;
+  });
+  main.innerHTML = html;
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  document.getElementById('count').textContent = (term || r) ? `${shown} event${shown===1?'':'s'} found` : '';
+}
+q.addEventListener('input', render); rg.addEventListener('change', render);
+render();
+
+const topBtn = document.getElementById('top');
+addEventListener('scroll', () => { topBtn.style.display = scrollY > 800 ? 'block' : 'none'; }, {passive:true});
+topBtn.addEventListener('click', () => scrollTo({top:0}));
+
+const ua = navigator.userAgent || '';
+if (/Barcelona|Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance|trill|Twitter|YouTube|; wv\)/i.test(ua)) document.getElementById('iab').style.display = 'block';
+let deferred = null; const ib = document.getElementById('installBtn');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; ib.hidden = false; });
+ib.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; ib.hidden = true; });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>

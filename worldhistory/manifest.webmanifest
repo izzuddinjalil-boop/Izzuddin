@@ -1,0 +1,18 @@
+{
+  "name": "World History: From Before Christ to Today",
+  "short_name": "World History",
+  "description": "A timeline of world history from the first humans to today. Works offline.",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efe2",
+  "theme_color": "#2b1d14",
+  "categories": ["education", "books"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

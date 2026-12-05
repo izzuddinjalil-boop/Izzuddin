@@ -35,6 +35,9 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:b
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .b1{background:var(--sun);color:#1f2340}.b2{background:#fff;color:var(--pri)}
 .note{font-size:14px;color:#c5d0ff;margin-top:10px;min-height:1.4em}
+.iab{display:none;background:#fff3bf;color:#1f2340;border-radius:18px;padding:16px 18px;margin:0 0 16px;font-size:16px;line-height:1.5;text-align:left}
+.iab b{display:block;font-size:18px;margin-bottom:4px}
+.iab .btn{margin-top:10px;background:#3b5bdb;color:#fff}
 .phone{width:min(300px,100%);margin:0 auto;background:#1f2340;border-radius:36px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .scr{background:#fff8ec;border-radius:26px;padding:16px 14px;color:#1f2340;font-family:system-ui,sans-serif}
@@ -56,6 +59,7 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:b
     <h1>Jom Kira! Matematik Tahun 4</h1>
     <p>Permainan latihan Matematik ikut topik KSSR Tahun 4. Soalan baharu setiap kali main, dengan cara kira untuk setiap jawapan. Boleh dimain di telefon atau komputer, tanpa internet.</p>
     <div class="cta">
+      <div class="iab" id="iab"><b>Anda membuka halaman ini dalam aplikasi Threads / Facebook / Instagram.</b>Aplikasi ini tidak membenarkan muat turun. Buka halaman ini dalam <span id="iabname">Chrome</span> dahulu:<br>Tekan butang <b style="display:inline;font-size:inherit">⋯</b> di atas kanan, kemudian pilih <i>Buka dalam penyemak imbas</i> (<i>Open in external browser</i>).<br><a class="btn" id="iabbtn" href="#">Buka dalam Chrome</a></div>
       <button class="btn b1" id="dl">Muat turun percuma</button>
       <a class="btn b2" id="play" href="#" target="_blank" rel="noopener">Main sekarang</a>
     </div>
@@ -152,8 +156,24 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 16px 40p
   const bytes = Uint8Array.from(atob(GAME_B64), c => c.charCodeAt(0));
   const url = URL.createObjectURL(new Blob([bytes], {type:'text/html'}));
   const dl = document.getElementById('dl'), note = document.getElementById('dlnote'), play = document.getElementById('play');
-  play.href = url;
+  const FILE = 'JomKira-Matematik-Tahun4.html';
+  play.href = FILE;
+  const ua = navigator.userAgent || '';
+  const inApp = /Barcelona|Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|Line\/|TikTok|musical_ly/i.test(ua);
+  const ios = /iPhone|iPad|iPod/i.test(ua);
+  const iab = document.getElementById('iab');
+  if (inApp) {
+    iab.style.display = 'block';
+    const b = document.getElementById('iabbtn');
+    if (ios) { document.getElementById('iabname').textContent = 'Safari'; b.style.display = 'none'; }
+    else { b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; }
+  }
   dl.addEventListener('click', () => {
+    if (inApp) {
+      iab.scrollIntoView({behavior:'smooth', block:'center'});
+      note.textContent = 'Muat turun tidak dibenarkan dalam aplikasi ini. Buka dalam ' + (ios ? 'Safari' : 'Chrome') + ' dahulu, atau tekan "Main sekarang".';
+      return;
+    }
     try {
       const a = document.createElement('a');
       a.href = url; a.download = 'JomKira-Matematik-Tahun4.html';

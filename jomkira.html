@@ -171,6 +171,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 16px 40p
   const iab = document.getElementById('iab');
   if (inApp) {
     iab.style.display = 'block';
+    dl.style.display = 'none'; note.style.display = 'none';
     const b = document.getElementById('iabbtn');
     const app = /Barcelona|Threads/i.test(ua) ? 'Threads' : /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'Facebook' : 'Aplikasi ini';
     document.getElementById('iabapp').textContent = app;

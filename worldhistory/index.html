@@ -4,17 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>World History: From Before Christ to Today</title>
-<meta name="description" content="A timeline of world history from the first humans, through the ancient world before Christ, to today. Works offline on Android, iPhone and computer.">
+<meta name="description" content="A timeline of world history from the first humans, through the ancient world before Christ, to today.">
 <meta property="og:title" content="World History: From Before Christ to Today">
-<meta property="og:description" content="Over 200 key events from the first humans to today. Free, offline, installable.">
+<meta property="og:description" content="188 key events from the first humans to today.">
 <meta property="og:image" content="https://izzuddinjalil-boop.github.io/Izzuddin/worldhistory/icon-512.png">
 <meta name="theme-color" content="#2b1d14">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="World History">
 <style>
 :root{--paper:#f6efe2;--paper2:#ece1cc;--ink:#2b1d14;--ink2:#5a4636;--muted:#7d6a58;--rule:#d8c7aa;--gold:#b5862b;--red:#9e2f22;
   --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -56,14 +51,6 @@ ol.tl h3{font-size:19px;margin:3px 0 4px}
 ol.tl p{margin:0;color:var(--ink2);font-size:16px}
 mark{background:#f3d98f;color:inherit;border-radius:3px}
 .empty{display:none;text-align:center;padding:40px 0;color:var(--muted)}
-.install{background:var(--paper2);border-top:1px solid var(--rule);padding:40px 0;margin-top:30px}
-.install h2{font-size:30px;margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
-.card{background:#fffdf8;border:1px solid var(--rule);border-radius:14px;padding:16px}
-.card b{display:block;font:700 19px var(--serif);margin-bottom:6px}
-.card i{font-style:normal;font-weight:700;color:var(--ink)}
-.card ol{margin:0;padding-left:20px;color:var(--ink2)}
-.iab{display:none;background:#fff3bf;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px;color:var(--ink)}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 50px}
 .top{position:fixed;right:16px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--paper);border:none;font-size:22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -76,10 +63,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 50p
   <h1>World History: From Before Christ to Today</h1>
   <p>From the first humans in Africa, through the empires of the ancient world, the rise of Islam, the age of empires and revolutions, two world wars, to the world we live in today. Search, filter by region, or scroll through time.</p>
   <div class="row">
-    <a class="btn b1" href="#install">Install on your phone</a>
-    <a class="btn b2" href="#prehistory">Start reading</a>
+    <a class="btn b1" href="#prehistory">Start reading</a>
   </div>
-  <div class="stats"><div><b id="nEv">200+</b>key events</div><div><b>9</b>eras</div><div><b>300,000</b>years</div><div><b>Free</b>works offline</div></div>
+  <div class="stats"><div><b id="nEv">200+</b>key events</div><div><b>9</b>eras</div><div><b>300,000</b>years</div><div><b>Free</b>to read</div></div>
 </div></header>
 
 <div class="bar"><div class="wrap">
@@ -94,16 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 50p
 <main class="wrap" id="main"></main>
 <p class="empty wrap" id="empty">No events match your search. Try another word or choose <b>All regions</b>.</p>
 
-<section class="install" id="install"><div class="wrap">
-  <div class="iab" id="iab"><b>Opened from Facebook, Instagram, TikTok, X or YouTube?</b><br>These apps cannot install websites. Tap <b>⋯</b> or <b>⋮</b> at the top, choose <b>Open in browser</b> (Chrome or Safari), then follow the steps below.</div>
-  <h2>Install it like an app</h2>
-  <p>Once installed, World History opens from an icon on your screen and works without internet.</p>
-  <div class="grid">
-    <div class="card"><b>🤖 Android</b><ol><li>Open this page in <i>Chrome</i>.</li><li>Tap <i>Install</i> below, or tap <i>⋮</i> at the top and choose <i>Install app</i> / <i>Add to Home screen</i>.</li><li>The <i>World History</i> icon appears on your phone.</li></ol><p><button class="btn b1" id="installBtn" type="button" hidden>Install</button></p></div>
-    <div class="card"><b>🍎 iPhone / iPad</b><ol><li>Open this page in <i>Safari</i>.</li><li>Tap the <i>Share</i> button ⬆️ at the bottom.</li><li>Choose <i>Add to Home Screen</i>, then <i>Add</i>.</li><li>The <i>World History</i> icon appears on your screen.</li></ol></div>
-    <div class="card"><b>💻 Computer</b><ol><li>In Chrome or Edge, click the <i>Install</i> icon ⊕ at the right of the address bar.</li><li>Or download the page as one file and open it any time, even offline.</li></ol><p><a class="btn b1" href="index.html" download="World-History.html">Download file</a></p></div>
-  </div>
-</div></section>
+
 
 <footer>World History: From Before Christ to Today · by Izzuddin Jalil · Dates marked “c.” are approximate. Many early dates are estimates that historians still debate.</footer>
 <button class="top" id="top" type="button" aria-label="Back to top">↑</button>
@@ -365,12 +342,8 @@ const topBtn = document.getElementById('top');
 addEventListener('scroll', () => { topBtn.style.display = scrollY > 800 ? 'block' : 'none'; }, {passive:true});
 topBtn.addEventListener('click', () => scrollTo({top:0}));
 
-const ua = navigator.userAgent || '';
-if (/Barcelona|Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance|trill|Twitter|YouTube|; wv\)/i.test(ua)) document.getElementById('iab').style.display = 'block';
-let deferred = null; const ib = document.getElementById('installBtn');
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; ib.hidden = false; });
-ib.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; ib.hidden = true; });
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// Remove any copy saved on a phone by an earlier version of this page
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (r.scope.includes('/worldhistory/')) r.unregister(); })).catch(() => {});
 </script>
 </body>
 </html>

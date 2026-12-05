@@ -1,0 +1,19 @@
+{
+  "name": "Jom Kira! Matematik Tahun 4",
+  "short_name": "Jom Kira!",
+  "description": "Permainan latihan Matematik KSSR Tahun 4. Percuma, tanpa iklan, boleh dimain tanpa internet.",
+  "lang": "ms",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#3b5bdb",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

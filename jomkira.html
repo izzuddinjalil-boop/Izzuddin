@@ -41,6 +41,7 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:b
 .iab ol{margin:6px 0 0;padding-left:26px;font-size:17px}.iab li{margin:6px 0}
 .iab .iabh{margin:14px 0 0;font-weight:700;color:#1f2340;font-size:17px;line-height:1.45}.iab b.in,.iab b.dots{display:inline;font-size:inherit;margin:0}.iab b.dots{font-size:22px;line-height:1}
 .iab small{color:#5d6280}
+.iab .btn.cpy{background:#fff;color:#3b5bdb;border:3px solid #3b5bdb;margin-top:8px}
 .phone{width:min(300px,100%);margin:0 auto;background:#1f2340;border-radius:36px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .scr{background:#fff8ec;border-radius:26px;padding:16px 14px;color:#1f2340;font-family:system-ui,sans-serif}
@@ -66,6 +67,8 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:b
         <a class="btn" id="iabbtn" href="#">Buka dalam Chrome</a>
         <p class="iabh" id="iabh">Kalau butang tidak berfungsi:</p>
         <ol><li>Tekan <b class="dots">⋯</b> di atas, sebelah kanan.</li><li>Pilih <b class="in">Buka dalam pelayar</b><br><small>(atau <i>Open in browser</i>)</small></li><li>Tekan <b class="in">Muat turun percuma</b>.</li></ol>
+        <p class="iabh">Atau salin pautan, kemudian tampal dalam <span class="bn">Chrome</span>:</p>
+        <button class="btn cpy" type="button" data-copy>Salin pautan</button>
         <p class="iabh">Nak terus main tanpa muat turun? Tekan <b class="in">Main sekarang</b>.</p></div>
       <button class="btn b1" id="dl">Muat turun percuma</button>
       <a class="btn b2" id="play" href="#" target="_blank" rel="noopener">Main sekarang</a>
@@ -109,12 +112,34 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:b
   <h2>Cara muat turun</h2>
   <p class="lead">Tiada akaun, tiada iklan, tiada bayaran. Fail yang dimuat turun bernama <b>JomKira-Matematik-Tahun4.html</b>.</p>
   <ol class="steps">
-    <li><b>Komputer (Windows / Mac)</b>1. Tekan butang <i>Muat turun percuma</i>.<br>2. Fail masuk ke folder <i>Downloads</i>.<br>3. Klik dua kali pada fail itu. Ia dibuka dalam Chrome atau Edge.<br>4. Pilih topik dan main.</li>
-    <li><b>Telefon Android</b>1. Buka halaman ini dengan <i>Chrome</i>.<br>2. Tekan <i>Muat turun percuma</i>, kemudian <i>Muat turun</i> jika ditanya.<br>3. Buka aplikasi <i>Files</i> atau <i>Fail Saya</i>, masuk folder <i>Download</i>.<br>4. Tekan fail itu dan pilih <i>Buka dengan Chrome</i>.</li>
-    <li><b>iPhone / iPad</b>1. Buka halaman ini dengan <i>Safari</i>.<br>2. Tekan <i>Muat turun percuma</i>, kemudian <i>Download</i>.<br>3. Buka aplikasi <i>Files</i>, masuk folder <i>Downloads</i>.<br>4. Tekan fail itu untuk bermain.</li>
+    <li><b>Komputer (Windows / Mac)</b>1. Tekan butang <i>Muat turun percuma</i>.<br>2. Fail masuk ke folder <i>Downloads</i>.<br>3. Klik dua kali pada fail itu. Ia dibuka dalam Chrome atau Edge.<br>4. Pilih topik dan main. Tidak perlu internet.</li>
+    <li><b>Telefon Android</b>1. Buka halaman ini dengan <i>Chrome</i>.<br>2. Tekan <i>Main sekarang</i>.<br>3. Tekan <b class="dots">⋮</b> di atas, kemudian <i>Tambah ke skrin utama</i> atau <i>Pasang aplikasi</i>.<br>4. Ikon <i>Jom Kira!</i> muncul di skrin telefon, dan boleh dimain tanpa internet.</li>
+    <li><b>iPhone / iPad</b>1. Buka halaman ini dengan <i>Safari</i>.<br>2. Tekan <i>Main sekarang</i>.<br>3. Tekan butang <i>Kongsi</i> <span aria-hidden="true">⬆️</span> di bawah skrin.<br>4. Pilih <i>Tambah ke Skrin Utama</i> (<i>Add to Home Screen</i>), kemudian <i>Tambah</i>.<br>5. Ikon <i>Jom Kira!</i> muncul di skrin, dan boleh dimain tanpa internet.</li>
+    <li><b>Dari Facebook, Instagram, X, YouTube, TikTok atau Threads</b>Aplikasi ini membuka pautan dalam pelayar kecil yang tidak benarkan muat turun.<br>1. Tekan <b class="dots">⋯</b> atau <b class="dots">⋮</b> di penjuru atas.<br>2. Pilih <i>Buka dalam pelayar</i>, <i>Buka dalam Chrome</i> atau <i>Buka dalam Safari</i>.<br>3. Ikut langkah untuk komputer, Android atau iPhone di sebelah.<br>Atau tekan <i>Salin pautan</i> dan tampal dalam Chrome atau Safari.</li>
   </ol>
-  <p class="lead" style="margin-top:18px">Kalau fail dibuka dalam WhatsApp atau aplikasi lain dan tidak berfungsi, simpan dahulu ke telefon, kemudian buka dengan Chrome atau Safari. Atau tekan <i>Main sekarang</i> untuk terus bermain tanpa muat turun.</p>
+  <p class="lead" style="margin-top:18px">Kalau fail dibuka dalam WhatsApp atau aplikasi lain dan tidak berfungsi, buka halaman ini dengan Chrome atau Safari, kemudian tekan <i>Main sekarang</i>.</p>
   <ul class="feat"><li>Berfungsi tanpa internet</li><li>Soalan rawak setiap kali</li><li>1 hingga 3 bintang</li><li>Rekod markah terbaik</li><li>Bunyi boleh dimatikan</li><li>Boleh dikongsi di WhatsApp</li></ul>
+</div></section>
+
+<style>
+.share{text-align:center}
+.share h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.sh{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.sh .btn{font-size:17px;min-height:48px;padding:10px 18px;color:#fff}
+.s-wa{background:#1f8f4e}.s-fb{background:#1b5fc1}.s-x{background:#111}.s-cp{background:#3b5bdb}.s-nt{background:#c2255c}
+.cpnote{min-height:1.4em;font-weight:700;color:var(--muted);margin-top:8px}
+</style>
+<section class="band share"><div class="in">
+  <h2>Kongsi dengan ibu bapa dan guru</h2>
+  <p class="lead">Untuk Instagram, TikTok dan YouTube, tekan <i>Salin pautan</i>, kemudian tampal dalam kapsyen, bio atau penerangan video.</p>
+  <div class="sh">
+    <button class="btn s-nt" type="button" id="native" hidden>Kongsi</button>
+    <a class="btn s-wa" id="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn s-fb" id="s-fb" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn s-x" id="s-x" target="_blank" rel="noopener">X</a>
+    <button class="btn s-cp" type="button" data-copy>Salin pautan</button>
+  </div>
+  <div class="cpnote" id="cpnote" aria-live="polite"></div>
 </div></section>
 
 <style>
@@ -130,13 +155,13 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:b
 .don .thanks{margin:18px auto 0;font:800 20px "Baloo 2",sans-serif}
 </style>
 <section class="band don"><div class="box">
-  <h2>Suka game ini? Derma sebarang jumlah</h2>
-  <p>Jom Kira! kekal percuma untuk semua murid. Jika ia membantu anak atau murid anda, derma sebarang jumlah, besar atau kecil, ikut kemampuan anda. Setiap sumbangan membantu saya terus membina lebih banyak permainan pembelajaran.</p>
+  <h2>Derma ikhlas, sebarang jumlah</h2>
+  <p>Kalau game ini berfaedah untuk anak-anak anda, saya amat berterima kasih atas derma ikhlas daripada anda. Jom Kira! tetap percuma untuk semua murid, dan derma anda membantu saya terus membina lebih banyak permainan pembelajaran.</p>
   <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" class="qr" role="img" aria-label="Kod QR DuitNow untuk derma" shape-rendering="crispEdges"><path class="qrline" stroke="#1f2340" d="M4 4.5h7m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m4 0h4m3 0h7m-41 1h1m5 0h1m1 0h1m1 0h2m1 0h3m2 0h5m2 0h2m2 0h3m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m2 0h6m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m8 0h1m5 0h3m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h2m1 0h3m1 0h2m4 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h4m4 0h3m2 0h4m3 0h2m3 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-31 1h3m3 0h1m1 0h4m2 0h4m1 0h1m1 0h2m-33 1h1m2 0h9m2 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m-40 1h1m1 0h2m3 0h4m1 0h6m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m-38 1h1m2 0h1m1 0h2m2 0h3m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h3m-41 1h4m1 0h1m2 0h3m2 0h1m1 0h1m1 0h1m4 0h5m1 0h3m1 0h2m5 0h2m-38 1h2m1 0h1m3 0h2m2 0h2m2 0h6m1 0h1m1 0h2m1 0h4m1 0h6m-38 1h2m2 0h1m2 0h3m1 0h2m2 0h2m4 0h9m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h2m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h2m-41 1h1m2 0h3m1 0h1m5 0h1m2 0h1m2 0h1m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-41 1h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h5m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-39 1h5m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h3m2 0h1m1 0h2m2 0h1m1 0h1m-38 1h1m2 0h6m1 0h1m2 0h1m2 0h4m2 0h1m1 0h1m2 0h1m2 0h1m1 0h5m-40 1h3m2 0h1m1 0h4m1 0h1m2 0h4m1 0h1m1 0h2m1 0h3m2 0h3m3 0h1m1 0h3m-41 1h1m3 0h5m1 0h4m6 0h6m3 0h2m2 0h2m4 0h1m-40 1h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-39 1h3m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h7m1 0h1m2 0h3m-40 1h1m2 0h1m4 0h2m1 0h2m2 0h4m2 0h2m1 0h2m2 0h4m1 0h3m1 0h1m1 0h2m-40 1h3m2 0h1m2 0h1m2 0h1m3 0h6m1 0h7m1 0h2m2 0h1m1 0h1m2 0h1m-38 1h2m3 0h2m1 0h3m3 0h4m3 0h3m4 0h3m2 0h3m-38 1h3m2 0h1m3 0h5m1 0h1m2 0h1m1 0h2m1 0h1m2 0h5m1 0h3m1 0h1m1 0h2m-34 1h3m5 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h1m1 0h1m-36 1h4m1 0h1m2 0h3m2 0h1m1 0h1m4 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m-40 1h1m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h1m4 0h1m1 0h1m2 0h3m-36 1h3m2 0h2m1 0h1m5 0h6m1 0h2m1 0h1m1 0h2m1 0h5m1 0h5m-40 1h2m1 0h2m2 0h1m1 0h1m8 0h6m1 0h1m5 0h1m3 0h1m1 0h3m-40 1h2m1 0h1m1 0h2m1 0h2m2 0h1m2 0h3m1 0h1m1 0h1m1 0h3m1 0h2m1 0h7m3 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m3 0h3m2 0h2m3 0h2m2 0h1m-41 1h7m1 0h2m3 0h2m2 0h2m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-41 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h2m3 0h3m5 0h2m1 0h1m3 0h5m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h5m1 0h5m1 0h2m1 0h5m2 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m4 0h2m2 0h3m2 0h4m1 0h4m3 0h2m-38 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h8m1 0h2m1 0h1m3 0h4m1 0h1m3 0h1m-41 1h1m5 0h1m2 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h3m1 0h3m-39 1h7m1 0h3m2 0h3m1 0h1m1 0h3m2 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1"/></svg><div class="qrcap"><b>Imbas untuk derma</b>DuitNow QR · Touch 'n Go<br>atas nama AHMAD IZZUDDIN BIN ABD JALIL<br><span>Boleh diimbas dengan mana-mana aplikasi bank atau e-wallet Malaysia.</span></div></div>
   <p class="or">atau</p>
   <a class="btn b3" href="https://wa.me/60189136483?text=Assalamualaikum%2C%20saya%20suka%20game%20Jom%20Kira!%20dan%20ingin%20menderma.">WhatsApp untuk menderma</a>
   <small>WhatsApp: +60 18-913 6483</small>
-  <p class="thanks">Terima kasih atas derma dan sokongan anda. 🤲</p>
+  <p class="thanks">Terima kasih atas derma ikhlas dan sokongan anda. Semoga Allah membalas kebaikan anda. 🤲</p>
 </div></section>
 
 <style>
@@ -164,24 +189,55 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 16px 40p
   const url = URL.createObjectURL(new Blob([bytes], {type:'text/html'}));
   const dl = document.getElementById('dl'), note = document.getElementById('dlnote'), play = document.getElementById('play');
   const FILE = 'JomKira-Matematik-Tahun4.html';
-  play.href = FILE;
+  play.href = 'jomkira/';
   const ua = navigator.userAgent || '';
-  const inApp = /Barcelona|Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|Line\/|TikTok|musical_ly/i.test(ua);
+  const inApp = /Barcelona|Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|Line\/|TikTok|musical_ly|Bytedance|trill|aweme|Twitter|YouTube|Snapchat|; wv\)/i.test(ua);
   const ios = /iPhone|iPad|iPod/i.test(ua);
   const iab = document.getElementById('iab');
   if (inApp) {
     iab.style.display = 'block';
     dl.style.display = 'none'; note.style.display = 'none';
     const b = document.getElementById('iabbtn');
-    const app = /Barcelona|Threads/i.test(ua) ? 'Threads' : /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'Facebook' : 'Aplikasi ini';
+    const app = /Barcelona|Threads/i.test(ua) ? 'Threads' : /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'Facebook' : /TikTok|musical_ly|Bytedance|trill|aweme/i.test(ua) ? 'TikTok' : /Twitter/i.test(ua) ? 'X' : /YouTube/i.test(ua) ? 'YouTube' : 'Aplikasi ini';
     document.getElementById('iabapp').textContent = app;
     if (ios) { document.querySelectorAll('.bn').forEach(e => e.textContent = 'Safari'); b.style.display = 'none'; document.getElementById('iabt').textContent = 'Untuk muat turun percuma, buka halaman ini dalam Safari dan ikut arahan di bawah.'; document.getElementById('iabh').textContent = 'Caranya:'; }
     else { b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; }
+  }
+
+  const PAGE = 'https://izzuddinjalil-boop.github.io/Izzuddin/jomkira.html';
+  const MSG = 'Jom Kira! Matematik Tahun 4 – permainan latihan Matematik KSSR, PERCUMA dan boleh dimain tanpa internet.';
+  const cpnote = document.getElementById('cpnote');
+  async function copyLink(btn){
+    let ok = false;
+    try { await navigator.clipboard.writeText(PAGE); ok = true; } catch(e) {
+      try { const t = document.createElement('textarea'); t.value = PAGE; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch(e2) {}
+    }
+    const old = btn.textContent;
+    btn.textContent = ok ? 'Pautan disalin ✓' : 'Salin manual: ' + PAGE;
+    if (cpnote && btn.closest('.share')) cpnote.textContent = ok ? 'Pautan disalin. Tampal di mana-mana.' : PAGE;
+    setTimeout(() => { btn.textContent = old; }, 3000);
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyLink(b)));
+  const enc = encodeURIComponent;
+  document.getElementById('s-wa').href = 'https://wa.me/?text=' + enc(MSG + ' ' + PAGE);
+  document.getElementById('s-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + enc(PAGE);
+  document.getElementById('s-x').href = 'https://twitter.com/intent/tweet?text=' + enc(MSG) + '&url=' + enc(PAGE);
+  const nt = document.getElementById('native');
+  if (navigator.share) { nt.hidden = false; nt.addEventListener('click', () => navigator.share({title:'Jom Kira! Matematik Tahun 4', text:MSG, url:PAGE}).catch(()=>{})); }
+  if (ios && !inApp) {
+    dl.textContent = 'Simpan ke iPhone';
+    note.textContent = 'Di iPhone: tekan Main sekarang, kemudian Kongsi ⬆️ dan Tambah ke Skrin Utama.';
   }
   dl.addEventListener('click', () => {
     if (inApp) {
       iab.scrollIntoView({behavior:'smooth', block:'center'});
       note.textContent = 'Belum boleh muat turun di sini. Ikut langkah dalam kotak kuning di atas.';
+      return;
+    }
+    if (ios) {
+      document.querySelector('.steps li:nth-child(3)').scrollIntoView({behavior:'smooth', block:'center'});
+      note.textContent = 'Ikut langkah iPhone di bawah. Ikon Jom Kira! akan muncul di skrin utama.';
       return;
     }
     try {

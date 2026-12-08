@@ -62,6 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 50p
 .tgl{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--rule);background:#fffdf8;color:var(--ink2);font:700 14px var(--sans);cursor:pointer}
 .tgl:hover{background:var(--paper2)}
 .tgl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.story-btn{margin:8px 0 2px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px var(--sans);cursor:pointer}.story-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.story{display:none;margin:10px 0 4px;padding:14px 16px;background:var(--paper);border-left:4px solid var(--ink);border-radius:0 8px 8px 0}.story.open{display:block}.tl .story p{font-size:16px;margin:0 0 14px}.tl .story p:last-child{margin-bottom:0}
 details.more{margin-top:8px;border-top:1px dashed var(--rule)}
 details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font:700 15px var(--sans);color:var(--red);list-style:none}
 details.more summary::-webkit-details-marker{display:none}
@@ -377,6 +378,9 @@ document.getElementById('eraNav').innerHTML = ERAS.map(e => `<a href="#${e.id}">
 const sorted = EV.slice().sort((a,b) => a[0]-b[0]);
 function eraOf(y){ return ERAS.findIndex(e => y <= e.to); }
 
+const STORIES = new Set(["Ahmose drives out the Hyksos", "Akhenaten’s religious revolution", "Battle of Kadesh", "Bronze Age collapse", "Carthage is founded", "Cave paintings in Sulawesi", "Cities of the Indus Valley", "Code of Hammurabi", "David and Solomon’s kingdom", "Egypt is united", "Egypt reunited: the Middle Kingdom", "Enheduanna, the first named author", "Farming begins", "Göbekli Tepe is built", "Hatshepsut becomes pharaoh", "Hittites sack Babylon", "Humans spread out of Africa", "Minoan palaces on Crete", "Modern humans appear", "Moses and the Exodus", "People reach the Americas", "Ramesses II", "Rice farming in China", "Santorini erupts", "Sargon of Akkad", "Shang dynasty in China", "Step Pyramid of Djoser", "The Assyrian Empire expands", "The Ebers Papyrus", "The Epic of Gilgamesh", "The Great Pyramid of Giza", "The Hyksos rule northern Egypt", "The Nok culture of Nigeria", "The Olmec", "The Phoenician alphabet", "The Rigveda", "The Trojan War (legend)", "The wheel", "Tutankhamun, the boy king", "Ur-Nammu’s law code", "Uruk becomes the first great city", "Writing is invented", "Zhou dynasty", "Zoroaster (Zarathustra)", "Çatalhöyük"]);
+const storyCache = {};
+function storyBtn(ev){ return STORIES.has(ev[3]) ? `<button type="button" class="story-btn" data-t="${encodeURIComponent(ev[3])}" data-e="${ERAS[eraOf(ev[0])].id}" aria-expanded="false">Read the full story</button><div class="story"></div>` : ''; }
 function render(){
   const term = q.value.trim().toLowerCase(), r = rg.value;
   let shown = 0, html = '';
@@ -387,13 +391,22 @@ function render(){
     shown += items.length;
     const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return s.replace(new RegExp(t,'gi'), m => `<mark>${m}</mark>`); };
     html += `<section class="era" id="${e.id}"><div class="era-h"><small>${e.span}</small><h2>${e.name}</h2>${term||r ? '' : `<p>${e.text}</p>`}</div><ol class="tl">` +
-      items.map(ev => { const open = allOpen || (term && (ev[5] + ' ' + ev[6] + ' ' + ev[7]).toLowerCase().includes(term)); return `<li><span class="yr">${fmt(ev)}</span><span class="rg">${REG[ev[2]]}</span><h3>${hl(ev[3])}</h3><p>${hl(ev[4])}</p><details class="more"${open ? ' open' : ''}><summary>Why it happened, what if, and the lesson</summary><div class="ins"><h4>Why it happened</h4><p>${hl(ev[5])}</p></div><div class="ins"><h4>What if it had not happened?</h4><p>${hl(ev[6])}</p></div><div class="ins learn"><h4>The learning</h4><p>${hl(ev[7])}</p></div></details></li>`; }).join('') + `</ol></section>`;
+      items.map(ev => { const open = allOpen || (term && (ev[5] + ' ' + ev[6] + ' ' + ev[7]).toLowerCase().includes(term)); return `<li><span class="yr">${fmt(ev)}</span><span class="rg">${REG[ev[2]]}</span><h3>${hl(ev[3])}</h3><p>${hl(ev[4])}</p><details class="more"${open ? ' open' : ''}><summary>Why it happened, what if, and the lesson</summary><div class="ins"><h4>Why it happened</h4><p>${hl(ev[5])}</p></div><div class="ins"><h4>What if it had not happened?</h4><p>${hl(ev[6])}</p></div><div class="ins learn"><h4>The learning</h4><p>${hl(ev[7])}</p></div></details>${storyBtn(ev)}</li>`; }).join('') + `</ol></section>`;
   });
   main.innerHTML = html;
   document.getElementById('empty').style.display = shown ? 'none' : 'block';
 document.getElementById('lessons').style.display = (term || r || tp) ? 'none' : '';
   document.getElementById('count').textContent = (term || r || tp) ? `${shown} event${shown===1?'':'s'} found` : '';
 }
+main.addEventListener('click', e => {
+  const b = e.target.closest('.story-btn'); if (!b) return;
+  const box = b.nextElementSibling, t = decodeURIComponent(b.dataset.t), era = b.dataset.e;
+  if (box.classList.contains('open')) { box.classList.remove('open'); b.textContent = 'Read the full story'; b.setAttribute('aria-expanded','false'); return; }
+  const show = data => { const txt = data[t]; box.innerHTML = txt ? txt.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('') : '<p>Sorry, this story could not be found.</p>'; box.classList.add('open'); b.textContent = 'Hide the full story'; b.setAttribute('aria-expanded','true'); };
+  if (storyCache[era]) return show(storyCache[era]);
+  b.textContent = 'Loading…';
+  fetch('stories/' + era + '.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { storyCache[era] = d; show(d); }).catch(() => { b.textContent = 'Read the full story'; box.innerHTML = '<p>Could not load the story. Please check your connection and try again.</p>'; box.classList.add('open'); });
+});
 q.addEventListener('input', render); rg.addEventListener('change', render);
 render();
 

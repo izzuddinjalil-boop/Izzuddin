@@ -153,6 +153,7 @@ h1,h2,h3{line-height:1.05;margin:0 0 10px}
     <h1>Jom Teroka Kampung!</h1>
     <p id="tTag">Teroka kampung, jawab cabaran, kumpul bintang!</p>
     <div class="row"><button class="big" id="btnStart">Mula Main</button><button class="ghost" id="btnParent2">Ibu Bapa & Guru</button></div>
+    <p id="demoNote" hidden style="font-weight:700;margin:12px 0 0"></p><a class="big" id="btnBuy" hidden style="display:block;margin-top:10px;text-decoration:none"></a>
     <button class="ghost" id="btnInst" style="margin-top:10px;width:100%">Muat Turun / Pasang</button>
   </div>
 </section>
@@ -257,6 +258,7 @@ td.s{color:#d79b00;font-weight:800;letter-spacing:1px}
 #inst h3{color:var(--leaf);margin-top:12px}
 #inst .url{background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:800;overflow-wrap:anywhere}
 </style>
+<section class="ov" id="lock" hidden><div class="card" style="text-align:center;border:5px solid var(--sun)" id="lockCard"></div></section>
 <section class="ov" id="inst" hidden><div class="card" id="instCard"></div></section>
 <div id="toast" role="status"></div>
 <div id="fx"></div>
@@ -382,12 +384,12 @@ balai(l){
  const a=R(30,80),b=R(30,150-a);return {q:L(`Dua sudut sebuah segi tiga ialah ${a}° dan ${b}°. Berapakah sudut ketiga?`,`Two angles of a triangle are ${a}° and ${b}°. What is the third angle?`),vis:poly(3),...numOpts(180-a-b,15,v=>v+'°',1)}}};
 
 /* screens */
-function show(id){['title','pick','quiz','ach','parent','inst'].forEach(s=>$('#'+s).hidden=s!=id);const onMap=!id||id=='quiz'||id=='ach'||id=='parent';$('#hud').hidden=!S.name||id=='title'||id=='pick';$('#hint').hidden=!!id}
+function show(id){['title','pick','quiz','ach','parent','inst','lock'].forEach(s=>$('#'+s).hidden=s!=id);const onMap=!id||id=='quiz'||id=='ach'||id=='parent';$('#hud').hidden=!S.name||id=='title'||id=='pick';$('#hint').hidden=!!id}
 function texts(){const x=t();document.documentElement.lang=S.lang;
- $('#btnStart').textContent=x.start;$('#btnInst').textContent=IT[S.lang].btn;$('#btnParent2').textContent=x.parents;$('#tPar').textContent=x.parents;$('#tTag').textContent=x.tag;$('#tPick').textContent=x.pick;$('#tName').textContent=x.name;$('#tAge').textContent=x.age;$('#btnGo').textContent=x.go;$('#tAch').textContent=x.ach;$('#tAchT').textContent=x.ach;$('#btnAchBack').textContent=x.back;$('#btnChange').textContent=x.change;$('#hint').textContent=x.hint;$('#map').setAttribute('aria-label',x.map);$('#btnSound').setAttribute('aria-label',x.sound);
+ $('#btnStart').textContent=x.start;if(!FULL){$('#demoNote').hidden=false;$('#demoNote').textContent=DM[S.lang].note;$('#btnBuy').hidden=false;$('#btnBuy').textContent=DM[S.lang].buy;$('#btnBuy').href=SALES}$('#btnInst').textContent=IT[S.lang].btn;$('#btnParent2').textContent=x.parents;$('#tPar').textContent=x.parents;$('#tTag').textContent=x.tag;$('#tPick').textContent=x.pick;$('#tName').textContent=x.name;$('#tAge').textContent=x.age;$('#btnGo').textContent=x.go;$('#tAch').textContent=x.ach;$('#tAchT').textContent=x.ach;$('#btnAchBack').textContent=x.back;$('#btnChange').textContent=x.change;$('#hint').textContent=x.hint;$('#map').setAttribute('aria-label',x.map);$('#btnSound').setAttribute('aria-label',x.sound);
  Object.entries(LOCN[S.lang]).forEach(([k,[n,u]])=>{$('#n-'+k).textContent=n;const e=$('#u-'+k);if(e)e.textContent=u});$('#nm').placeholder=x.player;renderAges();hud()}
 function hud(){$('#hudFace').innerHTML=av(chr());$('#hudName').textContent=S.name||t().player;$('#hudLevel').textContent=LV[S.level-1]+' '+t().yrs;$('#hudStars').textContent='★ '+totalStars();$('#sndWave').style.display=S.sound?'':'none';
- GAMES.forEach(g=>{const b=S.best[S.level+'-'+g]||0;$('#s-'+g).textContent='★'.repeat(b)+'☆'.repeat(3-b)})}
+ GAMES.forEach(g=>{const b=S.best[S.level+'-'+g]||0;$('#s-'+g).textContent=(!FULL&&!OPEN.includes(g))?'🔒 '+DM[S.lang].tag:'★'.repeat(b)+'☆'.repeat(3-b)})}
 function place(id,anim){const [x,y]=POS[id];const p=$('#player');p.style.left=((x-82)/10)+'%';p.style.top=((y+32)/7)+'%'}
 
 /* pick */
@@ -409,7 +411,7 @@ function goTo(id){if(moving)return;sfx.click();if(id==S.at){arrive(id);return}
  const iv=setInterval(sfx.step,280);place(id);
  const fol=setInterval(()=>follow(),200);setTimeout(()=>{clearInterval(iv);clearInterval(fol);p.classList.remove('walk');moving=false;S.at=id;save();arrive(id)},dur*1000+60)}
 function follow(smooth=true){const sc=$('#scroll'),p=$('#player');if(sc.scrollWidth<=sc.clientWidth)return;sc.scrollTo({left:p.offsetLeft-sc.clientWidth/2,behavior:smooth?'smooth':'auto'})}
-function arrive(id){if(id=='rumah'){openAch(true);return}if(!S.visited.includes(id)){S.visited.push(id);save();checkAch()}startQuiz(id)}
+function arrive(id){if(id=='rumah'){openAch(true);return}if(!FULL&&!OPEN.includes(id)){lockMsg();return}if(!S.visited.includes(id)){S.visited.push(id);save();checkAch()}startQuiz(id)}
 $$('.loc').forEach(g=>{g.addEventListener('click',()=>goTo(g.dataset.loc));g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();goTo(g.dataset.loc)}})});
 
 /* quiz */
@@ -460,8 +462,14 @@ function parentPanel(){const x=t();
  $('#pReset').onclick=e=>{if(!resetArm){resetArm=true;e.target.textContent=t().sure;return}const lang=S.lang;S={...DEF,lang,best:{},visited:[],ach:{}};save();texts();place('rumah');$('#player').innerHTML=av(chr());resetArm=false;$('#parCard').innerHTML=`<h2>${esc(t().done)}</h2><button class="big" id="pOk">${esc(t().close)}</button>`;$('#pOk').onclick=()=>{sfx.click();show('title')}}}
 $('#btnParent').onclick=openParent;$('#btnParent2').onclick=openParent;
 
+/* demo / full */
+const FULL=false,PAGE='jomteroka.html',SALES='https://izzuddinjalil-boop.github.io/Izzuddin/jomteroka-jual.html';
+const OPEN=['rumah','kedai'];
+const DM={ms:{note:'Versi percubaan: Kedai Runcit percuma. 4 tempat lagi dalam versi penuh.',buy:'Dapatkan versi penuh RM9.90',lockT:'Tempat ini dalam versi penuh',lockP:'Versi penuh membuka Sekolah, Kebun, Jeti Sungai dan Balai Raya, untuk ketiga-tiga tahap umur. RM9.90 sekali bayar.',ask:'Minta ibu bapa atau guru tekan butang ini.',back:'Kembali ke peta',tag:'Versi penuh'},en:{note:'Trial version: the Grocery Shop is free. 4 more places in the full version.',buy:'Get the full version RM9.90',lockT:'This place is in the full version',lockP:'The full version unlocks the School, Garden, River Jetty and Village Hall, for all three age levels. RM9.90, one payment.',ask:'Ask a parent or teacher to tap this button.',back:'Back to map',tag:'Full version'}};
+function lockMsg(){sfx.click();const x=DM[S.lang];$('#lockCard').innerHTML=`<h2>${esc(x.lockT)}</h2><p>${esc(x.lockP)}</p><p style="font-size:15px">${esc(x.ask)}</p><a class="big" href="${SALES}" style="display:block;text-decoration:none;margin-bottom:10px">${esc(x.buy)}</a><button class="ghost" id="lockBack" style="width:100%">${esc(x.back)}</button>`;show('lock');$('#lockBack').onclick=()=>{sfx.click();show(null)}}
+
 /* install */
-const URL_GH='https://izzuddinjalil-boop.github.io/Izzuddin/jomteroka.html';
+const URL_GH='https://izzuddinjalil-boop.github.io/Izzuddin/'+PAGE;
 const IT={ms:{btn:'Muat Turun / Pasang',title:'Pasang permainan ini',intro:'Selepas dipasang, ikon permainan akan muncul di skrin utama dan boleh dimainkan tanpa internet.',open:'Mula-mula, buka pautan ini:',ios:'iPhone & iPad',iosS:['Buka pautan di atas dengan Safari.','Ketik butang Kongsi (petak dengan anak panah ke atas).','Pilih "Tambah ke Skrin Utama".','Ketik "Tambah".'],and:'Telefon & tablet Android',andS:['Buka pautan di atas dengan Chrome.','Ketik menu ⋮ di penjuru kanan atas.','Pilih "Pasang aplikasi" atau "Tambah ke skrin utama".','Ketik "Pasang".'],pc:'Komputer (Windows, Mac)',pcS:['Buka pautan di atas dengan Chrome atau Edge.','Klik ikon pasang di hujung kanan bar alamat, atau menu ⋮ → "Pasang Jom Teroka".','Klik "Pasang". Ikon akan muncul di desktop.'],now:'Pasang sekarang',done:'Sudah dipasang. Selamat bermain!',close:'Tutup'},
 en:{btn:'Download / Install',title:'Install this game',intro:'Once installed, the game icon appears on your home screen and the game works without internet.',open:'First, open this link:',ios:'iPhone & iPad',iosS:['Open the link above in Safari.','Tap the Share button (square with an up arrow).','Choose "Add to Home Screen".','Tap "Add".'],and:'Android phones & tablets',andS:['Open the link above in Chrome.','Tap the ⋮ menu at the top right.','Choose "Install app" or "Add to Home screen".','Tap "Install".'],pc:'Computer (Windows, Mac)',pcS:['Open the link above in Chrome or Edge.','Click the install icon at the right end of the address bar, or menu ⋮ → "Install Jom Teroka".','Click "Install". An icon appears on your desktop.'],now:'Install now',done:'Installed. Have fun!',close:'Close'}};
 let deferred=null;

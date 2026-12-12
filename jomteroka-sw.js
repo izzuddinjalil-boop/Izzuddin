@@ -1,4 +1,4 @@
-const CACHE = 'jomteroka-v1';
+const CACHE = 'jomteroka-v2';
 const FILES = ['jomteroka.html', 'jomteroka.webmanifest', 'jomteroka-192.png', 'jomteroka-512.png'];
 
 self.addEventListener('install', e => {
@@ -23,9 +23,9 @@ self.addEventListener('fetch', e => {
     // Network first, so updates arrive; cached copy when offline
     e.respondWith(fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put('jomteroka.html', copy));
+      caches.open(CACHE).then(c => c.put(req.url.split('?')[0], copy));
       return res;
-    }).catch(() => caches.match('jomteroka.html')));
+    }).catch(() => caches.match(req.url.split('?')[0])));
     return;
   }
 

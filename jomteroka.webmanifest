@@ -1,0 +1,17 @@
+{
+  "name": "Jom Teroka Kampung",
+  "short_name": "Jom Teroka",
+  "description": "Permainan belajar untuk kanak-kanak 6–12 tahun: teroka kampung, jawab cabaran, kumpul bintang.",
+  "lang": "ms",
+  "start_url": "jomteroka.html",
+  "scope": "./jomteroka",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f6b3a",
+  "theme_color": "#1f6b3a",
+  "icons": [
+    {"src": "jomteroka-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "jomteroka-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "jomteroka-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

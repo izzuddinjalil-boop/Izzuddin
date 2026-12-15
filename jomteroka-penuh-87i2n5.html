@@ -36,12 +36,13 @@ h1,h2,h3{line-height:1.05;margin:0 0 10px}
 #hud .face{width:40px;height:52px;background:#ffffff22;border-radius:12px;padding:2px}
 #hud b{font-size:18px}
 .chip{white-space:nowrap;background:#ffffff26;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700}
+button#hudLevel{background:var(--sun);color:#3a2a00;font-size:16px;font-weight:800;padding:6px 14px;min-height:40px;margin-top:2px}
 .ib{background:#ffffff22;color:#fff;display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:6px 12px}
 .ib svg{width:22px;height:22px}
 #hud .stars{color:var(--sun);font-weight:800;font-size:18px}
 </style>
 <header id="hud" hidden>
-  <div class="me"><div class="face" id="hudFace"></div><div><b id="hudName">Pemain</b><br><span class="chip" id="hudLevel">6–8 tahun</span></div></div>
+  <div class="me"><div class="face" id="hudFace"></div><div><b id="hudName">Pemain</b><br><button class="chip" id="hudLevel" type="button">6–8 tahun ▾</button></div></div>
   <span class="stars" id="hudStars">★ 0</span>
   <button class="ib" id="btnSound" aria-label="Bunyi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="sndWave" d="M16 8q3 4 0 8M19 5q5 7 0 14"/></svg></button>
   <button class="ib" id="btnAch"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 3h10v3h3q0 5-4 6a5 5 0 0 1-3 3v2h3v3H8v-3h3v-2a5 5 0 0 1-3-3Q4 11 4 6h3zm0 5H6q.4 2 1.4 2.7zm10 0v2.7Q18 10 18 8z"/></svg><span id="tAch">Pencapaian</span></button>
@@ -258,6 +259,12 @@ td.s{color:#d79b00;font-weight:800;letter-spacing:1px}
 #inst h3{color:var(--leaf);margin-top:12px}
 #inst .url{background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:800;overflow-wrap:anywhere}
 </style>
+<style>
+#ageCard{text-align:center;border:5px solid var(--sun);width:min(100%,420px)}
+#ageCard .lv{display:block;width:100%;min-height:68px;margin:0 0 10px;background:var(--soft);color:var(--ink);font-size:26px;font-weight:800;border:4px solid transparent}
+#ageCard .lv[aria-pressed=true]{border-color:var(--leaf);background:light-dark(#dff3df,#244a2e)}
+</style>
+<section class="ov" id="age" hidden><div class="card" id="ageCard"></div></section>
 <section class="ov" id="lock" hidden><div class="card" style="text-align:center;border:5px solid var(--sun)" id="lockCard"></div></section>
 <section class="ov" id="inst" hidden><div class="card" id="instCard"></div></section>
 <div id="toast" role="status"></div>
@@ -284,8 +291,8 @@ function av(c){
  else front=`<path d="M17 27Q17 14 30 14Q43 14 43 27Q38 20 30 20Q22 20 17 27Z" fill="${c.hair}"/><path d="M15 23Q15 9 30 9Q45 9 45 23Z" fill="${c.hat}"/><rect x="38" y="20" width="15" height="4.5" rx="2.2" fill="${c.hat}"/>`;
  return `<svg viewBox="0 0 60 80" aria-hidden="true"><rect class="lg l1" x="21" y="58" width="7.5" height="17" rx="3.5" fill="#2d3a5a"/><rect class="lg l2" x="31.5" y="58" width="7.5" height="17" rx="3.5" fill="#2d3a5a"/>${back}<rect x="11" y="42" width="7" height="16" rx="3.5" fill="${c.skin}"/><rect x="42" y="42" width="7" height="16" rx="3.5" fill="${c.skin}"/><rect x="17" y="39" width="26" height="23" rx="9" fill="${c.top}"/><circle cx="30" cy="28" r="13" fill="${c.skin}"/><circle cx="25" cy="28" r="1.9" fill="#222"/><circle cx="35" cy="28" r="1.9" fill="#222"/><circle cx="22" cy="32" r="2.4" fill="#f59a9a" opacity=".6"/><circle cx="38" cy="32" r="2.4" fill="#f59a9a" opacity=".6"/><path d="M25 33Q30 37.5 35 33" stroke="#222" stroke-width="1.8" fill="none" stroke-linecap="round"/>${front}</svg>`}
 
-const T={ms:{start:'Mula Main',parents:'Ibu Bapa & Guru',tag:'Teroka kampung, jawab cabaran, kumpul bintang!',pick:'Pilih watak kamu',name:'Nama kamu',age:'Tahap umur',go:'Jom!',ach:'Pencapaian',back:'Kembali',next:'Seterusnya',finish:'Lihat keputusan',ok:['Betul! Hebat!','Pandai!','Syabas!','Tepat sekali!'],no:'Hampir! Jawapannya:',got:'Kamu jawab betul',again:'Main lagi',toMap:'Ke peta',hint:'Ketik satu tempat untuk berjalan ke sana.',gate:'Untuk ibu bapa & guru',gateQ:'Jawab soalan ini untuk masuk:',enter:'Masuk',lang:'Bahasa permainan',sound:'Bunyi',on:'Hidup',off:'Mati',stats:'Rekod bintang mengikut tahap',reset:'Padam semua rekod',sure:'Ketik sekali lagi untuk padam',done:'Rekod telah dipadam.',place:'Tempat',correct:'Jawapan betul',streak:'Betul berturut-turut (terbaik)',stars:'Jumlah bintang',played:'Aktiviti dimainkan',newAch:'Pencapaian baharu!',yrs:'tahun',change:'Tukar watak',tryg:'Cuba lagi.',player:'Pemain',noteP:'Rekod disimpan dalam pelayar ini sahaja.',levelP:'Tahap umur pemain',home:'Selamat pulang! Inilah pencapaian kamu.',map:'Peta kampung',close:'Tutup'},
-en:{start:'Start Playing',parents:'Parents & Teachers',tag:'Explore the village, take on challenges, collect stars!',pick:'Choose your character',name:'Your name',age:'Age level',go:"Let's go!",ach:'Achievements',back:'Back',next:'Next',finish:'See results',ok:['Correct! Great!','Clever!','Well done!','Spot on!'],no:'Almost! The answer is:',got:'You answered correctly',again:'Play again',toMap:'To map',hint:'Tap a place to walk there.',gate:'For parents & teachers',gateQ:'Answer this to enter:',enter:'Enter',lang:'Game language',sound:'Sound',on:'On',off:'Off',stats:'Star record by level',reset:'Delete all records',sure:'Tap again to delete',done:'Records deleted.',place:'Place',correct:'Correct answers',streak:'Best correct streak',stars:'Total stars',played:'Activities played',newAch:'New achievement!',yrs:'years',change:'Change character',tryg:'Try again.',player:'Player',noteP:'Records are saved in this browser only.',levelP:"Player's age level",home:'Welcome home! Here are your achievements.',map:'Village map',close:'Close'}};
+const T={ms:{start:'Mula Main',parents:'Ibu Bapa & Guru',tag:'Teroka kampung, jawab cabaran, kumpul bintang!',pick:'Pilih watak kamu',name:'Nama kamu',age:'Tahap umur',ageT:'Pilih umur',go:'Jom!',ach:'Pencapaian',back:'Kembali',next:'Seterusnya',finish:'Lihat keputusan',ok:['Betul! Hebat!','Pandai!','Syabas!','Tepat sekali!'],no:'Hampir! Jawapannya:',got:'Kamu jawab betul',again:'Main lagi',toMap:'Ke peta',hint:'Ketik satu tempat untuk berjalan ke sana.',gate:'Untuk ibu bapa & guru',gateQ:'Jawab soalan ini untuk masuk:',enter:'Masuk',lang:'Bahasa permainan',sound:'Bunyi',on:'Hidup',off:'Mati',stats:'Rekod bintang mengikut tahap',reset:'Padam semua rekod',sure:'Ketik sekali lagi untuk padam',done:'Rekod telah dipadam.',place:'Tempat',correct:'Jawapan betul',streak:'Betul berturut-turut (terbaik)',stars:'Jumlah bintang',played:'Aktiviti dimainkan',newAch:'Pencapaian baharu!',yrs:'tahun',change:'Tukar watak',tryg:'Cuba lagi.',player:'Pemain',noteP:'Rekod disimpan dalam pelayar ini sahaja.',levelP:'Tahap umur pemain',home:'Selamat pulang! Inilah pencapaian kamu.',map:'Peta kampung',close:'Tutup'},
+en:{start:'Start Playing',parents:'Parents & Teachers',tag:'Explore the village, take on challenges, collect stars!',pick:'Choose your character',name:'Your name',age:'Age level',ageT:'Choose age',go:"Let's go!",ach:'Achievements',back:'Back',next:'Next',finish:'See results',ok:['Correct! Great!','Clever!','Well done!','Spot on!'],no:'Almost! The answer is:',got:'You answered correctly',again:'Play again',toMap:'To map',hint:'Tap a place to walk there.',gate:'For parents & teachers',gateQ:'Answer this to enter:',enter:'Enter',lang:'Game language',sound:'Sound',on:'On',off:'Off',stats:'Star record by level',reset:'Delete all records',sure:'Tap again to delete',done:'Records deleted.',place:'Place',correct:'Correct answers',streak:'Best correct streak',stars:'Total stars',played:'Activities played',newAch:'New achievement!',yrs:'years',change:'Change character',tryg:'Try again.',player:'Player',noteP:'Records are saved in this browser only.',levelP:"Player's age level",home:'Welcome home! Here are your achievements.',map:'Village map',close:'Close'}};
 const LOCN={ms:{rumah:['Rumah',''],kedai:['Kedai Runcit','Matematik Wang'],sekolah:['Sekolah','Bahasa'],kebun:['Kebun','Sains'],jeti:['Jeti Sungai','Nombor & Pola'],balai:['Balai Raya','Bentuk & Masa']},
 en:{rumah:['Home',''],kedai:['Grocery Shop','Money Maths'],sekolah:['School','Language'],kebun:['Garden','Science'],jeti:['River Jetty','Numbers & Patterns'],balai:['Village Hall','Shapes & Time']}};
 const POS={rumah:[150,560],kedai:[430,520],sekolah:[760,560],kebun:[220,250],jeti:[560,300],balai:[850,440]};
@@ -384,11 +391,11 @@ balai(l){
  const a=R(30,80),b=R(30,150-a);return {q:L(`Dua sudut sebuah segi tiga ialah ${a}° dan ${b}°. Berapakah sudut ketiga?`,`Two angles of a triangle are ${a}° and ${b}°. What is the third angle?`),vis:poly(3),...numOpts(180-a-b,15,v=>v+'°',1)}}};
 
 /* screens */
-function show(id){['title','pick','quiz','ach','parent','inst','lock'].forEach(s=>$('#'+s).hidden=s!=id);const onMap=!id||id=='quiz'||id=='ach'||id=='parent';$('#hud').hidden=!S.name||id=='title'||id=='pick';$('#hint').hidden=!!id}
+function show(id){['title','pick','quiz','ach','parent','inst','lock','age'].forEach(s=>$('#'+s).hidden=s!=id);const onMap=!id||id=='quiz'||id=='ach'||id=='parent';$('#hud').hidden=!S.name||id=='title'||id=='pick';$('#hint').hidden=!!id}
 function texts(){const x=t();document.documentElement.lang=S.lang;
  $('#btnStart').textContent=x.start;if(!FULL){$('#demoNote').hidden=false;$('#demoNote').textContent=DM[S.lang].note;$('#btnBuy').hidden=false;$('#btnBuy').textContent=DM[S.lang].buy;$('#btnBuy').href=SALES}$('#btnInst').textContent=IT[S.lang].btn;$('#btnParent2').textContent=x.parents;$('#tPar').textContent=x.parents;$('#tTag').textContent=x.tag;$('#tPick').textContent=x.pick;$('#tName').textContent=x.name;$('#tAge').textContent=x.age;$('#btnGo').textContent=x.go;$('#tAch').textContent=x.ach;$('#tAchT').textContent=x.ach;$('#btnAchBack').textContent=x.back;$('#btnChange').textContent=x.change;$('#hint').textContent=x.hint;$('#map').setAttribute('aria-label',x.map);$('#btnSound').setAttribute('aria-label',x.sound);
  Object.entries(LOCN[S.lang]).forEach(([k,[n,u]])=>{$('#n-'+k).textContent=n;const e=$('#u-'+k);if(e)e.textContent=u});$('#nm').placeholder=x.player;renderAges();hud()}
-function hud(){$('#hudFace').innerHTML=av(chr());$('#hudName').textContent=S.name||t().player;$('#hudLevel').textContent=LV[S.level-1]+' '+t().yrs;$('#hudStars').textContent='★ '+totalStars();$('#sndWave').style.display=S.sound?'':'none';
+function hud(){$('#hudFace').innerHTML=av(chr());$('#hudName').textContent=S.name||t().player;$('#hudLevel').textContent=LV[S.level-1]+' '+t().yrs+' ▾';$('#hudLevel').setAttribute('aria-label',t().ageT+' '+LV[S.level-1]+' '+t().yrs);$('#hudStars').textContent='★ '+totalStars();$('#sndWave').style.display=S.sound?'':'none';
  GAMES.forEach(g=>{const b=S.best[S.level+'-'+g]||0;$('#s-'+g).textContent=(!FULL&&!OPEN.includes(g))?'🔒 '+DM[S.lang].tag:'★'.repeat(b)+'☆'.repeat(3-b)})}
 function place(id,anim){const [x,y]=POS[id];const p=$('#player');p.style.left=((x-82)/10)+'%';p.style.top=((y+32)/7)+'%'}
 
@@ -401,6 +408,13 @@ $('#ages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#btnStart').onclick=()=>{sfx.click();if(S.name){show(null);return}openPick()};
 function openPick(){pickChar=S.char;pickLv=S.level;$('#nm').value=S.name;renderChars();renderAges();show('pick')}
 $('#btnGo').onclick=()=>{sfx.ok();S.name=$('#nm').value.trim()||t().player;S.char=pickChar;S.level=pickLv;if(S.level==3)S.played3=true;save();$('#player').innerHTML=av(chr());hud();show(null);checkAch()};
+
+/* quick age change: one tap on the map, one tap to choose */
+function openAge(){if(moving)return;sfx.click();const x=t();
+ $('#ageCard').innerHTML=`<h2>${esc(x.ageT)}</h2>${LV.map((v,i)=>`<button class="lv" data-l="${i+1}" aria-pressed="${S.level==i+1}">${v} ${esc(x.yrs)}</button>`).join('')}<button class="ghost" id="ageBack" style="width:100%">${esc(x.back)}</button>`;
+ show('age');$('#ageBack').onclick=()=>{sfx.click();show(null)};
+ $$('#ageCard .lv').forEach(b=>b.onclick=()=>{sfx.ok();S.level=+b.dataset.l;pickLv=S.level;save();hud();show(null)})}
+$('#hudLevel').onclick=openAge;
 
 /* moving */
 let moving=false;

@@ -152,7 +152,7 @@ function respawn(){P={x:car.x-side*70,y:DY,a:side>0?0:Math.PI,roll:side,hp:100,i
 function start(n){lvl=n;const[f,b,u,w]=plan(n),e=dif(n);side=Math.random()<.5?1:-1;car=mkCar();const at=d=>car.x+side*d;
  ships=[];for(let i=0;i<w;i++)ships.push(mkShip(at(2150+i*720),i?Math.max(1,e*.6):e));for(let i=0;i<u;i++)ships.push(mkSub(at(1800+i*860),e,19+(n*3+i*4)%60));
  foes=[];for(let i=0;i<f+b;i++)foes.push(mkFoe(i>=f,i));
- shots=[];flak=[];bombs=[];parts=[];doneT=0;respawn();own=[car,mkShip(WW/2-side*1500,1,1)];if(n>=6)own.push(mkShip(WW/2-side*1150,2,1));for(const o of own)if(!o.cvr)o.dir=o.face=side;
+ shots=[];flak=[];bombs=[];parts=[];doneT=0;respawn();own=[car,mkShip(car.x+side*1330,1,1)];if(n>=6)own.push(mkShip(car.x+side*760,2,1));for(const o of own)if(!o.cvr)o.dir=o.face=side;
  pals=[];for(let i=1;i<squad(n);i++)pals.push(mkPal(i,1.2+i*1.1));
  mode='play';show();say(n%10==0?'Mission '+n+': BIG BATTLE. '+(f+b)+' planes, '+(w+u)+' ships':'Mission '+n+': '+(f+b)+' Japanese planes, '+(w+u)+' ships',3)}
 function say(t,s=1.4){$('msg').textContent=t;$('msg').style.opacity=1;msgT=s}
@@ -237,7 +237,7 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
  // ships
  const px=P.x+Math.cos(P.a)*P.v*0,alive=!P.dead&&!doneT;let left=0;
  for(const s of ships){if(s.sink){s.sink+=dt;if(Math.random()<dt*14)pt(s.x+R(-.85,.85)*s.w,Math.min(0,-30+s.sink*14),R(-10,10),R(-80,-30),2,R(12,24),'#2b2d30',0,18);if(Math.random()<dt*9)pt(s.x+R(-.85,.85)*s.w,4,0,R(-60,-20),.7,R(4,9),'#cfe2e6',100);continue}
-  left++;s.x+=s.dir*s.sp*dt;if(s.x>WW-1650)s.dir=-1;if(s.x<1650)s.dir=1;s.face+=cl(s.dir-s.face,-dt*.8,dt*.8);if(Math.abs(s.face)<.08)s.face=.08*s.dir;
+  left++;s.x+=s.dir*s.sp*dt;const e=(s.x-car.x)*side;if(e<1850)s.dir=side;if(e>WW-1800)s.dir=-side;s.face+=cl(s.dir-s.face,-dt*.8,dt*.8);if(Math.abs(s.face)<.08)s.face=.08*s.dir;
   if(s.sub){s.ph+=dt;const w=s.ph%15>9?1:0;s.d+=cl(w-s.d,-dt*.7,dt*.7)}const dm=1-s.hull/s.mx;if(!s.sub&&Math.random()<dt*(4+dm*22))pt(s.x-36*s.face,-108,R(-12,12)-s.dir*18,R(-55,-30),1.8,8+dm*9,dm>.55?'#2b2d30':'#6b7175',0,13);
   if(dm>.5&&!(s.d>.3)&&Math.random()<dt*14)pt(s.x+(Math.random()<.5?60:-90)*s.face,s.sub?-20:-70,R(-8,8),R(-70,-30),.5,9,'#ff9a3c');
   for(const c of s.c){if(c.hp<=0)continue;const[x,y]=cp(s,c),dx=P.x-x,dy=P.y-y,d=Math.hypot(dx,dy);let a=Math.atan2(dy,dx);c.a=a;if(!alive||P.deck||P.inv>1||s.d>.3)continue;c.t-=dt;if(c.t>0)continue;const q=Math.max(.7,1-dif(lvl)*.025);
@@ -261,7 +261,7 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
   if(w.bt<=0&&w.y<-120)for(const s of ships)if(!s.sink&&!(s.d>.3)&&Math.abs(s.x-w.x-Math.cos(w.a)*w.v*Math.sqrt(-w.y/220))<110){w.bt=R(8,12);bombs.push({k:'b',pal:1,x:w.x,y:w.y+10,vx:Math.cos(w.a)*w.v,vy:20});break}
   if(w.hp<25&&Math.random()<dt*22)pt(w.x,w.y,R(-15,15),R(-25,0),1.1,7,'#3a3c3e',0,13)}
  // US destroyers: anti-aircraft fire and shells at the enemy
- for(const s of own){if(!s.cvr){s.x+=s.dir*14*dt;if(s.x>WW-1400)s.dir=-1;if(s.x<1400)s.dir=1;s.face+=cl(s.dir-s.face,-dt*.5,dt*.5);if(Math.abs(s.face)<.08)s.face=.08*s.dir}if(!s.cvr&&Math.random()<dt*4)pt(s.x-36*s.face,-108,R(-12,12)-s.dir*18,R(-55,-30),1.8,8,'#8a9196',0,13);
+ for(const s of own){if(!s.cvr){const e=(s.x-car.x)*side;s.x+=s.dir*5*dt;if(e>1420)s.dir=-side;if(e<700)s.dir=side;s.face+=cl(s.dir-s.face,-dt*.5,dt*.5);if(Math.abs(s.face)<.08)s.face=.08*s.dir}if(!s.cvr&&Math.random()<dt*4)pt(s.x-36*s.face,-108,R(-12,12)-s.dir*18,R(-55,-30),1.8,8,'#8a9196',0,13);
   for(const c of s.c){const[x,y]=cp(s,c);let q=null,d=c.k=='mg'?850:0;for(const f of foes){const e=Math.hypot(f.x-x,f.y-y);if(e<d){d=e;q=f}}c.t-=dt;
    if(q){const a=Math.atan2(q.y-y,q.x-x);c.a=a;if(c.t<=0){c.n=(c.n||0)+1;c.t=c.n%6?.1:R(1,2);const e=a+R(-.1,.1);shots.push({x,y,vx:Math.cos(e)*800,vy:Math.sin(e)*800,l:1,p:2})}}
    else if(c.k=='flak'){let e=null;for(const o of ships)if(!o.sink&&!(o.d>.3)&&(!e||Math.abs(o.x-x)<Math.abs(e.x-x)))e=o;if(e){const D=e.x-x;c.a=D>0?-.6:Math.PI+.6;if(c.t<=0&&Math.abs(D)<2600){c.t=R(5,9);bombs.push({k:'s',pal:1,x,y:y-10,vx:D/3+R(-70,70),vy:-640});pt(x+(D>0?34:-34),y-22,0,0,.16,18,'#ffe9a8');noise(.35,500,.12)}}}}}

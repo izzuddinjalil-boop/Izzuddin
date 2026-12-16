@@ -18,10 +18,10 @@
 :root{color-scheme:light dark;--frame:light-dark(#1f6b3a,#0c2a17);--card:light-dark(#fffaf0,#1d2a22);--ink:light-dark(#1f2a1f,#f2efe6);--soft:light-dark(#efe6cf,#2a3a30);--leaf:#2f8f46;--sun:#ffc93c;--wood:#8a5a2b;--red:#d94b3a;--ok:#2f9e5a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--frame);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--frame);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;font-size:calc(17px/var(--y,1));overflow-x:clip;min-height:100vh}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.big{background:var(--sun);color:#3a2a00;font-weight:800;font-size:20px;padding:10px 26px;box-shadow:0 5px 0 #c9971a}
+.big{background:var(--sun);color:#3a2a00;font-weight:800;font-size:calc(20px/var(--y,1));padding:10px 26px;box-shadow:0 5px 0 #c9971a}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 #c9971a}
 .ghost{background:var(--soft);color:var(--ink);font-weight:700}
 h1,h2,h3{line-height:1.05;margin:0 0 10px}
@@ -34,14 +34,16 @@ h1,h2,h3{line-height:1.05;margin:0 0 10px}
 #hud{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#fff;flex-wrap:wrap}
 #hud .me{display:flex;align-items:center;gap:8px;flex:1}
 #hud .face{width:40px;height:52px;background:#ffffff22;border-radius:12px;padding:2px}
-#hud b{font-size:18px}
-.chip{white-space:nowrap;background:#ffffff26;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700}
-.ib{background:#ffffff22;color:#fff;display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:6px 12px}
+#hud b{font-size:calc(18px/var(--y,1))}
+.chip{white-space:nowrap;background:#ffffff26;border-radius:99px;padding:2px 10px;font-size:calc(14px/var(--y,1));font-weight:700}
+button#hudLevel{background:var(--sun);color:#3a2a00;font-size:calc(16px/var(--y,1));font-weight:800;padding:6px 14px;min-height:40px;margin-top:2px}
+.ib{background:#ffffff22;color:#fff;display:flex;align-items:center;gap:6px;font-weight:700;font-size:calc(15px/var(--y,1));padding:6px 12px}
 .ib svg{width:22px;height:22px}
-#hud .stars{color:var(--sun);font-weight:800;font-size:18px}
+@media(max-width:430px){#hud{gap:6px;padding:8px}#hud .ib{padding:6px 9px;min-width:40px}button#hudLevel{font-size:calc(14px/var(--y,1));padding:5px 10px}#hud .face{flex:none}}
+#hud .stars{color:var(--sun);font-weight:800;font-size:calc(18px/var(--y,1))}
 </style>
 <header id="hud" hidden>
-  <div class="me"><div class="face" id="hudFace"></div><div><b id="hudName">Pemain</b><br><span class="chip" id="hudLevel">6–8 tahun</span></div></div>
+  <div class="me"><div class="face" id="hudFace"></div><div><b id="hudName">Pemain</b><br><button class="chip" id="hudLevel" type="button">6–8 tahun ▾</button></div></div>
   <span class="stars" id="hudStars">★ 0</span>
   <button class="ib" id="btnSound" aria-label="Bunyi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="sndWave" d="M16 8q3 4 0 8M19 5q5 7 0 14"/></svg></button>
   <button class="ib" id="btnAch"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 3h10v3h3q0 5-4 6a5 5 0 0 1-3 3v2h3v3H8v-3h3v-2a5 5 0 0 1-3-3Q4 11 4 6h3zm0 5H6q.4 2 1.4 2.7zm10 0v2.7Q18 10 18 8z"/></svg><span id="tAch">Pencapaian</span></button>
@@ -71,7 +73,7 @@ h1,h2,h3{line-height:1.05;margin:0 0 10px}
 @keyframes stp{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
 @keyframes bob{to{transform:translateY(-4%)}}
 @keyframes jump{50%{transform:translateY(-25%)}}
-#hint{position:fixed;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);background:#000a;color:#fff;border-radius:99px;padding:4px 14px;font-size:15px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+#hint{position:fixed;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);background:#000a;color:#fff;border-radius:99px;padding:4px 14px;font-size:calc(15px/var(--y,1));white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
 </style>
 <div id="scroll"><main id="mapWrap">
 <svg id="map" viewBox="0 0 1000 700" aria-label="Peta kampung">
@@ -141,7 +143,7 @@ h1,h2,h3{line-height:1.05;margin:0 0 10px}
 .card{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(100%,600px);box-shadow:0 12px 0 #0004;animation:pop .3s}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 #title .card{text-align:center;border:5px solid var(--sun)}
-#title h1{font-size:clamp(36px,8vw,52px);color:var(--leaf)}
+#title h1{font-size:calc(clamp(36px,8vw,52px)/var(--y,1));color:var(--leaf)}
 #title .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .heroes{display:flex;justify-content:center;gap:4px;margin:6px 0}
 .heroes svg{width:64px;animation:jump 1.6s infinite}
@@ -167,7 +169,7 @@ h1,h2,h3{line-height:1.05;margin:0 0 10px}
 .ages button{background:var(--soft);color:var(--ink);font-weight:800;border:3px solid transparent}
 .ages button[aria-pressed=true]{border-color:var(--leaf);background:light-dark(#dff3df,#244a2e)}
 label{font-weight:700}
-input[type=text],input[type=number]{font:inherit;font-size:18px;width:100%;padding:8px 12px;border-radius:12px;border:3px solid var(--soft);background:light-dark(#fff,#13201a);color:var(--ink);margin:4px 0 12px}
+input[type=text],input[type=number]{font:inherit;font-size:calc(18px/var(--y,1));width:100%;padding:8px 12px;border-radius:12px;border:3px solid var(--soft);background:light-dark(#fff,#13201a);color:var(--ink);margin:4px 0 12px}
 </style>
 <section class="ov" id="pick" hidden>
   <div class="card">
@@ -184,25 +186,25 @@ input[type=text],input[type=number]{font:inherit;font-size:18px;width:100%;paddi
 <style>
 #quiz .card{border:5px solid var(--sun)}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.qh h3{font-size:24px;color:var(--leaf);margin:0}
+.qh h3{font-size:calc(24px/var(--y,1));color:var(--leaf);margin:0}
 .dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--soft)}
 .dots i.ok{background:var(--ok)}.dots i.no{background:var(--red)}.dots i.cur{outline:3px solid var(--sun)}
-#qText{font-size:clamp(20px,4.6vw,24px);font-weight:700;margin:6px 0 10px}
+#qText{font-size:calc(clamp(20px,4.6vw,24px)/var(--y,1));font-weight:700;margin:6px 0 10px}
 #qVis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:20px;margin-bottom:12px}
 #qVis svg{width:38px;height:38px}
 #qVis .wide{width:min(160px,40vw);height:auto}
-.tile{background:var(--soft);border-radius:12px;font-size:28px;font-weight:800;min-width:46px;padding:2px 10px;text-align:center}
+.tile{background:var(--soft);border-radius:12px;font-size:calc(28px/var(--y,1));font-weight:800;min-width:46px;padding:2px 10px;text-align:center}
 .tile.q{background:var(--sun);color:#3a2a00}
-.plus{font-size:30px;font-weight:800}
+.plus{font-size:calc(30px/var(--y,1));font-weight:800}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opts button{background:light-dark(#fff,#13201a);color:var(--ink);border:3px solid var(--soft);font-size:20px;font-weight:800;min-height:62px;line-height:1.15}
+.opts button{background:light-dark(#fff,#13201a);color:var(--ink);border:3px solid var(--soft);font-size:calc(20px/var(--y,1));font-weight:800;min-height:62px;line-height:1.15}
 .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff;animation:jump .4s}
 .opts button.no{background:var(--red);border-color:var(--red);color:#fff;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-#fb{min-height:30px;font-weight:800;font-size:19px;margin:10px 0 6px;text-align:center}
+#fb{min-height:30px;font-weight:800;font-size:calc(19px/var(--y,1));margin:10px 0 6px;text-align:center}
 #btnNext{width:100%}
 .res{text-align:center}
-.bigstars{font-size:64px;letter-spacing:6px;color:#d0c6ad}
+.bigstars{font-size:calc(64px/var(--y,1));letter-spacing:6px;color:#d0c6ad}
 .bigstars span{display:inline-block}.bigstars .on{color:var(--sun);animation:starp .5s both}
 .bigstars .on:nth-child(2){animation-delay:.35s}.bigstars .on:nth-child(3){animation-delay:.7s}
 @keyframes starp{from{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}}
@@ -215,12 +217,12 @@ input[type=text],input[type=number]{font:inherit;font-size:18px;width:100%;paddi
 <style>
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
 .badge{background:var(--soft);border-radius:16px;padding:10px;text-align:center}
-.badge .md{width:56px;height:56px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;background:#c8bfa8;color:#fff}
+.badge .md{width:56px;height:56px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;font-size:calc(28px/var(--y,1));font-weight:800;background:#c8bfa8;color:#fff}
 .badge.got .md{background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a412);color:#7a4b00;box-shadow:0 3px 0 #b07c00}
-.badge b{display:block;font-size:16px;line-height:1.1}.badge small{font-size:13px;opacity:.85;display:block;line-height:1.2}
+.badge b{display:block;font-size:calc(16px/var(--y,1));line-height:1.1}.badge small{font-size:calc(13px/var(--y,1));opacity:.85;display:block;line-height:1.2}
 .badge:not(.got){opacity:.6}
 .statrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stat{background:var(--soft);border-radius:14px;padding:8px 12px}.stat b{font-size:26px;color:var(--leaf);display:block;line-height:1.1}
+.stat{background:var(--soft);border-radius:14px;padding:8px 12px}.stat b{font-size:calc(26px/var(--y,1));color:var(--leaf);display:block;line-height:1.1}
 </style>
 <section class="ov" id="ach" hidden>
   <div class="card">
@@ -235,11 +237,11 @@ input[type=text],input[type=number]{font:inherit;font-size:18px;width:100%;paddi
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
 .seg button{background:var(--soft);color:var(--ink);font-weight:800;border:3px solid transparent}
 .seg button[aria-pressed=true]{border-color:var(--leaf);background:light-dark(#dff3df,#244a2e)}
-table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:calc(15px/var(--y,1))}
 th,td{padding:6px;border-bottom:2px solid var(--soft);text-align:center}th:first-child,td:first-child{text-align:start}
 td.s{color:#d79b00;font-weight:800;letter-spacing:1px}
 .danger{background:var(--red);color:#fff;font-weight:800}
-.note{font-size:14px;opacity:.85}
+.note{font-size:calc(14px/var(--y,1));opacity:.85}
 </style>
 <section class="ov" id="parent" hidden>
   <div class="card" id="parCard"></div>
@@ -258,6 +260,12 @@ td.s{color:#d79b00;font-weight:800;letter-spacing:1px}
 #inst h3{color:var(--leaf);margin-top:12px}
 #inst .url{background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:800;overflow-wrap:anywhere}
 </style>
+<style>
+#ageCard{text-align:center;border:5px solid var(--sun);width:min(100%,420px)}
+#ageCard .lv{display:block;width:100%;min-height:68px;margin:0 0 10px;background:var(--soft);color:var(--ink);font-size:calc(26px/var(--y,1));font-weight:800;border:4px solid transparent}
+#ageCard .lv[aria-pressed=true]{border-color:var(--leaf);background:light-dark(#dff3df,#244a2e)}
+</style>
+<section class="ov" id="age" hidden><div class="card" id="ageCard"></div></section>
 <section class="ov" id="lock" hidden><div class="card" style="text-align:center;border:5px solid var(--sun)" id="lockCard"></div></section>
 <section class="ov" id="inst" hidden><div class="card" id="instCard"></div></section>
 <div id="toast" role="status"></div>
@@ -284,8 +292,8 @@ function av(c){
  else front=`<path d="M17 27Q17 14 30 14Q43 14 43 27Q38 20 30 20Q22 20 17 27Z" fill="${c.hair}"/><path d="M15 23Q15 9 30 9Q45 9 45 23Z" fill="${c.hat}"/><rect x="38" y="20" width="15" height="4.5" rx="2.2" fill="${c.hat}"/>`;
  return `<svg viewBox="0 0 60 80" aria-hidden="true"><rect class="lg l1" x="21" y="58" width="7.5" height="17" rx="3.5" fill="#2d3a5a"/><rect class="lg l2" x="31.5" y="58" width="7.5" height="17" rx="3.5" fill="#2d3a5a"/>${back}<rect x="11" y="42" width="7" height="16" rx="3.5" fill="${c.skin}"/><rect x="42" y="42" width="7" height="16" rx="3.5" fill="${c.skin}"/><rect x="17" y="39" width="26" height="23" rx="9" fill="${c.top}"/><circle cx="30" cy="28" r="13" fill="${c.skin}"/><circle cx="25" cy="28" r="1.9" fill="#222"/><circle cx="35" cy="28" r="1.9" fill="#222"/><circle cx="22" cy="32" r="2.4" fill="#f59a9a" opacity=".6"/><circle cx="38" cy="32" r="2.4" fill="#f59a9a" opacity=".6"/><path d="M25 33Q30 37.5 35 33" stroke="#222" stroke-width="1.8" fill="none" stroke-linecap="round"/>${front}</svg>`}
 
-const T={ms:{start:'Mula Main',parents:'Ibu Bapa & Guru',tag:'Teroka kampung, jawab cabaran, kumpul bintang!',pick:'Pilih watak kamu',name:'Nama kamu',age:'Tahap umur',go:'Jom!',ach:'Pencapaian',back:'Kembali',next:'Seterusnya',finish:'Lihat keputusan',ok:['Betul! Hebat!','Pandai!','Syabas!','Tepat sekali!'],no:'Hampir! Jawapannya:',got:'Kamu jawab betul',again:'Main lagi',toMap:'Ke peta',hint:'Ketik satu tempat untuk berjalan ke sana.',gate:'Untuk ibu bapa & guru',gateQ:'Jawab soalan ini untuk masuk:',enter:'Masuk',lang:'Bahasa permainan',sound:'Bunyi',on:'Hidup',off:'Mati',stats:'Rekod bintang mengikut tahap',reset:'Padam semua rekod',sure:'Ketik sekali lagi untuk padam',done:'Rekod telah dipadam.',place:'Tempat',correct:'Jawapan betul',streak:'Betul berturut-turut (terbaik)',stars:'Jumlah bintang',played:'Aktiviti dimainkan',newAch:'Pencapaian baharu!',yrs:'tahun',change:'Tukar watak',tryg:'Cuba lagi.',player:'Pemain',noteP:'Rekod disimpan dalam pelayar ini sahaja.',levelP:'Tahap umur pemain',home:'Selamat pulang! Inilah pencapaian kamu.',map:'Peta kampung',close:'Tutup'},
-en:{start:'Start Playing',parents:'Parents & Teachers',tag:'Explore the village, take on challenges, collect stars!',pick:'Choose your character',name:'Your name',age:'Age level',go:"Let's go!",ach:'Achievements',back:'Back',next:'Next',finish:'See results',ok:['Correct! Great!','Clever!','Well done!','Spot on!'],no:'Almost! The answer is:',got:'You answered correctly',again:'Play again',toMap:'To map',hint:'Tap a place to walk there.',gate:'For parents & teachers',gateQ:'Answer this to enter:',enter:'Enter',lang:'Game language',sound:'Sound',on:'On',off:'Off',stats:'Star record by level',reset:'Delete all records',sure:'Tap again to delete',done:'Records deleted.',place:'Place',correct:'Correct answers',streak:'Best correct streak',stars:'Total stars',played:'Activities played',newAch:'New achievement!',yrs:'years',change:'Change character',tryg:'Try again.',player:'Player',noteP:'Records are saved in this browser only.',levelP:"Player's age level",home:'Welcome home! Here are your achievements.',map:'Village map',close:'Close'}};
+const T={ms:{start:'Mula Main',parents:'Ibu Bapa & Guru',tag:'Teroka kampung, jawab cabaran, kumpul bintang!',pick:'Pilih watak kamu',name:'Nama kamu',age:'Tahap umur',ageT:'Pilih umur',go:'Jom!',ach:'Pencapaian',back:'Kembali',next:'Seterusnya',finish:'Lihat keputusan',ok:['Betul! Hebat!','Pandai!','Syabas!','Tepat sekali!'],no:'Hampir! Jawapannya:',got:'Kamu jawab betul',again:'Main lagi',toMap:'Ke peta',hint:'Ketik satu tempat untuk berjalan ke sana.',gate:'Untuk ibu bapa & guru',gateQ:'Jawab soalan ini untuk masuk:',enter:'Masuk',lang:'Bahasa permainan',sound:'Bunyi',on:'Hidup',off:'Mati',stats:'Rekod bintang mengikut tahap',reset:'Padam semua rekod',sure:'Ketik sekali lagi untuk padam',done:'Rekod telah dipadam.',place:'Tempat',correct:'Jawapan betul',streak:'Betul berturut-turut (terbaik)',stars:'Jumlah bintang',played:'Aktiviti dimainkan',newAch:'Pencapaian baharu!',yrs:'tahun',change:'Tukar watak',tryg:'Cuba lagi.',player:'Pemain',noteP:'Rekod disimpan dalam pelayar ini sahaja.',levelP:'Tahap umur pemain',home:'Selamat pulang! Inilah pencapaian kamu.',map:'Peta kampung',close:'Tutup'},
+en:{start:'Start Playing',parents:'Parents & Teachers',tag:'Explore the village, take on challenges, collect stars!',pick:'Choose your character',name:'Your name',age:'Age level',ageT:'Choose age',go:"Let's go!",ach:'Achievements',back:'Back',next:'Next',finish:'See results',ok:['Correct! Great!','Clever!','Well done!','Spot on!'],no:'Almost! The answer is:',got:'You answered correctly',again:'Play again',toMap:'To map',hint:'Tap a place to walk there.',gate:'For parents & teachers',gateQ:'Answer this to enter:',enter:'Enter',lang:'Game language',sound:'Sound',on:'On',off:'Off',stats:'Star record by level',reset:'Delete all records',sure:'Tap again to delete',done:'Records deleted.',place:'Place',correct:'Correct answers',streak:'Best correct streak',stars:'Total stars',played:'Activities played',newAch:'New achievement!',yrs:'years',change:'Change character',tryg:'Try again.',player:'Player',noteP:'Records are saved in this browser only.',levelP:"Player's age level",home:'Welcome home! Here are your achievements.',map:'Village map',close:'Close'}};
 const LOCN={ms:{rumah:['Rumah',''],kedai:['Kedai Runcit','Matematik Wang'],sekolah:['Sekolah','Bahasa'],kebun:['Kebun','Sains'],jeti:['Jeti Sungai','Nombor & Pola'],balai:['Balai Raya','Bentuk & Masa']},
 en:{rumah:['Home',''],kedai:['Grocery Shop','Money Maths'],sekolah:['School','Language'],kebun:['Garden','Science'],jeti:['River Jetty','Numbers & Patterns'],balai:['Village Hall','Shapes & Time']}};
 const POS={rumah:[150,560],kedai:[430,520],sekolah:[760,560],kebun:[220,250],jeti:[560,300],balai:[850,440]};
@@ -384,11 +392,14 @@ balai(l){
  const a=R(30,80),b=R(30,150-a);return {q:L(`Dua sudut sebuah segi tiga ialah ${a}° dan ${b}°. Berapakah sudut ketiga?`,`Two angles of a triangle are ${a}° and ${b}°. What is the third angle?`),vis:poly(3),...numOpts(180-a-b,15,v=>v+'°',1)}}};
 
 /* screens */
-function show(id){['title','pick','quiz','ach','parent','inst','lock'].forEach(s=>$('#'+s).hidden=s!=id);const onMap=!id||id=='quiz'||id=='ach'||id=='parent';$('#hud').hidden=!S.name||id=='title'||id=='pick';$('#hint').hidden=!!id}
+// Some phones and in-app browsers enlarge all text. Measure by how much, so words and answers stay inside their boxes.
+function fitText(){const d=document.createElement('span'),w='JOM TEROKA KAMPUNG';d.textContent=w;d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:700 50px Arial,sans-serif';document.body.append(d);const c=document.createElement('canvas').getContext('2d');c.font='700 50px Arial,sans-serif';const z=d.getBoundingClientRect().width/c.measureText(w).width||1;d.remove();document.documentElement.style.setProperty('--y',Math.max(1,z/1.12).toFixed(3))}
+fitText();addEventListener('load',fitText);addEventListener('resize',fitText);
+function show(id){['title','pick','quiz','ach','parent','inst','lock','age'].forEach(s=>$('#'+s).hidden=s!=id);const onMap=!id||id=='quiz'||id=='ach'||id=='parent';$('#hud').hidden=!S.name||id=='title'||id=='pick';$('#hint').hidden=!!id}
 function texts(){const x=t();document.documentElement.lang=S.lang;
  $('#btnStart').textContent=x.start;if(!FULL){$('#demoNote').hidden=false;$('#demoNote').textContent=DM[S.lang].note;$('#btnBuy').hidden=false;$('#btnBuy').textContent=DM[S.lang].buy;$('#btnBuy').href=SALES}$('#btnInst').textContent=IT[S.lang].btn;$('#btnParent2').textContent=x.parents;$('#tPar').textContent=x.parents;$('#tTag').textContent=x.tag;$('#tPick').textContent=x.pick;$('#tName').textContent=x.name;$('#tAge').textContent=x.age;$('#btnGo').textContent=x.go;$('#tAch').textContent=x.ach;$('#tAchT').textContent=x.ach;$('#btnAchBack').textContent=x.back;$('#btnChange').textContent=x.change;$('#hint').textContent=x.hint;$('#map').setAttribute('aria-label',x.map);$('#btnSound').setAttribute('aria-label',x.sound);
  Object.entries(LOCN[S.lang]).forEach(([k,[n,u]])=>{$('#n-'+k).textContent=n;const e=$('#u-'+k);if(e)e.textContent=u});$('#nm').placeholder=x.player;renderAges();hud()}
-function hud(){$('#hudFace').innerHTML=av(chr());$('#hudName').textContent=S.name||t().player;$('#hudLevel').textContent=LV[S.level-1]+' '+t().yrs;$('#hudStars').textContent='★ '+totalStars();$('#sndWave').style.display=S.sound?'':'none';
+function hud(){$('#hudFace').innerHTML=av(chr());$('#hudName').textContent=S.name||t().player;$('#hudLevel').textContent=LV[S.level-1]+' '+t().yrs+' ▾';$('#hudLevel').setAttribute('aria-label',t().ageT+' '+LV[S.level-1]+' '+t().yrs);$('#hudStars').textContent='★ '+totalStars();$('#sndWave').style.display=S.sound?'':'none';
  GAMES.forEach(g=>{const b=S.best[S.level+'-'+g]||0;$('#s-'+g).textContent=(!FULL&&!OPEN.includes(g))?'🔒 '+DM[S.lang].tag:'★'.repeat(b)+'☆'.repeat(3-b)})}
 function place(id,anim){const [x,y]=POS[id];const p=$('#player');p.style.left=((x-82)/10)+'%';p.style.top=((y+32)/7)+'%'}
 
@@ -401,6 +412,13 @@ $('#ages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#btnStart').onclick=()=>{sfx.click();if(S.name){show(null);return}openPick()};
 function openPick(){pickChar=S.char;pickLv=S.level;$('#nm').value=S.name;renderChars();renderAges();show('pick')}
 $('#btnGo').onclick=()=>{sfx.ok();S.name=$('#nm').value.trim()||t().player;S.char=pickChar;S.level=pickLv;if(S.level==3)S.played3=true;save();$('#player').innerHTML=av(chr());hud();show(null);checkAch()};
+
+/* quick age change: one tap on the map, one tap to choose */
+function openAge(){if(moving)return;sfx.click();const x=t();
+ $('#ageCard').innerHTML=`<h2>${esc(x.ageT)}</h2>${LV.map((v,i)=>`<button class="lv" data-l="${i+1}" aria-pressed="${S.level==i+1}">${v} ${esc(x.yrs)}</button>`).join('')}<button class="ghost" id="ageBack" style="width:100%">${esc(x.back)}</button>`;
+ show('age');$('#ageBack').onclick=()=>{sfx.click();show(null)};
+ $$('#ageCard .lv').forEach(b=>b.onclick=()=>{sfx.ok();S.level=+b.dataset.l;pickLv=S.level;save();hud();show(null)})}
+$('#hudLevel').onclick=openAge;
 
 /* moving */
 let moving=false;
@@ -427,7 +445,7 @@ function answer(b){Q.done=true;const ok=b.dataset.o==Q.cur.ans,x=t();Q.res[Q.i]=
  const d=$$('.dots i')[Q.i];d.className=ok?'ok':'no';$('#btnNext').hidden=false;$('#btnNext').focus();save();checkAch()}
 function results(){const x=t(),n=Q.res.filter(Boolean).length,st=n==5?3:n==4?2:n>=3?1:0,k=S.level+'-'+Q.id;
  S.best[k]=Math.max(S.best[k]||0,st);S.played++;if(n==5)S.perfects++;if(S.level==3)S.played3=true;save();hud();
- $('#qCard').innerHTML=`<div class="res"><h2>${esc(LOCN[S.lang][Q.id][0])}</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div><p style="font-size:20px;font-weight:700">${esc(x.got)} ${n}/5</p><div class="row"><button class="big" id="btnAgain">${esc(x.again)}</button><button class="ghost" id="btnMap">${esc(x.toMap)}</button></div></div>`;
+ $('#qCard').innerHTML=`<div class="res"><h2>${esc(LOCN[S.lang][Q.id][0])}</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div><p style="font-size:calc(20px/var(--y,1));font-weight:700">${esc(x.got)} ${n}/5</p><div class="row"><button class="big" id="btnAgain">${esc(x.again)}</button><button class="ghost" id="btnMap">${esc(x.toMap)}</button></div></div>`;
  for(let i=0;i<st;i++)setTimeout(()=>sfx.star(i),350*i+200);if(st)confetti(st*20);
  const p=$('#player');p.classList.add('cheer');setTimeout(()=>p.classList.remove('cheer'),1400);
  $('#btnAgain').onclick=()=>{sfx.click();startQuiz(Q.id)};$('#btnMap').onclick=()=>{sfx.click();show(null)};checkAch()}
@@ -444,7 +462,7 @@ $('#btnSound').onclick=()=>{S.sound=!S.sound;save();hud();sfx.click()};
 /* parents */
 let gate=null,resetArm=false;
 function openParent(){sfx.click();const x=t();gate=[R(6,9),R(6,9)];resetArm=false;
- $('#parCard').innerHTML=`<h2>${esc(x.gate)}</h2><p>${esc(x.gateQ)}</p><p style="font-size:30px;font-weight:800;margin:0">${gate[0]} × ${gate[1]} = ?</p><input type="number" id="gIn" inputmode="numeric"><p id="gMsg" style="color:var(--red);min-height:24px;margin:0"></p><div style="display:flex;gap:10px"><button class="big" id="gOk">${esc(x.enter)}</button><button class="ghost" id="gBack">${esc(x.back)}</button></div>`;
+ $('#parCard').innerHTML=`<h2>${esc(x.gate)}</h2><p>${esc(x.gateQ)}</p><p style="font-size:calc(30px/var(--y,1));font-weight:800;margin:0">${gate[0]} × ${gate[1]} = ?</p><input type="number" id="gIn" inputmode="numeric"><p id="gMsg" style="color:var(--red);min-height:24px;margin:0"></p><div style="display:flex;gap:10px"><button class="big" id="gOk">${esc(x.enter)}</button><button class="ghost" id="gBack">${esc(x.back)}</button></div>`;
  show('parent');$('#gIn').focus();const tryIt=()=>{if(+$('#gIn').value==gate[0]*gate[1])parentPanel();else{sfx.bad();$('#gMsg').textContent=t().tryg}};$('#gOk').onclick=tryIt;$('#gIn').onkeydown=e=>{if(e.key=='Enter')tryIt()};$('#gBack').onclick=back}
 const back=()=>{sfx.click();show(S.name?null:'title')};
 function parentPanel(){const x=t();
@@ -466,7 +484,7 @@ $('#btnParent').onclick=openParent;$('#btnParent2').onclick=openParent;
 const FULL=false,PAGE='jomteroka.html',SALES='https://izzuddinjalil-boop.github.io/Izzuddin/jomteroka-jual.html';
 const OPEN=['rumah','kedai'];
 const DM={ms:{note:'Versi percubaan: Kedai Runcit percuma. 4 tempat lagi dalam versi penuh.',buy:'Dapatkan versi penuh RM9.90',lockT:'Tempat ini dalam versi penuh',lockP:'Versi penuh membuka Sekolah, Kebun, Jeti Sungai dan Balai Raya, untuk ketiga-tiga tahap umur. RM9.90 sekali bayar.',ask:'Minta ibu bapa atau guru tekan butang ini.',back:'Kembali ke peta',tag:'Versi penuh'},en:{note:'Trial version: the Grocery Shop is free. 4 more places in the full version.',buy:'Get the full version RM9.90',lockT:'This place is in the full version',lockP:'The full version unlocks the School, Garden, River Jetty and Village Hall, for all three age levels. RM9.90, one payment.',ask:'Ask a parent or teacher to tap this button.',back:'Back to map',tag:'Full version'}};
-function lockMsg(){sfx.click();const x=DM[S.lang];$('#lockCard').innerHTML=`<h2>${esc(x.lockT)}</h2><p>${esc(x.lockP)}</p><p style="font-size:15px">${esc(x.ask)}</p><a class="big" href="${SALES}" style="display:block;text-decoration:none;margin-bottom:10px">${esc(x.buy)}</a><button class="ghost" id="lockBack" style="width:100%">${esc(x.back)}</button>`;show('lock');$('#lockBack').onclick=()=>{sfx.click();show(null)}}
+function lockMsg(){sfx.click();const x=DM[S.lang];$('#lockCard').innerHTML=`<h2>${esc(x.lockT)}</h2><p>${esc(x.lockP)}</p><p style="font-size:calc(15px/var(--y,1))">${esc(x.ask)}</p><a class="big" href="${SALES}" style="display:block;text-decoration:none;margin-bottom:10px">${esc(x.buy)}</a><button class="ghost" id="lockBack" style="width:100%">${esc(x.back)}</button>`;show('lock');$('#lockBack').onclick=()=>{sfx.click();show(null)}}
 
 /* install */
 const URL_GH='https://izzuddinjalil-boop.github.io/Izzuddin/'+PAGE;

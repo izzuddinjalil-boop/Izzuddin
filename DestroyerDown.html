@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Destroyer Down">
 <meta name="theme-color" content="#13283a">
-<meta name="description" content="Fly a strike plane and sink the destroyer. 12 missions. Plays on phone, tablet and computer.">
+<meta name="description" content="Fly a strike jet and sink the destroyer. 12 missions. Plays on phone, tablet and computer.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#13283a;color:#f4efe2;font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -68,7 +68,7 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
  <p>Fly in low, dodge the flak and send the destroyer to the bottom.</p>
  <div id="lv" aria-label="Choose mission"></div>
  <div class="row"><button class="go" id="play">Fly</button><button id="how">How to play</button></div>
- <div class="row"><button id="dl">Download game</button><button id="share" hidden>Share</button></div>
+ <div class="row"><button id="inst">Install game</button><button id="dl">Download file</button><button id="share" hidden>Share</button></div>
  <p id="best"></p>
 </div></div>
 <div class="ov" id="help" hidden><div class="in">
@@ -81,6 +81,16 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
  </table>
  <p>Your plane repairs itself if you stay out of enemy fire for a few seconds.</p>
  <div class="row"><button class="go" id="back">Back</button></div>
+</div></div>
+<div class="ov" id="ihelp" hidden><div class="in">
+ <h2>Install the game</h2>
+ <table>
+ <tr><td>Android</td><td>In Chrome, tap the ⋮ menu, then Add to Home screen or Install app.</td></tr>
+ <tr><td>iPhone, iPad</td><td>In Safari, tap Share, then Add to Home Screen. Open the new icon once while online.</td></tr>
+ <tr><td>Computer</td><td>In Chrome or Edge, click the install icon in the address bar.</td></tr>
+ </table>
+ <p>After that it plays without internet.</p>
+ <div class="row"><button class="go" id="iback">Back</button></div>
 </div></div>
 <div class="ov" id="end" hidden><div class="in"><h2 id="et"></h2><p id="ep"></p>
  <div class="row"><button class="go" id="e1"></button><button id="e2">Menu</button></div></div></div>
@@ -107,7 +117,8 @@ function audio(){if(ac){if(ac.state!='running')ac.resume();return}
  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
  ac=new A();master=ac.createGain();master.gain.value=store.m?0:.5;master.connect(ac.destination);
  nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- eng=ac.createOscillator();eng.type='sawtooth';eng.frequency.value=70;const f=ac.createBiquadFilter();f.frequency.value=260;engG=ac.createGain();engG.gain.value=0;eng.connect(f);f.connect(engG);engG.connect(master);eng.start()}
+ engG=ac.createGain();engG.gain.value=0;engG.connect(master);eng=ac.createOscillator();eng.type='sine';eng.frequency.value=900;const wg=ac.createGain();wg.gain.value=.05;eng.connect(wg);wg.connect(engG);
+ const jb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),jd=jb.getChannelData(0);for(let i=0;i<jd.length;i++)jd[i]=Math.random()*2-1;const js=ac.createBufferSource(),jf=ac.createBiquadFilter();js.buffer=jb;js.loop=true;jf.frequency.value=420;js.connect(jf);jf.connect(engG);js.start();eng.start()}
 function noise(dur,freq,vol,end){if(!ac||store.m)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
  s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(end||freq/4,t+dur);
  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random()*.5);s.stop(t+dur)}
@@ -186,7 +197,7 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
   if(P.hp<45&&Math.random()<dt*28)pt(P.x,P.y,R(-20,20),R(-30,0),1.1,7,P.hp<25?'#2b2c2e':'#73787c',0,14);
   for(const s of ships)if(inShip(s,P.x,P.y)&&P.inv<=0){hitP(35);P.y-=20;P.a=Math.cos(P.a)<0?Math.PI+.9:-.9;P.inv=Math.max(P.inv,1);boom(P.x,P.y+20,.5)}
  }else{P.dead+=dt;if(P.dead>2.3&&!doneT){if(lives>0){const b=lives;respawn();lives=b}else return finish(false)}}
- if(engG){engG.gain.value=P.dead?0:.07;eng.frequency.value=55+P.v*.07}
+ if(engG){engG.gain.value=P.dead?0:.16;eng.frequency.value=620+P.v*1.1}
  // ships
  const px=P.x+Math.cos(P.a)*P.v*0,alive=!P.dead&&!doneT;let left=0;
  for(const s of ships){if(s.sink){s.sink+=dt;if(Math.random()<dt*14)pt(s.x+R(-260,260),Math.min(0,-30+s.sink*14),R(-10,10),R(-80,-30),2,R(12,24),'#2b2d30',0,18);if(Math.random()<dt*9)pt(s.x+R(-260,260),4,0,R(-60,-20),.7,R(4,9),'#cfe2e6',100);continue}
@@ -229,14 +240,20 @@ let hk='';function hud(){let h=0,m=0;for(const s of ships){h+=s.hull;m+=s.mx}con
  $('bomb').lastChild.textContent=P.b;$('torp').lastChild.textContent=P.tp;$('bomb').classList.toggle('no',P.b<1);$('torp').classList.toggle('no',P.tp<1)}
 
 /* draw */
-function plane(x,y,a,roll,col,dk,t){X.save();X.translate(x,y);X.rotate(a);X.scale(1,Math.abs(roll)<.15?.15*(roll<0?-1:1):roll);
- X.fillStyle=col;X.beginPath();X.moveTo(31,-5);X.quadraticCurveTo(34,1,30,6);X.quadraticCurveTo(4,11,-34,1);X.lineTo(-34,-3);X.quadraticCurveTo(-8,-8,4,-8);X.closePath();X.fill();
- X.fillStyle=dk;X.beginPath();X.moveTo(-34,0);X.lineTo(-39,-17);X.lineTo(-30,-17);X.lineTo(-19,-4);X.fill();
- X.beginPath();X.moveTo(31,-5);X.quadraticCurveTo(34,1,30,6);X.lineTo(22,7);X.lineTo(22,-6);X.fill();
- X.fillStyle='#bfe0ea';X.beginPath();X.moveTo(11,-7);X.quadraticCurveTo(5,-15,-4,-14);X.quadraticCurveTo(-11,-12,-14,-6);X.fill();X.strokeStyle=dk;X.lineWidth=1.4;X.beginPath();X.moveTo(3,-13);X.lineTo(3,-7);X.moveTo(-5,-14);X.lineTo(-5,-7);X.stroke();
- X.fillStyle=dk;X.beginPath();X.ellipse(2,3,16,3.6,.06,0,TAU);X.fill();X.beginPath();X.ellipse(-30,-2,8,2,0,0,TAU);X.fill();
- X.fillStyle='#f4efe2';X.beginPath();X.arc(-15,-.5,4,0,TAU);X.fill();X.fillStyle=t;X.beginPath();X.arc(-15,-.5,2.3,0,TAU);X.fill();
- X.fillStyle='#e8e8e060';X.beginPath();X.ellipse(35,0,2,18+Math.sin(T*60)*2,0,0,TAU);X.fill();X.fillStyle=t;X.beginPath();X.ellipse(34,0,4,3,0,0,TAU);X.fill();X.restore()}
+function plane(x,y,a,roll,col,dk,t){X.save();X.translate(x,y);X.rotate(a);X.scale(1.12,(Math.abs(roll)<.15?.15*(roll<0?-1:1):roll)*1.12);
+ const fl=20+Math.sin(T*55+x)*5; // afterburner
+ X.fillStyle='#ff8a3ccc';X.beginPath();X.moveTo(-37,-4.500);X.quadraticCurveTo(-46,-4,-38-fl,0);X.quadraticCurveTo(-46,5,-37,4.500);X.fill();X.fillStyle='#fff3c4';X.beginPath();X.moveTo(-37,-2.500);X.lineTo(-38-fl*.55,0);X.lineTo(-37,2.500);X.fill();
+ X.fillStyle=dk;X.fillRect(-39,-5,8,10); // nozzle
+ poly(dk,-14,-5,-31,-24,-39,-24,-34,-4); // tail fin
+ poly(t,-31,-24,-39,-24,-38,-20,-27.500,-20);
+ X.fillStyle=col;X.beginPath();X.moveTo(48,1);X.quadraticCurveTo(30,-5,16,-7);X.lineTo(-20,-7);X.lineTo(-35,-5);X.lineTo(-35,5);X.lineTo(-6,8);X.lineTo(12,8);X.quadraticCurveTo(32,5,48,1);X.fill(); // body
+ X.fillStyle='#ffffff2b';X.beginPath();X.moveTo(44,0);X.quadraticCurveTo(28,-4,16,-6);X.lineTo(-33,-4);X.lineTo(-33,-2);X.lineTo(16,-2.500);X.fill();
+ poly(dk,48,1,36,-2.400,36,3.500); // nose
+ poly(dk,14,4,8,10,-8,10,-12,6,4,4); // air intake
+ X.fillStyle='#bfe0ea';X.beginPath();X.moveTo(27,-5);X.quadraticCurveTo(17,-14,6,-12);X.quadraticCurveTo(-1,-10,-5,-6.500);X.lineTo(16,-6.500);X.fill();X.strokeStyle=dk;X.lineWidth=1.3;X.beginPath();X.moveTo(11,-12);X.lineTo(9,-6.500);X.stroke();
+ poly(dk,10,1,-20,7,-27,7,-17,0); // swept wing
+ poly(dk,-24,1,-38,6,-42,6,-34,0);
+ X.fillStyle='#f4efe2';X.fillRect(-12,5.500,13,2.600);X.beginPath();X.arc(-24,-2,3.400,0,TAU);X.fill();X.fillStyle=t;X.beginPath();X.arc(-24,-2,1.900,0,TAU);X.fill();X.restore()}
 function poly(c,...p){X.fillStyle=c;X.beginPath();for(let i=0;i<p.length;i+=2)X.lineTo(p[i],p[i+1]);X.closePath();X.fill()}
 function ship(s){X.save();const k=s.sink;X.translate(s.x,Math.sin(T*1.1+s.bob)*2+(k?k*k*9:0));X.scale(s.face,1);X.rotate(Math.sin(T*.8+s.bob)*.006+(k?-Math.min(.5,k*.09):0));
  const a='#76838b',b='#5b6870',d='#3d484f',l='#95a1a6';
@@ -291,7 +308,7 @@ function draw(){const S=SKIES[(lvl-1)%4];X.setTransform(dpr,0,0,dpr,0,0);const h
 /* screens */
 let touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,t0=0;
 const IC=['<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 6q3 4 0 8M16.500 3q5.500 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/>','<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 7l5 6M19 7l-5 6" stroke="currentColor" stroke-width="2"/>'];
-function show(){$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg width="20" height="20" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
+function show(){$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('ihelp').hidden=mode!='ihelp';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg width="20" height="20" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
  if(mode!='play'){gun=false;for(const k in K)K[k]=0;stick.id=null;stick.dx=stick.dy=0;if(engG)engG.gain.value=0;$('msg').style.opacity=0}
  if(mode=='menu'){$('best').textContent=store.hi?'Best score: '+store.hi:'';$('lv').innerHTML='';for(let i=1;i<=NL;i++){const b=document.createElement('button');b.textContent=i;b.disabled=i>store.u;b.setAttribute('aria-label','Mission '+i);if(i==sel)b.className='sel';b.onclick=()=>{sel=i;show()};$('lv').append(b)}}}
 function card(t,p,b){$('et').textContent=t;$('ep').textContent=p;$('e1').textContent=b}
@@ -305,13 +322,19 @@ $('mute').onclick=()=>{store.m=store.m?0:1;audio();if(master)master.gain.value=s
 $('e1').onclick=()=>{if(mode=='pause')resume();else if(mode=='win'){audio();lives=Math.min(3,lives+1);start(lvl+1)}else fresh(mode=='all'?1:lvl)};
 $('e2').onclick=()=>{mode='menu';demo();show()};
 $('dl').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([PAGE],{type:'text/html'}));a.href=u;a.download='DestroyerDown.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+// Installable and offline when opened from the website. The saved file needs none of this.
+const web=location.protocol=='https:',app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let ask=null;
+if(!web||app)$('inst').hidden=true;
+if(web){const l=document.createElement('link');l.rel='manifest';l.href='DestroyerDown.webmanifest';document.head.append(l);if('serviceWorker'in navigator)navigator.serviceWorker.register('DestroyerDown-sw.js',{scope:'./DestroyerDown'}).catch(()=>{})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt()}else{mode='ihelp';show()}};$('iback').onclick=()=>{mode='menu';show()};
 if(navigator.share&&/^https?/.test(location.protocol)){$('share').hidden=false;$('share').onclick=()=>navigator.share({title:'Destroyer Down',url:location.href}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(ac)ac.suspend()}else if(ac)ac.resume()});addEventListener('blur',()=>{for(const k in K)K[k]=0});
 function demo(){lvl=2;ships=[mkShip(WW/2,1)];ships[0].dir=ships[0].face=1;foes=[];shots=[];flak=[];bombs=[];parts=[];mis=[];P={x:WW/2+60,y:-330,a:.12,roll:1,hp:100,inv:0,b:6,tp:2,v:330,dead:0};hk=''}
 function ds(){cx=WW/2-vw*(sw>sh?.62:.5);cy=bot-vh;P.x=WW/2+Math.sin(T*.3)*120;P.y=-300+Math.sin(T*.7)*25;ships[0].x=WW/2+20;if(Math.random()<.2)pt(ships[0].x-36,-108,R(-30,-10),R(-55,-30),1.8,8,'#4c5256',0,13);for(const p of parts){p.l-=.016;p.x+=p.vx*.016;p.y+=p.vy*.016;p.r+=p.gr*.016}parts=parts.filter(p=>p.l>0)}
 demo();show();
 // home-screen icon
-{const i=document.createElement('canvas');i.width=i.height=180;const o=i.getContext('2d');o.fillStyle='#f0803c';o.fillRect(0,0,180,180);o.fillStyle='#13283a';o.fillRect(0,128,180,52);o.beginPath();[[22,108],[132,108],[162,98],[148,134],[32,134]].forEach(p=>o.lineTo(...p));o.fill();o.fillRect(66,78,42,32);o.fillRect(82,58,6,24);o.fillStyle='#f4efe2';o.beginPath();[[40,30],[96,42],[128,28],[112,50],[60,50]].forEach(p=>o.lineTo(...p));o.fill();for(const r of['icon','apple-touch-icon']){const l=document.createElement('link');l.rel=r;l.href=i.toDataURL();document.head.append(l)}}
+{const i=document.createElement('canvas');i.width=i.height=180;const o=i.getContext('2d');o.fillStyle='#f0803c';o.fillRect(0,0,180,180);o.fillStyle='#13283a';o.fillRect(0,128,180,52);o.beginPath();[[22,108],[132,108],[162,98],[148,134],[32,134]].forEach(p=>o.lineTo(...p));o.fill();o.fillRect(66,78,42,32);o.fillRect(82,58,6,24);o.fillStyle='#f4efe2';o.beginPath();[[146,40],[104,32],[74,32],[58,14],[48,14],[56,34],[40,38],[56,44],[74,45],[56,62],[70,62],[100,46]].forEach(p=>o.lineTo(...p));o.fill();for(const r of['icon','apple-touch-icon']){const l=document.createElement('link');l.rel=r;l.href=i.toDataURL();document.head.append(l)}}
 let last=0;function loop(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode=='play')step(dt);else if(mode=='menu'||mode=='help'){T+=dt;ds()}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 window.__dd={step,get s(){return{mode,P,ships,foes,lives,score,lvl}},set(o){if(o.hull!=null)ships.forEach(s=>hurt(s,s.hull-o.hull))},fresh,K,dropB,dropT,unlock(){store.u=NL}};
 })();

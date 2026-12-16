@@ -1,0 +1,31 @@
+{
+ "id": "OnYourTail1917.html",
+ "name": "On Your Tail 1917",
+ "short_name": "On Your Tail",
+ "description": "World War I dogfights over the Western Front. 50 missions.",
+ "lang": "en",
+ "start_url": "OnYourTail1917.html",
+ "scope": "./OnYourTail1917",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#1d2a44",
+ "theme_color": "#1d2a44",
+ "icons": [
+  {
+   "src": "OnYourTail1917-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "OnYourTail1917-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "OnYourTail1917-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

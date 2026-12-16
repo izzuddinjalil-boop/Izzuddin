@@ -17,24 +17,24 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
-#hud{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) 0 calc(env(safe-area-inset-left) + 12px);pointer-events:none;text-shadow:0 1px 3px #0009}
-.g{flex:1;min-width:0;max-width:300px;font-size:15px;font-weight:600}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;gap:12px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 104px) 0 calc(env(safe-area-inset-left) + 12px);pointer-events:none;text-shadow:0 1px 3px #0009}
+.g{flex:1;min-width:0;max-width:260px;white-space:nowrap;font-size:calc(14px/var(--z,1));line-height:1.3;font-weight:600}
 .g div{height:10px;background:#0007;border-radius:3px;overflow:hidden;margin-top:3px}
 .g i{display:block;height:100%;width:100%;background:#8fd06a;transition:width .15s}
 #eb i{background:#f0803c}
-.sp{flex:1}
-#hud button{pointer-events:auto;width:46px;height:46px;border:0;border-radius:8px;background:#0b1a27a6;display:grid;place-items:center;flex:none}
-#hud button+button{margin-left:-6px}
-#msg{position:fixed;left:0;right:0;top:24%;text-align:center;font-size:26px;font-weight:700;text-shadow:0 2px 6px #000b;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px}
+#hud button{position:relative;pointer-events:auto;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:#0b1a27a6;display:grid;place-items:center;flex:none}
+#hud button+button{margin-left:-2px}
+#hud button::after{content:'';position:absolute;inset:-8px -5px}
+#msg{position:fixed;left:0;right:0;top:24%;text-align:center;font-size:calc(26px/var(--z,1));font-weight:700;text-shadow:0 2px 6px #000b;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px}
 #pad{position:fixed;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 14px);width:212px;height:190px}
-#pad button{position:absolute;border-radius:50%;border:2px solid #fff9;background:#0b1a2799;font-weight:700;font-size:15px;line-height:1.1;touch-action:none;padding:0}
+#pad button{position:absolute;border-radius:50%;border:2px solid #fff9;background:#0b1a2799;font-weight:700;font-size:calc(15px/var(--z,1));line-height:1.1;touch-action:none;padding:0}
 #pad button.on{background:#f0803c}
 #pad button.no{opacity:.45}
-#gun{width:102px;height:102px;right:0;bottom:0;font-size:20px!important}
+#gun{width:102px;height:102px;right:0;bottom:0;font-size:calc(20px/var(--z,1))!important}
 #bomb{width:80px;height:80px;right:112px;bottom:0}
 #torp{width:80px;height:80px;right:60px;bottom:108px}
-#home{width:58px;height:58px;right:0;bottom:118px;font-size:14px!important;background:#1d5fa8d9!important}
-#pad small{display:block;font-size:17px}
+#home{width:58px;height:58px;right:0;bottom:118px;font-size:calc(14px/var(--z,1))!important;background:#1d5fa8d9!important}
+#pad small{display:block;font-size:calc(17px/var(--z,1))}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;overflow:auto;touch-action:pan-y;background:linear-gradient(90deg,#0b1a27f0,#0b1a27b0 60%,#0b1a2760);padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 24px)}
 .in{margin:auto 0;width:100%;max-width:520px}
 h1{font-size:clamp(44px,11vw,76px);line-height:.92;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
@@ -55,11 +55,10 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
 <body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
+ <button id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button>
+ <button id="mute" aria-label="Sound on or off"></button>
  <div class="g" id="pb"><span></span><div><i></i></div></div>
  <div class="g" id="eb"><span></span><div><i></i></div></div>
- <div class="sp"></div>
- <button id="mute" aria-label="Sound on or off"></button>
- <button id="pause" aria-label="Pause"><svg width="20" height="20" fill="currentColor"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button>
 </div>
 <div id="msg" role="status"></div>
 <div id="pad" hidden><button id="home" aria-label="Fly home to the carrier">HOME</button><button id="torp">TORP<small></small></button><button id="bomb">BOMB<small></small></button><button id="gun">GUN</button></div>
@@ -115,6 +114,8 @@ let sw,sh,sc,vw,vh,dpr,bot,cx=0,cy=0,shake=0;
 function size(){dpr=Math.min(2,devicePixelRatio||1);sw=innerWidth;sh=innerHeight;cv.width=sw*dpr;cv.height=sh*dpr;
  const port=sh>sw;sc=port?sw/760:Math.min(sh/620,sw/1150);vw=sw/sc;vh=sh/sc;bot=port?vh*.27:150}
 addEventListener('resize',size);size();
+// Some phones and in-app browsers enlarge all text. Measure by how much, so labels still fit inside the round buttons.
+let scoreY=27;function fitText(){const d=document.createElement('span');d.textContent='TORPEDOHOME';d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:700 50px Arial,sans-serif';document.body.append(d);X.save();X.setTransform(1,0,0,1,0,0);X.font='700 50px Arial,sans-serif';const z=d.getBoundingClientRect().width/X.measureText(d.textContent).width;X.restore();d.remove();document.documentElement.style.setProperty('--z',cl(z||1,.8,3).toFixed(3))}
 
 /* sound */
 let ac,master,eng,engG,nb;
@@ -397,7 +398,7 @@ function draw(){const m4=(lvl-1)%4,S=SKIES[m4];X.setTransform(dpr,0,0,dpr,0,0);c
  if(mode=='play'||mode=='pause'){ // arrows to off-screen ships
   for(const s of ships){if(s.sink||ships.some(o=>o!=s&&!o.sink&&(o.x>P.x)==(s.x>P.x)&&Math.abs(o.x-P.x)<Math.abs(s.x-P.x)))continue;const x=(s.x-cx)*sc,y=cl((-60-cy)*sc,90,sh-230);if(x<-60*sc||x>sw+60*sc){const r=x>0;X.save();X.translate(r?sw-26:26,Math.min(y,sh*.55));X.scale(r?1:-1,1);X.beginPath();poly('#f0803c',-12,-15,14,0,-12,15);X.fillStyle='#fff';X.scale(r?1:-1,1);X.font='700 15px sans-serif';X.textAlign=r?'right':'left';X.fillText(Math.round(Math.abs(s.x-P.x)/10)*10+' m'+(s.sub?' sub':''),r?10:-10,34);X.restore()}}
   if(car&&!P.deck){const x=(car.x-cx)*sc;if(x<-300*sc||x>sw+300*sc){const r=x>0;X.save();X.translate(r?sw-26:26,Math.min(cl((-60-cy)*sc,90,sh-230),sh*.55)-74);X.save();X.scale(r?1:-1,1);poly('#4aa3ff',-12,-15,14,0,-12,15);X.restore();X.fillStyle='#fff';X.font='700 15px sans-serif';X.textAlign=r?'right':'left';X.fillText('Carrier',r?10:-10,34);X.restore()}}
-  X.fillStyle='#f4efe2';X.font='700 17px "Arial Narrow",Arial,sans-serif';X.textAlign='right';X.shadowColor='#000a';X.shadowBlur=4;X.fillText('Score '+score,sw-20,sw>sh?84:88);X.shadowBlur=0;
+  X.fillStyle='#f4efe2';X.font='700 17px "Arial Narrow",Arial,sans-serif';X.textAlign='right';X.shadowColor='#000a';X.shadowBlur=4;X.fillText('Score '+score,sw-14,scoreY);X.shadowBlur=0;
   if(touch){const on=stick.id!==null,[a,b]=on?[stick.x,stick.y]:padC(),m=padR();X.fillStyle='#0b1a2780';X.strokeStyle='#fffb';X.lineWidth=2;X.beginPath();X.arc(a,b,m,0,TAU);X.fill();X.stroke();
    X.fillStyle='#fff';for(let i=0;i<4;i++){X.save();X.translate(a,b);X.rotate(i*Math.PI/2);X.beginPath();X.moveTo(m-7,0);X.lineTo(m-23,-12);X.lineTo(m-23,12);X.fill();X.restore()}
    X.fillStyle=on?'#f0803c':'#fffa';X.beginPath();X.arc(a+stick.dx*.6,b+stick.dy*.6,m*.34,0,TAU);X.fill();
@@ -406,7 +407,7 @@ function draw(){const m4=(lvl-1)%4,S=SKIES[m4];X.setTransform(dpr,0,0,dpr,0,0);c
 /* screens */
 let touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,t0=0;
 const IC=['<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 6q3 4 0 8M16.500 3q5.500 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/>','<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 7l5 6M19 7l-5 6" stroke="currentColor" stroke-width="2"/>'];
-function show(){$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('ihelp').hidden=mode!='ihelp';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg width="20" height="20" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
+function show(){$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('ihelp').hidden=mode!='ihelp';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';if(mode=='play'){fitText();scoreY=$('pb').getBoundingClientRect().top+16}$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
  if(mode!='play'){gun=false;for(const k in K)K[k]=0;stick.id=null;stick.dx=stick.dy=0;if(engG)engG.gain.value=0;$('msg').style.opacity=0}
  if(mode=='menu'){$('best').textContent=store.hi?'Best score: '+store.hi:'';$('lv').innerHTML='';for(let i=1;i<=NL;i++){const b=document.createElement('button');b.textContent=i;b.disabled=i>store.u;b.setAttribute('aria-label','Mission '+i);if(i==sel)b.className='sel';b.onclick=()=>{sel=i;const y=$('lv').scrollTop;show();$('lv').scrollTop=y};$('lv').append(b)}const q=$('lv').querySelector('.sel');if(q)$('lv').scrollTop=q.offsetTop-$('lv').offsetTop-60}}
 function card(t,p,b){$('et').textContent=t;$('ep').textContent=p;$('e1').textContent=b}

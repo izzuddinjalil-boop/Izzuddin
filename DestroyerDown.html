@@ -74,7 +74,7 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
 <div class="ov" id="help" hidden><div class="in">
  <h2>How to play</h2>
  <table>
- <tr><td>Steer</td><td>Drag your left thumb anywhere on the left side. On a computer: arrow keys or WASD.</td></tr>
+ <tr><td>Steer</td><td>Press an arrow on the steering pad at the bottom left, or drag your thumb on it. Keyboard: arrow keys or WASD.</td></tr>
  <tr><td>Gun</td><td>Hold to fire. Knocks out the ship's guns and enemy planes. Key: Space</td></tr>
  <tr><td>Bomb</td><td>Release just before you pass over the ship. Key: B</td></tr>
  <tr><td>Torpedo</td><td>The strongest hit. Fly low, point at the ship, release. Key: T</td></tr>
@@ -150,13 +150,17 @@ function hitP(d){if(P.inv>0||P.dead||doneT)return;P.hp-=d;hitT=T;shake=Math.max(
 
 /* input */
 const K={},stick={id:null,x:0,y:0,dx:0,dy:0};let gun=false;
-const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'g'};
+const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'g'},KY={arrowup:'u',w:'u',arrowdown:'d',s:'d',arrowleft:'l',a:'l',arrowright:'r',d:'r',' ':'g'},kk=e=>KM[e.code]||KY[(e.key||'').toLowerCase()];
 addEventListener('keydown',e=>{if(mode!='play'){if((e.code=='KeyP'||e.code=='Escape')&&mode=='pause')resume();return}
- if(KM[e.code]){K[KM[e.code]]=1;e.preventDefault()}if(e.repeat)return;audio();if(e.code=='KeyB')dropB();if(e.code=='KeyT')dropT();if(e.code=='KeyP'||e.code=='Escape')pause()});
-addEventListener('keyup',e=>{if(KM[e.code])K[KM[e.code]]=0});
-cv.addEventListener('pointerdown',e=>{if(mode!='play'||stick.id!==null)return;audio();stick.id=e.pointerId;stick.x=e.clientX;stick.y=e.clientY;stick.dx=stick.dy=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',e=>{if(e.pointerId!==stick.id)return;stick.dx=e.clientX-stick.x;stick.dy=e.clientY-stick.y;const l=Math.hypot(stick.dx,stick.dy);if(l>55){stick.x+=stick.dx*(1-55/l);stick.y+=stick.dy*(1-55/l);stick.dx*=55/l;stick.dy*=55/l}});
-const su=e=>{if(e.pointerId===stick.id){stick.id=null;stick.dx=stick.dy=0}};cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
+ if(kk(e)){K[kk(e)]=1;e.preventDefault()}if(e.repeat)return;audio();const c=(e.key||'').toLowerCase();if(e.code=='KeyB'||c=='b')dropB();if(e.code=='KeyT'||c=='t')dropT();if(e.code=='KeyP'||e.code=='Escape')pause()});
+addEventListener('keyup',e=>{if(kk(e))K[kk(e)]=0});
+// Steering pad: always visible at bottom left. Press an arrow or drag. Touching elsewhere starts a floating stick.
+const padR=()=>Math.min(sw,sh)>560?84:62,padC=()=>[padR()+18,sh-padR()-22];
+function aim(e){const m=stick.r;let dx=e.clientX-stick.x,dy=e.clientY-stick.y;const l=Math.hypot(dx,dy);if(l>m){if(!stick.fix){stick.x+=dx*(1-m/l);stick.y+=dy*(1-m/l)}dx*=m/l;dy*=m/l}stick.dx=dx;stick.dy=dy}
+cv.addEventListener('pointerdown',e=>{if(mode!='play')return;e.preventDefault();audio();const[a,b]=padC(),m=padR();stick.id=e.pointerId;stick.fix=Math.hypot(e.clientX-a,e.clientY-b)<m*1.5;stick.r=m;stick.x=stick.fix?a:e.clientX;stick.y=stick.fix?b:e.clientY;stick.dx=stick.dy=0;aim(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)aim(e)});
+const su=e=>{if(e.pointerId===stick.id){stick.id=null;stick.dx=stick.dy=0}};for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,su);
+addEventListener('blur',()=>{stick.id=null;stick.dx=stick.dy=0;gun=false;for(const k in K)K[k]=0});
 function btn(id,dn,up){const b=$(id),o=()=>{b.classList.remove('on');up&&up()};b.addEventListener('pointerdown',e=>{e.preventDefault();audio();b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}dn()});b.addEventListener('pointerup',o);b.addEventListener('pointercancel',o)}
 btn('gun',()=>gun=true,()=>gun=false);btn('bomb',()=>dropB());btn('torp',()=>dropT());
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -169,7 +173,7 @@ function dropT(){if(mode!='play'||P.dead||P.tp<1)return;if(P.y<-290){say('Too hi
 function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*=Math.pow(.02,dt);
  // player
  if(!P.dead){let ix=(K.r?1:0)-(K.l?1:0),iy=(K.d?1:0)-(K.u?1:0);if(stick.id!==null&&Math.hypot(stick.dx,stick.dy)>12){ix=stick.dx;iy=stick.dy}
-  let want=null;if(ix||iy)want=Math.atan2(iy,ix);else want=Math.cos(P.a)<0?Math.PI:0;let rate=(ix||iy)?3.3:1.1;
+  let want=null;if(ix||iy)want=Math.atan2(iy,ix);else want=Math.cos(P.a)<0?Math.PI:0;let rate=(ix||iy)?4.2:1.1;
   if(P.x<150){want=0;rate=3.5}if(P.x>WW-150){want=Math.PI;rate=3.5}
   if(P.y<CEIL+50&&Math.sin(want)<0)want=Math.cos(P.a)<0?Math.PI:0;
   const dv=Math.sin(P.a);if(P.y>-130&&(dv>0||Math.sin(want)>0)){const lim=cl((-P.y-30)/130,0,.75),s=Math.cos(Math.abs(dv)<.98?P.a:want)<0?-1:1;if(dv>lim||Math.sin(want)>lim){want=s>0?lim:Math.PI-lim;rate=6.5}}
@@ -279,8 +283,10 @@ function draw(){const S=SKIES[(lvl-1)%4];X.setTransform(dpr,0,0,dpr,0,0);const h
  if(mode=='play'||mode=='pause'){ // arrows to off-screen ships
   for(const s of ships){if(s.sink)continue;const x=(s.x-cx)*sc,y=cl((-60-cy)*sc,90,sh-230);if(x<-60*sc||x>sw+60*sc){const r=x>0;X.save();X.translate(r?sw-26:26,Math.min(y,sh*.55));X.scale(r?1:-1,1);X.beginPath();poly('#f0803c',-12,-15,14,0,-12,15);X.fillStyle='#fff';X.scale(r?1:-1,1);X.font='700 15px sans-serif';X.textAlign=r?'right':'left';X.fillText(Math.round(Math.abs(s.x-P.x)/10)*10+' m',r?10:-10,34);X.restore()}}
   X.fillStyle='#f4efe2';X.font='700 17px "Arial Narrow",Arial,sans-serif';X.textAlign='right';X.shadowColor='#000a';X.shadowBlur=4;X.fillText('Score '+score,sw-20,sw>sh?84:88);X.shadowBlur=0;
-  if(stick.id!==null){X.strokeStyle='#fff8';X.lineWidth=2;X.beginPath();X.arc(stick.x,stick.y,55,0,TAU);X.stroke();X.fillStyle='#fffa';X.beginPath();X.arc(stick.x+stick.dx,stick.y+stick.dy,24,0,TAU);X.fill()}
-  else if(touch&&T-t0<7){X.strokeStyle='#fff8';X.setLineDash([6,6]);X.lineWidth=2;X.beginPath();X.arc(86,sh-100,50,0,TAU);X.stroke();X.setLineDash([]);X.fillStyle='#fffc';X.font='600 15px sans-serif';X.textAlign='center';X.fillText('Drag to steer',86,sh-95)}}}
+  if(touch){const on=stick.id!==null,[a,b]=on?[stick.x,stick.y]:padC(),m=padR();X.fillStyle='#0b1a2780';X.strokeStyle='#fffb';X.lineWidth=2;X.beginPath();X.arc(a,b,m,0,TAU);X.fill();X.stroke();
+   X.fillStyle='#fff';for(let i=0;i<4;i++){X.save();X.translate(a,b);X.rotate(i*Math.PI/2);X.beginPath();X.moveTo(m-7,0);X.lineTo(m-23,-12);X.lineTo(m-23,12);X.fill();X.restore()}
+   X.fillStyle=on?'#f0803c':'#fffa';X.beginPath();X.arc(a+stick.dx*.6,b+stick.dy*.6,m*.34,0,TAU);X.fill();
+   if(!on&&T-t0<10){X.fillStyle='#fff';X.font='700 16px sans-serif';X.textAlign='center';X.fillText('Steer here',a,b-m-12)}}}}
 
 /* screens */
 let touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,t0=0;
@@ -292,8 +298,8 @@ function card(t,p,b){$('et').textContent=t;$('ep').textContent=p;$('e1').textCon
 function finish(w){if(score>store.hi)store.hi=score;if(w){store.u=Math.max(store.u,Math.min(NL,lvl+1));if(lvl>=NL){mode='all';card('The sea is clear','All 12 missions complete. Final score: '+score+'.','Play again')}else{mode='win';sel=lvl+1;card('Mission '+lvl+' complete','Score: '+score+'. Next mission: '+(lvl+1)+'.','Next mission')}}
  else{mode='lose';card('Mission failed','Score: '+score+'. Knock out the guns first, then go in low with a torpedo.','Try again')}save();show()}
 function pause(){if(mode!='play')return;mode='pause';card('Paused','Mission '+lvl+'. Score: '+score+'.','Continue');show()}
-function resume(){mode='play';show()}
-function fresh(n){audio();score=0;lives=3;t0=T;start(n)}
+function resume(){mode='play';show();document.activeElement&&document.activeElement.blur()}
+function fresh(n){audio();score=0;lives=3;t0=T;start(n);document.activeElement&&document.activeElement.blur()}
 $('play').onclick=()=>fresh(sel);$('how').onclick=()=>{mode='help';show()};$('back').onclick=()=>{mode='menu';show()};$('pause').onclick=pause;
 $('mute').onclick=()=>{store.m=store.m?0:1;audio();if(master)master.gain.value=store.m?0:.5;save();show()};
 $('e1').onclick=()=>{if(mode=='pause')resume();else if(mode=='win'){audio();lives=Math.min(3,lives+1);start(lvl+1)}else fresh(mode=='all'?1:lvl)};

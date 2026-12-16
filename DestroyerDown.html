@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Two Torpedoes">
 <meta name="theme-color" content="#13283a">
-<meta name="description" content="Pacific War, 1942. US Navy planes against Japanese destroyers, submarines and bombers. 12 missions.">
+<meta name="description" content="Pacific War, 1942. US Navy planes against Japanese destroyers, submarines and bombers. 50 missions.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#13283a;color:#f4efe2;font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -43,7 +43,7 @@ p{font-size:19px;line-height:1.4;margin:0 0 14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .row button{min-height:52px;padding:0 20px;border-radius:8px;border:2px solid #f4efe266;background:#0b1a2780;font-size:19px;font-weight:600}
 .row .go{background:#f0803c;border-color:#f0803c;color:#1a0d04;padding:0 32px;font-weight:800}
-#lv{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 18px;max-width:400px}
+#lv{max-height:min(38vh,272px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:2px;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 18px;max-width:400px}
 #lv button{height:46px;border-radius:7px;border:2px solid #f4efe24d;background:#0b1a2780;font-size:19px;font-weight:700}
 #lv button:disabled{opacity:.35;cursor:default}
 #lv .sel{background:#f4efe2;color:#13283a}
@@ -67,6 +67,7 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
 <div class="ov" id="menu"><div class="in">
  <h1>Two Torpedoes</h1>
  <p>Pacific War, 1942. Take off from your aircraft carrier and sink the Japanese destroyers and submarines.</p>
+ <p style="margin:0 0 6px;font-weight:700">Choose a mission (50)</p>
  <div id="lv" aria-label="Choose mission"></div>
  <div class="row"><button class="go" id="play">Fly</button><button id="how">How to play</button></div>
  <div class="row"><button id="inst">Install game</button><button id="dl">Download file</button><button id="share" hidden>Share</button></div>
@@ -105,7 +106,7 @@ const PAGE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const $=id=>document.getElementById(id),cv=$('c'),X=cv.getContext('2d');
 const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2;
 const ad=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
-const WW=6000,DY=-91,CEIL=-1000,NL=12;
+const WW=8800,DY=-91,CEIL=-1000,NL=50;
 let store={u:1,hi:0,m:0};try{Object.assign(store,JSON.parse(localStorage.getItem('destroyerdown')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('destroyerdown',JSON.stringify(store))}catch(e){}};
 
@@ -134,21 +135,26 @@ const clouds=[...Array(26)].map(()=>({x:R(0,WW),y:R(-960,-330),s:R(.6,1.7),d:R(.
 const stars=[...Array(90)].map(()=>[Math.random(),Math.random()*.6,R(.5,1.6)]);
 
 function gun_(x,y,w,h,hp,k){return{x,y,w,h,hp,mx:hp,k,t:R(1,3),a:-1}}
-function mkShip(x,n,us){const g=gun_,m=1+n*.05,dir=Math.random()<.5?1:-1;return{x,dir,face:dir,us,w:300,sp:28+n*3,hull:180+n*28,mx:180+n*28,sink:0,bob:R(0,6),no:us?[445,512,557][n%3]:[16,23,71,38][n%4],
+function mkShip(x,n,us){const g=gun_,m=1+n*.05,dir=Math.random()<.5?1:-1;return{x,dir,face:dir,us,w:300,sp:28+n*3,hull:180+n*28,mx:180+n*28,sink:0,bob:R(0,6),no:us?[445,512,557][Math.floor(n)%3]:[16,23,71,38,54,9,62][Math.floor(Math.random()*7)],
  c:[g(205,-52,46,22,34*m,'flak'),g(148,-70,42,22,34*m,'flak'),g(-205,-50,46,22,34*m,'flak'),g(30,-66,24,18,20*m,'mg'),g(-105,-64,24,18,20*m,'mg')].concat(n>=6&&!us?[g(-150,-56,24,16,20*m,'mg')]:[])}}
-function mkSub(x,n){const dir=Math.random()<.5?1:-1;return{x,dir,face:dir,sub:1,w:150,sp:36,hull:80+n*8,mx:80+n*8,sink:0,bob:R(0,6),ph:R(0,6),d:0,no:19+n*3,c:[gun_(72,-24,30,14,20,'flak'),gun_(-34,-36,20,14,16,'mg')]}}
-function mkFoe(b,i){const s=side>0?1:0;return{b,x:s?WW+200+i*170:-200-i*170,y:b?R(-620,-430):R(-800,-400),a:s?Math.PI:0,hp:b?50:18+lvl*2,roll:s?-1:1,t:2,v:b?185:240+lvl*5,w:R(0,9)}}
+function mkSub(x,n,no){const dir=Math.random()<.5?1:-1;return{x,dir,face:dir,sub:1,w:150,sp:36,hull:80+n*8,mx:80+n*8,sink:0,bob:R(0,6),ph:R(0,6),d:0,no,c:[gun_(72,-24,30,14,20,'flak'),gun_(-34,-36,20,14,16,'mg')]}}
+function mkFoe(b,i){const s=side>0?1:0;return{b,x:car.x+side*(2700+i*380),y:b?R(-620,-430):R(-800,-400),a:s?Math.PI:0,hp:b?50:18+dif(lvl)*2,roll:s?-1:1,t:2,v:b?185:240+dif(lvl)*5,w:R(0,9)}}
 function mkCar(){const x=side>0?620:WW-620;return{cvr:1,us:1,x,dir:side,face:side,w:440,sink:0,bob:0,c:[gun_(250,-82,20,14,99,'mg'),gun_(-330,-82,20,14,99,'mg')]}}
 // wingman waiting on the carrier deck, takes off after a delay
 function mkPal(i,wait){return{i,x:car.x-side*(70+i*92),y:DY,a:side>0?0:Math.PI,roll:side,v:0,hp:60,t:1,bt:R(6,10),deck:1,wait}}
-// [fighters, bombers, submarines] for each mission
-const PLAN=[0,[0,0,0],[1,1,1],[2,1,2],[2,2,1],[3,1,1],[3,2,2],[3,1,1],[3,2,1],[4,1,2],[4,2,1],[4,1,1],[4,2,2]];
+// 50 missions. dif() is how tough guns, hulls and pilots are: 1 in mission 1, about 7 in mission 50. The player's plane gets better too
+const maxL=n=>3+Math.floor(n/15)+(n%10==0?1:0),armour=n=>1/(1+(n-1)*.05),punch=n=>1+(n-1)*.018;
+const dif=n=>1+(n-1)*.12,squad=n=>n>=15?5:Math.min(4,n);
+// Japanese forces: [fighters, bombers, submarines, destroyers]. Every 10th mission is a big battle.
+function plan(n){if(n<4)return[0,[2,1,0,2],[2,2,1,2],[3,2,2,2]][n];const big=n%10==0?1:0;
+ return[Math.min(9,3+Math.floor(n/7))+big*2,Math.min(5,2+Math.floor(n/13))+big,Math.min(4,1+Math.floor(n/9)+n%2),Math.min(6,2+Math.floor((n+3)/9))+big]}
 function respawn(){P={x:car.x-side*70,y:DY,a:side>0?0:Math.PI,roll:side,hp:100,inv:1,b:6,bt:0,tp:2,tt:0,dead:0,v:0,deck:'launch',dw:.9,air:0,auto:0};cx=cl(P.x-vw/2,0,Math.max(0,WW-vw))}
-function start(n){lvl=n;ships=[mkShip(WW/2+R(-200,200),n)];if(n>=7)ships.push(mkShip(WW/2+1100,n-4));if(n>=11)ships.push(mkShip(WW/2-1200,n-5));
- const[f,b,u]=PLAN[n];for(let i=0;i<u;i++)ships.push(mkSub(WW/2+(i?-950:750),n+i*4));side=ships[0].x<WW/2?-1:1;car=mkCar();foes=[];for(let i=0;i<f+b;i++)foes.push(mkFoe(i>=f,i));
+function start(n){lvl=n;const[f,b,u,w]=plan(n),e=dif(n);side=Math.random()<.5?1:-1;car=mkCar();const at=d=>car.x+side*d;
+ ships=[];for(let i=0;i<w;i++)ships.push(mkShip(at(2150+i*720),i?Math.max(1,e*.6):e));for(let i=0;i<u;i++)ships.push(mkSub(at(1800+i*860),e,19+(n*3+i*4)%60));
+ foes=[];for(let i=0;i<f+b;i++)foes.push(mkFoe(i>=f,i));
  shots=[];flak=[];bombs=[];parts=[];doneT=0;respawn();own=[car,mkShip(WW/2-side*1500,1,1)];if(n>=6)own.push(mkShip(WW/2-side*1150,2,1));for(const o of own)if(!o.cvr)o.dir=o.face=side;
- pals=[];for(let i=1;i<Math.min(4,n);i++)pals.push(mkPal(i,1.2+i*1.1));
- mode='play';show();say('Mission '+n+(['',': sink the Japanese destroyer',': 2 planes. Submarine ahead',': 3 planes. Two submarines',': 4 planes. Bombers and a submarine'][n]||(n==7?': two destroyers':n==11?': three destroyers':'')),3)}
+ pals=[];for(let i=1;i<squad(n);i++)pals.push(mkPal(i,1.2+i*1.1));
+ mode='play';show();say(n%10==0?'Mission '+n+': BIG BATTLE. '+(f+b)+' planes, '+(w+u)+' ships':'Mission '+n+': '+(f+b)+' Japanese planes, '+(w+u)+' ships',3)}
 function say(t,s=1.4){$('msg').textContent=t;$('msg').style.opacity=1;msgT=s}
 
 /* effects */
@@ -167,7 +173,7 @@ const cp=(s,c)=>[s.x+c.x*s.face,c.y];
 function hurt(s,d,x,y,r){if(s.sink)return;s.hull-=d;if(r)for(const c of s.c)if(c.hp>0){const[a,b]=cp(s,c);if(Math.hypot(a-x,b-y)<r+20)dmgC(s,c,40)}
  if(s.hull<=0){s.hull=0;s.sink=.001;score+=s.sub?700:1000+lvl*200;say(s.sub?'Submarine sunk!':'Destroyer sunk!',2.4);tone(150,40,2,.3);for(let i=0;i<6;i++)setTimeout(()=>mode=='play'&&boom(s.x+R(-.8,.8)*s.w,s.sub?-15:-45,1.6),i*230)}}
 function dmgC(s,c,d){if(c.hp<=0)return;c.hp-=d;if(c.hp<=0){const[a,b]=cp(s,c);boom(a,b,.8);score+=150;s.hull=Math.max(1,s.hull-8);say('Gun knocked out')}}
-function hitP(d){if(P.inv>0||P.dead||doneT)return;P.hp-=d;hitT=T;shake=Math.max(shake,5);noise(.15,2500,.3);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+function hitP(d){if(P.inv>0||P.dead||doneT)return;P.hp-=d*armour(lvl);hitT=T;shake=Math.max(shake,5);noise(.15,2500,.3);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
  if(P.hp<=0){P.hp=0;P.dead=.001;lives--;boom(P.x,P.y,1.4);say(lives>0?'Plane lost':'Your last plane is down',2)}}
 
 /* input */
@@ -196,7 +202,7 @@ function deckStep(dt){const c=car,q=side>0?0:Math.PI;P.inv=.6;P.y+=(DY-P.y)*Math
  if(P.deck=='launch'){P.a=q;P.roll+=(side-P.roll)*Math.min(1,dt*8);if((P.dw-=dt)>0)return;P.v+=165*dt;P.x+=side*P.v*dt;if((P.x-c.x)*side>400){P.deck=0;P.v=Math.max(P.v,330);P.a=side>0?-.42:Math.PI+.42;P.air=0;P.inv=1.5;P.auto=0}return}
  if(P.deck=='land'){const k=Math.cos(P.a)<0?-1:1;P.a=k>0?0:Math.PI;P.v*=Math.exp(-3*dt);P.x=cl(P.x+k*P.v*dt,c.x-400,c.x+400);if(P.v<22){P.deck='serve';P.dw=2;P.v=0;say('Safe on deck. Repairing and rearming',1.9);tone(500,900,.25,.12)}return}
  P.dw-=dt;P.a=q;P.roll+=(side-P.roll)*Math.min(1,dt*6);P.x+=(c.x-side*70-P.x)*Math.min(1,dt*2.6);P.hp=Math.min(100,P.hp+70*dt);
- if(P.dw<=0){P.hp=100;P.b=6;P.tp=2;P.warn=0;P.deck='launch';P.dw=.4;const n=Math.min(4,lvl)-1;for(let i=1;i<=n;i++)if(!pals.some(w=>w.i==i))pals.push(mkPal(i,.8+i));say('Ready. Take off!',1.2)}}
+ if(P.dw<=0){P.hp=100;P.b=6;P.tp=2;P.warn=0;P.deck='launch';P.dw=.4;const n=squad(lvl)-1;for(let i=1;i<=n;i++)if(!pals.some(w=>w.i==i))pals.push(mkPal(i,.8+i));say('Ready. Take off!',1.2)}}
 // autopilot back to the carrier (HOME button or H key)
 function home(){if(mode!='play'||P.dead||P.deck||doneT)return;P.auto=P.auto?0:1;P.out=0;say(P.auto?'Flying home to the carrier':'You have control',1.4)}
 function pilot(){const dx=car.x-P.x,d=Math.abs(dx),k=Math.sign(dx)||1,h=Math.cos(P.a)<0?-1:1,go=(y,q,m)=>Math.atan2(cl(y-P.y,-m*400,m*400),q*400);
@@ -234,8 +240,8 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
   left++;s.x+=s.dir*s.sp*dt;if(s.x>WW-1650)s.dir=-1;if(s.x<1650)s.dir=1;s.face+=cl(s.dir-s.face,-dt*.8,dt*.8);if(Math.abs(s.face)<.08)s.face=.08*s.dir;
   if(s.sub){s.ph+=dt;const w=s.ph%15>9?1:0;s.d+=cl(w-s.d,-dt*.7,dt*.7)}const dm=1-s.hull/s.mx;if(!s.sub&&Math.random()<dt*(4+dm*22))pt(s.x-36*s.face,-108,R(-12,12)-s.dir*18,R(-55,-30),1.8,8+dm*9,dm>.55?'#2b2d30':'#6b7175',0,13);
   if(dm>.5&&!(s.d>.3)&&Math.random()<dt*14)pt(s.x+(Math.random()<.5?60:-90)*s.face,s.sub?-20:-70,R(-8,8),R(-70,-30),.5,9,'#ff9a3c');
-  for(const c of s.c){if(c.hp<=0)continue;const[x,y]=cp(s,c),dx=P.x-x,dy=P.y-y,d=Math.hypot(dx,dy);let a=Math.atan2(dy,dx);c.a=a;if(!alive||P.deck||P.inv>1||s.d>.3)continue;c.t-=dt;if(c.t>0)continue;const q=Math.max(.7,1-lvl*.025);
-   if(c.k=='flak'&&d<950){c.t=R(1.5,2.8)*q;const t=d/560,er=125-lvl*3,tx=P.x+Math.cos(P.a)*P.v*t*.85+R(-er,er),ty=Math.min(-30,P.y+Math.sin(P.a)*P.v*t*.6+R(-er,er)*.7);flak.push({x,y,vx:(tx-x)/t,vy:(ty-y)/t,l:t});pt(x+Math.cos(a)*34,y+Math.sin(a)*34,0,0,.12,15,'#ffe9a8');if(d<900)noise(.2,700,.2)}
+  for(const c of s.c){if(c.hp<=0)continue;const[x,y]=cp(s,c),dx=P.x-x,dy=P.y-y,d=Math.hypot(dx,dy);let a=Math.atan2(dy,dx);c.a=a;if(!alive||P.deck||P.inv>1||s.d>.3)continue;c.t-=dt;if(c.t>0)continue;const q=Math.max(.7,1-dif(lvl)*.025);
+   if(c.k=='flak'&&d<950){c.t=R(1.5,2.8)*q;const t=d/560,er=125-dif(lvl)*3,tx=P.x+Math.cos(P.a)*P.v*t*.85+R(-er,er),ty=Math.min(-30,P.y+Math.sin(P.a)*P.v*t*.6+R(-er,er)*.7);flak.push({x,y,vx:(tx-x)/t,vy:(ty-y)/t,l:t});pt(x+Math.cos(a)*34,y+Math.sin(a)*34,0,0,.12,15,'#ffe9a8');if(d<900)noise(.2,700,.2)}
    else if(c.k=='mg'&&d<680){c.n=(c.n||0)+1;c.t=c.n%6?.1:R(1,1.9)*q;a+=R(-.09,.09);const l=d/640;a=Math.atan2(dy+Math.sin(P.a)*P.v*l*.7,dx+Math.cos(P.a)*P.v*l*.7)+R(-.08,.08);shots.push({x,y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,l:1.1,p:0});noise(.05,1800,.07)}
    else c.t=.3}}
  if(!left&&!doneT){doneT=.001}if(doneT&&(doneT+=dt)>4.2)return finish(true);
@@ -262,7 +268,7 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
  foes=foes.filter(f=>f.hp>0);
  // shots
  for(const b of shots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(b.y>0){b.l=0;pt(b.x,0,0,-110,.35,4,'#dcebee',400);continue}
-  if(!b.p){if(alive&&Math.hypot(b.x-P.x,b.y-P.y)<19){b.l=0;hitP(3)}else for(const w of pals)if(!w.deck&&Math.hypot(b.x-w.x,b.y-w.y)<20){b.l=0;w.hp-=4;if(w.hp<=0){boom(w.x,w.y,1);say('Wingman down')}break}continue}
+  if(!b.p){if(alive&&Math.hypot(b.x-P.x,b.y-P.y)<19){b.l=0;hitP(3)}else for(const w of pals)if(!w.deck&&Math.hypot(b.x-w.x,b.y-w.y)<20){b.l=0;w.hp-=4*Math.max(.4,armour(lvl));if(w.hp<=0){boom(w.x,w.y,1);say('Wingman down')}break}continue}
   for(const f of foes)if(f.hp>0&&Math.hypot(b.x-f.x,b.y-f.y)<(f.b?36:27)){b.l=0;f.hp-=b.p==2?2:5;pt(b.x,b.y,0,0,.15,7,'#ffe9a8');if(f.hp<=0){boom(f.x,f.y,f.b?1.6:1);score+=f.b?500:300;say(f.b?'Bomber down':'Fighter down')}break}
   if(b.l>0)for(const s of ships){if(s.sink)continue;let h=0;for(const c of s.c)if(c.hp>0){const[a,e]=cp(s,c);if(!(s.d>.3)&&b.p==1&&Math.abs(b.x-a)<c.w/2+7&&Math.abs(b.y-e)<c.h/2+9){dmgC(s,c,4);h=1;break}}
    if(h||inShip(s,b.x,b.y)){b.l=0;if(!h&&b.p==1)hurt(s,.35);pt(b.x,b.y,R(-60,60),R(-90,-20),.2,5,'#ffe9a8');break}}}
@@ -270,8 +276,8 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
  for(const f of flak){f.x+=f.vx*dt;f.y+=f.vy*dt;f.l-=dt;if(f.l<=0){pt(f.x,f.y,0,0,.14,30,'#ffd38a');for(let i=0;i<6;i++)pt(f.x+R(-14,14),f.y+R(-14,14),R(-14,14),R(-14,14),R(.9,1.7),R(11,20),'#26282b',0,7);const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<900)noise(.25,600,.22*(1-d/900));if(d<66)hitP(9)}}
  flak=flak.filter(f=>f.l>0);
  for(const b of bombs){if(b.k=='t'&&b.w){b.x+=b.d*250*dt;b.r+=250*dt;pt(b.x-b.d*18,3,R(-8,8),R(-14,0),1.3,4,'#dcebee',0,4);if(b.r>1900||b.x<0||b.x>WW)b.x0=1;
-   for(const s of ships)if(!s.sink&&Math.abs(b.x-s.x)<s.w*Math.max(.3,Math.abs(s.face))){b.x0=1;splash(b.x,2);boom(b.x,-12,1.8);hurt(s,52,b.x,-40,60);score+=250;if(!s.sink)say('Torpedo hit!')}continue}
-  b.vy+=440*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;for(const s of ships)if(inShip(s,b.x,b.y)){b.x0=1;boom(b.x,b.y,1.5);if(!b.pal)hurt(s,b.k=='b'?30:20,b.x,b.y,75);else if(s.hull>s.mx*.5)hurt(s,b.k=='s'?3:8);if(!b.pal){score+=150;if(!s.sink)say('Direct hit!')};break}
+   for(const s of ships)if(!s.sink&&Math.abs(b.x-s.x)<s.w*Math.max(.3,Math.abs(s.face))){b.x0=1;splash(b.x,2);boom(b.x,-12,1.8);hurt(s,52*punch(lvl),b.x,-40,60);score+=250;if(!s.sink)say('Torpedo hit!')}continue}
+  b.vy+=440*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;for(const s of ships)if(inShip(s,b.x,b.y)){b.x0=1;boom(b.x,b.y,1.5);if(!b.pal)hurt(s,(b.k=='b'?30:20)*punch(lvl),b.x,b.y,75);else if(s.hull>s.mx*.5)hurt(s,b.k=='s'?3:8);if(!b.pal){score+=150;if(!s.sink)say('Direct hit!')};break}
   if(!b.x0&&b.y>=0){if(b.k=='t'){b.w=1;b.y=12;splash(b.x,.6)}else{b.x0=1;splash(b.x,1.4);if(!b.pal)for(const s of ships)if(!s.sink&&Math.abs(b.x-s.x)<(s.sub?210:350)){hurt(s,s.sub?34:8);if(!s.sink)say(s.sub?'Depth blast! Sub damaged':'Near miss')}}}}
  bombs=bombs.filter(b=>!b.x0);
  for(const p of parts){p.l-=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r=Math.max(.5,p.r+p.gr*dt)}parts=parts.filter(p=>p.l>0&&!(p.g&&p.y>6));
@@ -402,16 +408,16 @@ let touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,t0=
 const IC=['<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 6q3 4 0 8M16.500 3q5.500 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/>','<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 7l5 6M19 7l-5 6" stroke="currentColor" stroke-width="2"/>'];
 function show(){$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('ihelp').hidden=mode!='ihelp';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg width="20" height="20" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
  if(mode!='play'){gun=false;for(const k in K)K[k]=0;stick.id=null;stick.dx=stick.dy=0;if(engG)engG.gain.value=0;$('msg').style.opacity=0}
- if(mode=='menu'){$('best').textContent=store.hi?'Best score: '+store.hi:'';$('lv').innerHTML='';for(let i=1;i<=NL;i++){const b=document.createElement('button');b.textContent=i;b.disabled=i>store.u;b.setAttribute('aria-label','Mission '+i);if(i==sel)b.className='sel';b.onclick=()=>{sel=i;show()};$('lv').append(b)}}}
+ if(mode=='menu'){$('best').textContent=store.hi?'Best score: '+store.hi:'';$('lv').innerHTML='';for(let i=1;i<=NL;i++){const b=document.createElement('button');b.textContent=i;b.disabled=i>store.u;b.setAttribute('aria-label','Mission '+i);if(i==sel)b.className='sel';b.onclick=()=>{sel=i;const y=$('lv').scrollTop;show();$('lv').scrollTop=y};$('lv').append(b)}const q=$('lv').querySelector('.sel');if(q)$('lv').scrollTop=q.offsetTop-$('lv').offsetTop-60}}
 function card(t,p,b){$('et').textContent=t;$('ep').textContent=p;$('e1').textContent=b}
-function finish(w){if(score>store.hi)store.hi=score;if(w){store.u=Math.max(store.u,Math.min(NL,lvl+1));if(lvl>=NL){mode='all';card('The sea is clear','All 12 missions complete. Final score: '+score+'.','Play again')}else{mode='win';sel=lvl+1;card('Mission '+lvl+' complete','Score: '+score+'. Next mission: '+(lvl+1)+'.','Next mission')}}
+function finish(w){if(score>store.hi)store.hi=score;if(w){store.u=Math.max(store.u,Math.min(NL,lvl+1));if(lvl>=NL){mode='all';card('The sea is clear','All 50 missions complete. Final score: '+score+'.','Play again')}else{mode='win';sel=lvl+1;card('Mission '+lvl+' complete','Score: '+score+'. Next mission: '+(lvl+1)+'.','Next mission')}}
  else{mode='lose';card('Mission failed','Score: '+score+'. Knock out the guns first, then go in low with a torpedo.','Try again')}save();show()}
 function pause(){if(mode!='play')return;mode='pause';card('Paused','Mission '+lvl+'. Score: '+score+'.','Continue');show()}
 function resume(){mode='play';show();document.activeElement&&document.activeElement.blur()}
-function fresh(n){audio();score=0;lives=3;t0=T;start(n);document.activeElement&&document.activeElement.blur()}
+function fresh(n){audio();score=0;lives=maxL(n);t0=T;start(n);document.activeElement&&document.activeElement.blur()}
 $('play').onclick=()=>fresh(sel);$('how').onclick=()=>{mode='help';show()};$('back').onclick=()=>{mode='menu';show()};$('pause').onclick=pause;
 $('mute').onclick=()=>{store.m=store.m?0:1;audio();if(master)master.gain.value=store.m?0:.5;save();show()};
-$('e1').onclick=()=>{if(mode=='pause')resume();else if(mode=='win'){audio();lives=Math.min(3,lives+1);start(lvl+1)}else fresh(mode=='all'?1:lvl)};
+$('e1').onclick=()=>{if(mode=='pause')resume();else if(mode=='win'){audio();lives=maxL(lvl+1);start(lvl+1)}else fresh(mode=='all'?1:lvl)};
 $('e2').onclick=()=>{mode='menu';demo();show()};
 $('dl').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([PAGE],{type:'text/html'}));a.href=u;a.download='DestroyerDown.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 // Installable and offline when opened from the website. The saved file needs none of this.

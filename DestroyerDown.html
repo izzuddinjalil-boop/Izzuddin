@@ -26,15 +26,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #hud button+button{margin-left:-2px}
 #hud button::after{content:'';position:absolute;inset:-8px -5px}
 #msg{position:fixed;left:0;right:0;top:24%;text-align:center;font-size:calc(26px/var(--z,1));font-weight:700;text-shadow:0 2px 6px #000b;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px}
-#pad{position:fixed;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 14px);width:212px;height:190px}
-#pad button{position:absolute;border-radius:50%;border:2px solid #fff9;background:#0b1a2799;font-weight:700;font-size:calc(15px/var(--z,1));line-height:1.1;touch-action:none;padding:0}
-#pad button.on{background:#f0803c}
+#pad{position:fixed;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 54px);display:flex;gap:9px;align-items:center}
+#pad button{position:relative;width:58px;height:58px;border-radius:50%;border:2px solid #fff9;background:#0b1a2799;font-weight:700;font-size:calc(13px/var(--z,1));line-height:1.1;touch-action:none;padding:0}
+#pad button::after{content:'';position:absolute;inset:-8px -5px -14px;border-radius:30px}
+#pad button.on{background:#f0803c!important}
 #pad button.no{opacity:.45}
-#gun{width:102px;height:102px;right:0;bottom:0;font-size:calc(20px/var(--z,1))!important}
-#bomb{width:80px;height:80px;right:112px;bottom:0}
-#torp{width:80px;height:80px;right:60px;bottom:108px}
-#home{width:58px;height:58px;right:0;bottom:118px;font-size:calc(14px/var(--z,1))!important;background:#1d5fa8d9!important}
-#pad small{display:block;font-size:calc(17px/var(--z,1))}
+#pad #gun{width:68px;height:68px;font-size:calc(17px/var(--z,1))}
+#pad #home{background:#1d5fa8d9}
+#pad small{display:block;font-size:calc(15px/var(--z,1))}
+@media(orientation:landscape){#msg{top:42%}}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;overflow:auto;touch-action:pan-y;background:linear-gradient(90deg,#0b1a27f0,#0b1a27b0 60%,#0b1a2760);padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 24px)}
 .in{margin:auto 0;width:100%;max-width:520px}
 h1{font-size:calc(clamp(40px,12vw,76px)/var(--z,1));line-height:.92;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}

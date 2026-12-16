@@ -191,11 +191,13 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
  // player
  if(!P.dead){let ix=(K.r?1:0)-(K.l?1:0),iy=(K.d?1:0)-(K.u?1:0);if(stick.id!==null&&Math.hypot(stick.dx,stick.dy)>12){ix=stick.dx;iy=stick.dy}
   let want=null;if(ix||iy)want=Math.atan2(iy,ix);else want=Math.cos(P.a)<0?Math.PI:0;let rate=(ix||iy)?4.2:1.1;
-  if(P.x<150){want=0;rate=3.5}if(P.x>WW-150){want=Math.PI;rate=3.5}
+  if(P.x<200||P.x>WW-200){want=P.x<200?0:Math.PI;rate=4.2;if(Math.cos(P.a)*Math.cos(want)<0&&msgT<=0)say('Edge of the battle. Turning back',1.2)}
+  // when low, always turn around by climbing, never down into the sea
+  if(P.y>-320&&Math.cos(want)*Math.cos(P.a)<-.02)want=-Math.PI/2+(Math.cos(want)<0?-.35:.35);
   if(P.y<CEIL+50&&Math.sin(want)<0)want=Math.cos(P.a)<0?Math.PI:0;
-  const dv=Math.sin(P.a);if(P.y>-130&&(dv>0||Math.sin(want)>0)){const lim=cl((-P.y-30)/130,0,.75),s=Math.cos(Math.abs(dv)<.98?P.a:want)<0?-1:1;if(dv>lim||Math.sin(want)>lim){want=s>0?lim:Math.PI-lim;rate=6.5}}
+  const dv=Math.sin(P.a);if(P.y>-130&&(dv>0||Math.sin(want)>0)){const lim=cl((-P.y-30)/130,0,.75),s=Math.cos(Math.abs(dv)<.98?P.a:want)<0?-1:1;if((dv>lim+.02&&Math.sin(want)>-.5)||Math.sin(want)>lim+.001){want=s>0?lim:Math.PI-lim;rate=6.5}}
   P.a+=cl(ad(P.a,want),-rate*dt,rate*dt);P.v+=((330+Math.sin(P.a)*95)-P.v)*dt*1.6;
-  P.x+=Math.cos(P.a)*P.v*dt;P.y+=Math.sin(P.a)*P.v*dt;if(P.y>-20){P.y=-20;if(Math.random()<.5)pt(P.x,0,R(-30,30),R(-120,-40),.5,4,'#dcebee',500)}P.y=Math.max(P.y,CEIL);
+  P.x+=Math.cos(P.a)*P.v*dt;P.y+=Math.sin(P.a)*P.v*dt;if(P.y>-20){P.y=-20;if(Math.random()<.5)pt(P.x,0,R(-30,30),R(-120,-40),.5,4,'#dcebee',500)}P.y=Math.max(P.y,CEIL);P.x=cl(P.x,40,WW-40);
   P.roll+=((Math.cos(P.a)<0?-1:1)-P.roll)*Math.min(1,dt*7);P.inv-=dt;
   if(P.b<6&&(P.bt+=dt)>2.4){P.b++;P.bt=0}if(P.tp<2&&(P.tt+=dt)>8){P.tp++;P.tt=0}
   if(T-hitT>3&&P.hp<100)P.hp=Math.min(100,P.hp+12*dt);
@@ -227,7 +229,7 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
   if(q){a=Math.atan2(q.y-w.y,q.x-w.x);if(d<90)w.br=1.1;if(w.br>0){w.br-=dt;a-=1.8}else if(w.t<=0&&Math.abs(ad(w.a,a))<.16&&d<520){w.t=.14;shots.push({x:w.x+Math.cos(w.a)*34,y:w.y+Math.sin(w.a)*34,vx:Math.cos(w.a)*980+R(-25,25),vy:Math.sin(w.a)*980+R(-25,25),l:.6,p:2})}}
   else{const k=Math.cos(P.a)<0?-1:1,tx=P.x-k*w.i*72+Math.cos(P.a)*260,ty=Math.min(-190,P.y-w.i*46);a=Math.atan2(ty-w.y,tx-w.x);v=cl(250+Math.hypot(ty-w.y,tx-w.x)*.32,240,430)}
   if(w.y>-120&&Math.sin(a)>0)a=Math.cos(w.a)<0?Math.PI+.5:-.5;if(w.y<CEIL+30&&Math.sin(a)<0)a=Math.cos(w.a)<0?Math.PI:0;
-  w.a+=cl(ad(w.a,a),-2.7*dt,2.7*dt);w.v+=(v-w.v)*dt*2;w.x+=Math.cos(w.a)*w.v*dt;w.y=Math.min(-25,w.y+Math.sin(w.a)*w.v*dt);w.roll+=((Math.cos(w.a)<0?-1:1)-w.roll)*dt*6;
+  w.a+=cl(ad(w.a,a),-2.7*dt,2.7*dt);w.v+=(v-w.v)*dt*2;w.x+=Math.cos(w.a)*w.v*dt;w.y=Math.min(-25,w.y+Math.sin(w.a)*w.v*dt);w.x=cl(w.x,20,WW-20);w.roll+=((Math.cos(w.a)<0?-1:1)-w.roll)*dt*6;
   if(w.bt<=0&&w.y<-120)for(const s of ships)if(!s.sink&&!(s.d>.3)&&Math.abs(s.x-w.x-Math.cos(w.a)*w.v*Math.sqrt(-w.y/220))<110){w.bt=R(8,12);bombs.push({k:'b',pal:1,x:w.x,y:w.y+10,vx:Math.cos(w.a)*w.v,vy:20});break}
   if(w.hp<25&&Math.random()<dt*22)pt(w.x,w.y,R(-15,15),R(-25,0),1.1,7,'#3a3c3e',0,13)}
  // US destroyers: anti-aircraft fire and shells at the enemy

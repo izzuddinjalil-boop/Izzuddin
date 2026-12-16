@@ -37,19 +37,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #pad small{display:block;font-size:calc(17px/var(--z,1))}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;overflow:auto;touch-action:pan-y;background:linear-gradient(90deg,#0b1a27f0,#0b1a27b0 60%,#0b1a2760);padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 24px)}
 .in{margin:auto 0;width:100%;max-width:520px}
-h1{font-size:clamp(44px,11vw,76px);line-height:.92;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
-h2{font-size:36px;line-height:1;margin:0 0 10px}
-p{font-size:19px;line-height:1.4;margin:0 0 14px}
+h1{font-size:calc(clamp(40px,12vw,76px)/var(--z,1));line-height:.92;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:calc(36px/var(--y,1));line-height:1;margin:0 0 10px}
+p{font-size:calc(19px/var(--y,1));line-height:1.4;margin:0 0 14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
-.row button{min-height:52px;padding:0 20px;border-radius:8px;border:2px solid #f4efe266;background:#0b1a2780;font-size:19px;font-weight:600}
-.row .go{background:#f0803c;border-color:#f0803c;color:#1a0d04;padding:0 32px;font-weight:800}
-#lv{max-height:min(38vh,272px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:2px;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 18px;max-width:400px}
-#lv button{height:46px;border-radius:7px;border:2px solid #f4efe24d;background:#0b1a2780;font-size:19px;font-weight:700}
-#lv button:disabled{opacity:.35;cursor:default}
+.row button{min-height:52px;padding:0 20px;border-radius:8px;border:2px solid #f4efe266;background:#0b1a2780;font-size:calc(19px/var(--y,1));font-weight:600}
+.row .go{min-height:60px;font-size:calc(22px/var(--y,1));background:#f0803c;border-color:#f0803c;color:#1a0d04;padding:0 32px;font-weight:800}
+#lt{margin:0 0 8px;font-weight:700}
+#lv{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 18px;max-width:400px}
+#lv button{height:46px;border-radius:7px;border:2px solid #f4efe24d;background:#0b1a2780;font-size:calc(19px/var(--z,1));font-weight:700;touch-action:manipulation}
+#lv .lock{opacity:.4}
 #lv .sel{background:#f4efe2;color:#13283a}
-table{font-size:18px;border-collapse:collapse;margin-bottom:16px}
+table{font-size:calc(18px/var(--y,1));border-collapse:collapse;margin-bottom:16px}
 td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap}
-@media(max-height:480px){.ov{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:12px}h1{font-size:40px;margin-bottom:4px}p{font-size:17px;margin-bottom:10px}#lv{margin-bottom:12px}#lv button{height:42px}.row{margin-bottom:10px}.row button{min-height:46px;font-size:17px}#menu .in{max-width:560px}td{padding:3px 14px 3px 0;font-size:16px}}
+@media(max-height:480px){.ov{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:12px}h1{font-size:calc(40px/var(--z,1));margin-bottom:4px}p{font-size:calc(17px/var(--y,1));margin-bottom:10px}#lv{margin-bottom:12px}#lv button{height:42px}.row{margin-bottom:10px}.row button{min-height:46px;font-size:calc(17px/var(--y,1))}#menu .in{max-width:560px}td{padding:3px 14px 3px 0;font-size:16px}}
 </style>
 </head>
 <body>
@@ -65,10 +66,10 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
 
 <div class="ov" id="menu"><div class="in">
  <h1>Two Torpedoes</h1>
- <p>Pacific War, 1942. Take off from your aircraft carrier and sink the Japanese destroyers and submarines.</p>
- <p style="margin:0 0 6px;font-weight:700">Choose a mission (50)</p>
- <div id="lv" aria-label="Choose mission"></div>
- <div class="row"><button class="go" id="play">Fly</button><button id="how">How to play</button></div>
+ <p>Pacific War, 1942. Sink the Japanese destroyers and submarines.</p>
+ <div class="row"><button class="go" id="play">PLAY</button><button id="how">How to play</button></div>
+ <p id="lt" role="status">Or tap a mission to start it</p>
+ <div id="lv" aria-label="Missions"></div>
  <div class="row"><button id="inst">Install game</button><button id="dl">Download file</button><button id="share" hidden>Share</button></div>
  <p id="best"></p>
 </div></div>
@@ -115,7 +116,7 @@ function size(){dpr=Math.min(2,devicePixelRatio||1);sw=innerWidth;sh=innerHeight
  const port=sh>sw;sc=port?sw/760:Math.min(sh/620,sw/1150);vw=sw/sc;vh=sh/sc;bot=port?vh*.27:150}
 addEventListener('resize',size);size();
 // Some phones and in-app browsers enlarge all text. Measure by how much, so labels still fit inside the round buttons.
-let scoreY=27;function fitText(){const d=document.createElement('span');d.textContent='TORPEDOHOME';d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:700 50px Arial,sans-serif';document.body.append(d);X.save();X.setTransform(1,0,0,1,0,0);X.font='700 50px Arial,sans-serif';const z=d.getBoundingClientRect().width/X.measureText(d.textContent).width;X.restore();d.remove();document.documentElement.style.setProperty('--z',cl(z||1,.8,3).toFixed(3))}
+let scoreY=27;function fitText(){const d=document.createElement('span');d.textContent='TORPEDOHOME';d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:700 50px Arial,sans-serif';document.body.append(d);X.save();X.setTransform(1,0,0,1,0,0);X.font='700 50px Arial,sans-serif';const z=d.getBoundingClientRect().width/X.measureText(d.textContent).width;X.restore();d.remove();const k=cl(z||1,.8,3),c=document.documentElement.style;c.setProperty('--z',k.toFixed(3));c.setProperty('--y',(k/Math.min(k,1.12)).toFixed(3))}
 
 /* sound */
 let ac,master,eng,engG,nb;
@@ -407,9 +408,9 @@ function draw(){const m4=(lvl-1)%4,S=SKIES[m4];X.setTransform(dpr,0,0,dpr,0,0);c
 /* screens */
 let touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,t0=0;
 const IC=['<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 6q3 4 0 8M16.500 3q5.500 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/>','<path d="M2 7h4l5-5v16l-5-5H2z"/><path d="M14 7l5 6M19 7l-5 6" stroke="currentColor" stroke-width="2"/>'];
-function show(){$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('ihelp').hidden=mode!='ihelp';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';if(mode=='play'){fitText();scoreY=$('pb').getBoundingClientRect().top+16}$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
+function show(){fitText();$('menu').hidden=mode!='menu';$('help').hidden=mode!='help';$('ihelp').hidden=mode!='ihelp';$('end').hidden=!['pause','win','lose','all'].includes(mode);$('hud').hidden=mode!='play';if(mode=='play'){fitText();scoreY=$('pb').getBoundingClientRect().top+16}$('pad').hidden=mode!='play'||!touch;$('mute').innerHTML='<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">'+IC[store.m?1:0]+'</svg>';
  if(mode!='play'){gun=false;for(const k in K)K[k]=0;stick.id=null;stick.dx=stick.dy=0;if(engG)engG.gain.value=0;$('msg').style.opacity=0}
- if(mode=='menu'){$('best').textContent=store.hi?'Best score: '+store.hi:'';$('lv').innerHTML='';for(let i=1;i<=NL;i++){const b=document.createElement('button');b.textContent=i;b.disabled=i>store.u;b.setAttribute('aria-label','Mission '+i);if(i==sel)b.className='sel';b.onclick=()=>{sel=i;const y=$('lv').scrollTop;show();$('lv').scrollTop=y};$('lv').append(b)}const q=$('lv').querySelector('.sel');if(q)$('lv').scrollTop=q.offsetTop-$('lv').offsetTop-60}}
+ if(mode=='menu'){$('best').textContent=store.hi?'Best score: '+store.hi:'';$('play').textContent='PLAY MISSION '+sel;$('lt').textContent='Or tap a mission to start it';$('lv').innerHTML='';for(let i=1;i<=NL;i++){const b=document.createElement('button'),no=i>store.u;b.textContent=i;b.setAttribute('aria-label','Mission '+i+(no?', locked':''));b.className=no?'lock':i==sel?'sel':'';b.onclick=()=>{if(no){$('lt').textContent='Mission '+i+' is locked. Win mission '+store.u+' first';return}sel=i;fresh(i)};$('lv').append(b)}}}
 function card(t,p,b){$('et').textContent=t;$('ep').textContent=p;$('e1').textContent=b}
 function finish(w){if(score>store.hi)store.hi=score;if(w){store.u=Math.max(store.u,Math.min(NL,lvl+1));if(lvl>=NL){mode='all';card('The sea is clear','All 50 missions complete. Final score: '+score+'.','Play again')}else{mode='win';sel=lvl+1;card('Mission '+lvl+' complete','Score: '+score+'. Next mission: '+(lvl+1)+'.','Next mission')}}
  else{mode='lose';card('Mission failed','Score: '+score+'. Knock out the guns first, then go in low with a torpedo.','Try again')}save();show()}

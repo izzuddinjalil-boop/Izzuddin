@@ -80,7 +80,7 @@ td{padding:5px 14px 5px 0;vertical-align:top}td:first-child{font-weight:700;whit
  <tr><td>Gun</td><td>Hold to fire. Knocks out the ship's guns and enemy planes. Key: Space</td></tr>
  <tr><td>Bomb</td><td>Release just before you pass over the ship. Near a submarine, it works even when the sub is under water. Key: B</td></tr>
  <tr><td>Torpedo</td><td>The strongest hit. Fly low, point at the ship, release. Key: T</td></tr>
- <tr><td>Home</td><td>Flies you back to the aircraft carrier by itself. You land, get repaired and rearmed, and take off again. Touch the steering pad to take control. Key: H</td></tr>
+ <tr><td>Home</td><td>This button appears when you are damaged or out of bombs. It flies you back to the aircraft carrier by itself. You land, get repaired and rearmed, and take off again. Touch the steering pad to take control. Key: H</td></tr>
  <tr><td>Friends</td><td>Blue planes with a white star and ships with the US flag are on your side.</td></tr>
  <tr><td>Enemy</td><td>Planes with a red circle, destroyers and submarines are Japanese. Sink every ship and submarine to win.</td></tr>
  </table>
@@ -204,7 +204,7 @@ function deckStep(dt){const c=car,q=side>0?0:Math.PI;P.inv=.6;P.y+=(DY-P.y)*Math
  if(P.deck=='launch'){P.a=q;P.roll+=(side-P.roll)*Math.min(1,dt*8);if((P.dw-=dt)>0)return;P.v+=165*dt;P.x+=side*P.v*dt;if((P.x-c.x)*side>400){P.deck=0;P.v=Math.max(P.v,330);P.a=side>0?-.42:Math.PI+.42;P.air=0;P.inv=1.5;P.auto=0}return}
  if(P.deck=='land'){const k=Math.cos(P.a)<0?-1:1;P.a=k>0?0:Math.PI;P.v*=Math.exp(-3*dt);P.x=cl(P.x+k*P.v*dt,c.x-400,c.x+400);if(P.v<22){P.deck='serve';P.dw=2;P.v=0;say('Safe on deck. Repairing and rearming',1.9);tone(500,900,.25,.12)}return}
  P.dw-=dt;P.a=q;P.roll+=(side-P.roll)*Math.min(1,dt*6);P.x+=(c.x-side*70-P.x)*Math.min(1,dt*2.6);P.hp=Math.min(100,P.hp+70*dt);
- if(P.dw<=0){P.hp=100;P.b=6;P.tp=2;P.warn=0;P.deck='launch';P.dw=.4;const n=squad(lvl)-1;for(let i=1;i<=n;i++)if(!pals.some(w=>w.i==i))pals.push(mkPal(i,.8+i));say('Ready. Take off!',1.2)}}
+ if(P.dw<=0){P.hp=100;P.b=6;P.tp=2;P.warn=0;P.need=0;P.deck='launch';P.dw=.4;const n=squad(lvl)-1;for(let i=1;i<=n;i++)if(!pals.some(w=>w.i==i))pals.push(mkPal(i,.8+i));say('Ready. Take off!',1.2)}}
 // autopilot back to the carrier (HOME button or H key)
 function home(){if(mode!='play'||P.dead||P.deck||doneT)return;P.auto=P.auto?0:1;P.out=0;say(P.auto?'Flying home to the carrier':'You have control',1.4)}
 function pilot(){const dx=car.x-P.x,d=Math.abs(dx),k=Math.sign(dx)||1,h=Math.cos(P.a)<0?-1:1,go=(y,q,m)=>Math.atan2(cl(y-P.y,-m*400,m*400),q*400);
@@ -219,7 +219,7 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
  // player
  if(!P.dead&&P.deck)deckStep(dt);else if(!P.dead){let ix=(K.r?1:0)-(K.l?1:0),iy=(K.d?1:0)-(K.u?1:0);if(stick.id!==null&&Math.hypot(stick.dx,stick.dy)>12){ix=stick.dx;iy=stick.dy}
   let want=null;if(ix||iy)want=Math.atan2(iy,ix);else want=Math.cos(P.a)<0?Math.PI:0;let rate=(ix||iy)?4.2:1.1;P.air+=dt;if(ix||iy)P.auto=0;else if(P.auto){want=pilot();rate=4.2}
-  if(P.hp<40&&!P.warn){P.warn=1;say('Badly hit! Tap HOME to land and repair',2.4)}
+  if(P.hp<60||P.b<1)P.need=1;if(P.hp<40&&!P.warn){P.warn=1;say('Badly hit! Tap HOME to land and repair',2.4)}
   if(P.x<200||P.x>WW-200){want=P.x<200?0:Math.PI;rate=4.2;if(Math.cos(P.a)*Math.cos(want)<0&&msgT<=0)say('Edge of the battle. Turning back',1.2)}
   // when low, always turn around by climbing, never down into the sea
   if(P.y>-320&&Math.cos(want)*Math.cos(P.a)<-.02)want=-Math.PI/2+(Math.cos(want)<0?-.35:.35);
@@ -287,10 +287,10 @@ function step(dt){T+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;shake*
 function cam(dt){const tx=cl(P.x+Math.cos(P.a)*vw*.17-vw/2,0,Math.max(0,WW-vw));cx+=(tx-cx)*Math.min(1,dt*3.2);const ty=Math.min(bot-vh,Math.max(CEIL-40,P.y-vh*.5));cy+=(ty-cy)*Math.min(1,dt*6);
  // the player's plane must never leave the screen
  cx=cl(cl(cx,P.x-vw*.82,P.x-vw*.18),0,Math.max(0,WW-vw));cy=Math.min(bot-vh,cl(cy,P.y-vh*.8,P.y-vh*.22))}
-let hk='';function hud(){let h=0,m=0;for(const s of ships){h+=s.hull;m+=s.mx}const k=[Math.ceil(P.hp),lives,Math.ceil(h),P.b,P.tp,score,P.auto].join();if(k==hk)return;hk=k;
+let hk='';function hud(){let h=0,m=0;for(const s of ships){h+=s.hull;m+=s.mx}const k=[Math.ceil(P.hp),lives,Math.ceil(h),P.b,P.tp,score,P.auto,P.need,P.deck].join();if(k==hk)return;hk=k;
  $('pb').firstElementChild.textContent='Lives '+Math.max(0,lives);$('pb').querySelector('i').style.width=P.hp+'%';$('pb').querySelector('i').style.background=P.hp<35?'#e8503a':'#8fd06a';
  $('eb').firstElementChild.textContent='Enemy';$('eb').querySelector('i').style.width=h/m*100+'%';
- $('home').classList.toggle('on',!!P.auto);$('bomb').lastChild.textContent=P.b;$('torp').lastChild.textContent=P.tp;$('bomb').classList.toggle('no',P.b<1);$('torp').classList.toggle('no',P.tp<1)}
+ $('home').classList.toggle('on',!!P.auto);$('home').hidden=!!P.deck||!(P.need||P.auto);$('bomb').lastChild.textContent=P.b;$('torp').lastChild.textContent=P.tp;$('bomb').classList.toggle('no',P.b<1);$('torp').classList.toggle('no',P.tp<1)}
 
 /* draw */
 // colour helpers: gradients are in local coordinates, so they can be built once

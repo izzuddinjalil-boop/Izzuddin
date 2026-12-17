@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dogfight 1917 – free old-school WW1 game by Izzuddin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="World War 1 in the air. Fly a British plane, fight the German fighters and bomb their camps and tanks. A free old-school game with 50 missions, for Android, iPhone and computer.">
+<meta name="theme-color" content="#fe5471">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dogfight 1917 – free old-school WW1 game">
+<meta property="og:description" content="He’s behind you. Can you shake him off? 50 missions, free on Android, iPhone and computer.">
+<meta property="og:image" content="https://izzuddinjalil-boop.github.io/Izzuddin/OnYourTail1917-share.jpg">
+<meta property="og:url" content="https://izzuddinjalil-boop.github.io/Izzuddin/Dogfight1917.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="OnYourTail1917-192.png">
+<style>
+@font-face{font-family:Poster;src:url(dogfight1917/poster.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Body;font-weight:600;src:url(dogfight1917/body.woff2) format("woff2");font-display:swap}
+:root{--paper:#f8ebcf;--ink:#1d2a44;--red:#c8202a;--blue:#1f3d94;--gold:#ffd23f;--line:#cdb98a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 20px/1.45 Body,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+.w{max-width:1060px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Poster,Impact,sans-serif;font-weight:400;margin:0;line-height:1;text-wrap:balance}
+h2{font-size:clamp(38px,7vw,60px);margin-bottom:20px}h3{font-size:30px;margin-bottom:12px;color:var(--blue)}
+p{margin:0 0 16px;max-width:56ch}section{padding:64px 0}
+.hero{position:relative;background:#7d9a35}.hero picture img{width:100%}
+.hero .t{position:absolute;inset:0 0 auto;padding-top:9vw;text-align:center}
+h1{font-size:22vw;line-height:.98;color:var(--paper);text-shadow:0 .045em 0 var(--red),0 .09em 0 var(--ink)}h1 b{font-weight:400;color:var(--gold);display:block}
+.hero p{margin:0 auto 22px;text-align:center;color:#fff;font-size:25px;line-height:1.2;text-shadow:0 1px 3px var(--ink),0 0 14px #1d2a44aa}
+.hero .go{position:absolute;inset:auto 0 7%}.r{display:flex;flex-wrap:wrap;gap:14px}.hero .r{justify-content:center}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 26px;border:0;border-radius:7px;font:400 27px/1.05 Poster,Impact,sans-serif;text-decoration:none;cursor:pointer;background:#fff8e6;color:var(--ink);box-shadow:0 5px 0 #1d2a4499}
+.b.p{background:var(--red);color:#fff}.b:active{transform:translateY(4px);box-shadow:0 1px 0 #1d2a4499}
+.b:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.me{background:var(--blue);color:#fff}.me h2{color:var(--gold);font-size:clamp(46px,9vw,88px)}.me p{font-size:22px;margin:0}
+.pics{display:grid;gap:22px;margin-top:30px}figure{margin:0}.pics img{width:100%;border-radius:8px}figcaption{margin-top:8px;font-size:18px}
+.screen{background:#fff8e6}.guide{display:grid;gap:34px}.guide>img{width:min(300px,82%);margin:0 auto;border-radius:20px}
+dl{margin:0 0 34px}dl div{display:grid;row-gap:0;grid-template-columns:64px 1fr;column-gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{grid-column:2;font-size:22px;line-height:1.2}dd{margin:0;grid-column:2;font-size:19px;line-height:1.35}dl svg,.k{grid-column:1;grid-row:1/3;width:60px;height:60px;border-radius:9px}dl svg{background:#5f7fae}
+.k{display:grid;place-content:center;border-radius:50%;color:#fff;font:400 17px/1 Poster,Impact,sans-serif;border:2px solid #fff3cf;box-shadow:0 0 0 1px var(--line)}.k.s{border-radius:9px;background:var(--ink)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.get{background:var(--ink);color:#fff}.get h3{color:var(--gold)}.dev{display:grid;gap:32px;margin-bottom:28px}ol{margin:0;padding-left:1.25em}li{margin-bottom:8px}
+.url{display:block;font-size:clamp(21px,3.2vw,31px);line-height:1.3;overflow-wrap:anywhere;margin-bottom:24px}
+.don{background:#fcb10b;color:#24213a}.two{display:grid;gap:30px;align-items:center}.two>img{width:100%;max-width:360px;margin:0 auto}
+.bye{font:400 clamp(44px,8vw,76px)/1 Poster,Impact,sans-serif;margin:6px 0 24px}
+@media(min-width:760px){section{padding:86px 0}.hero .t{padding-top:3vw;text-align:left}.hero .t>div{max-width:56%}h1{font-size:11vw}.hero p{font-size:max(21px,2.1vw);margin:0 0 20px;max-width:17em;text-align:left}.hero .go{bottom:8%}.hero .r{justify-content:flex-start}
+.pics{grid-template-columns:1fr 1fr}.guide{grid-template-columns:330px 1fr;gap:56px;align-items:start}.guide>img{width:100%;position:sticky;top:24px}.dev{grid-template-columns:repeat(3,1fr);gap:38px}.two{grid-template-columns:1fr 360px;gap:50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<picture><source media="(min-width:760px)" srcset="dogfight1917/hero-wide.jpg" width="1200" height="576"><img src="dogfight1917/hero-tall.jpg" width="618" height="1377" alt="A British biplane chased by two red German planes at sunset"></picture>
+<div class="t w"><div><h1>Dogfight <b>1917</b></h1></div></div>
+<div class="go w"><p>World War 1 in the air. He’s behind you. Can you shake him off?</p><div class="r"><a class="b p" href="OnYourTail1917.html">Play free now</a><a class="b" href="#download">Download</a></div></div>
+</header>
+<main>
+<section class="me"><div class="w"><h2>I am old school. I make old school games.</h2><p>My name is Izzuddin, and I made this one. You press a button and something happens. It is free, with nothing to sign up for.</p></div></section>
+
+<section><div class="w"><h2>The game</h2>
+<p>You are a British pilot over the Western Front. German fighters come at you from every side, and you have to get behind them before they get behind you.</p>
+<p>Down below are German camps. The soldiers shoot up at you, and from mission 3 there are tanks. Bomb them, or dive and use your machine guns.</p>
+<p>There are 50 missions. The first four are easy, so you can learn. Later you meet bombers, balloons, trains and five German aces. Shoot down the planes and destroy every tent and tank to win.</p>
+<div class="pics"><figure><img src="dogfight1917/dog.jpg" width="1440" height="810" loading="lazy" alt="Chasing a blue and yellow German fighter over green fields"><figcaption>Get behind him, then fire.</figcaption></figure><figure><img src="dogfight1917/camp.jpg" width="1440" height="810" loading="lazy" alt="Flying low towards a German camp with tents, sandbags and soldiers"><figcaption>A German camp, with soldiers behind the sandbags.</figcaption></figure></div>
+</div></section>
+
+<section class="screen" id="how"><div class="w"><h2>What everything on the screen means</h2><div class="guide">
+<img src="dogfight1917/screen.jpg" width="780" height="1688" loading="lazy" alt="The game on a phone, with the arrows, circles, round map and buttons">
+<div>
+<h3>Arrows and circles</h3><dl>
+<div><svg viewBox="0 0 60 60"><path d="M47 30 18 45l7-15-7-15z" fill="#ff4a36" stroke="#1d2a44" stroke-width="3"/></svg><dt>Red arrow</dt><dd>An enemy is off the screen. Turn the way it points. The biggest arrow is your nearest target.</dd></div>
+<div><svg viewBox="0 0 60 60"><path d="M47 30 18 45l7-15-7-15z" fill="#ffcf33" stroke="#1d2a44" stroke-width="3"/></svg><dt>Yellow arrow</dt><dd>The German ace. He is the hardest to beat.</dd></div>
+<div><svg viewBox="0 0 60 60"><path d="M30 42 18 22h24z" fill="#57c7ff"/></svg><dt>Blue triangle</dt><dd>A friend. He flies with you, so leave him alone.</dd></div>
+<div><svg viewBox="0 0 60 60" fill="none" stroke="#fff3cf" stroke-width="3.5"><circle cx="30" cy="30" r="14"/><path d="M30 8v14M30 38v14M8 30h14M38 30h14"/></svg><dt>White circle with a cross</dt><dd>Where your machine guns point. It turns yellow when you are on target. Fire!</dd></div>
+<div><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="11" fill="#ff4a3655" stroke="#ff4a36" stroke-width="4"/></svg><dt>Small red circle</dt><dd>Aim here, not at the plane. This is where he will be when your bullets arrive.</dd></div>
+<div><svg viewBox="0 0 60 60" fill="none" stroke="#ff4a36" stroke-width="4"><path d="M10 21V10h11M39 10h11v11M50 39v11H39M21 50H10V39"/></svg><dt>Red corners</dt><dd>An enemy you can see. The red bar on top is how much strength he has left.</dd></div>
+<div><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="22" ry="13" fill="none" stroke="#ffe23a" stroke-width="5"/></svg><dt>Yellow ring on the ground</dt><dd>Where your bomb will land. When it turns red, it is on a target. Tap BOMB.</dd></div>
+</dl>
+<h3>Round map and bars</h3><dl>
+<div><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="#16283c" stroke="#d9b46a" stroke-width="3"/><path d="M30 23l-5 13h10z" fill="#fff"/><circle cx="40" cy="17" r="4" fill="#ff4a36"/><circle cx="17" cy="38" r="4" fill="#ffa64a"/><circle cx="43" cy="41" r="4" fill="#57c7ff"/></svg><dt>Round map</dt><dd>The white arrow is you. Red dots are German planes and balloons, orange dots are camps and tanks, blue dots are friends, and the yellow dot is the ace.</dd></div>
+<div><svg viewBox="0 0 60 60"><path d="M6 9h48v11H6z" fill="#3fa34a"/><path d="M6 25h48v11H6z" fill="#1d2a44"/><path d="M6 25h26v11H6z" fill="#d9792a"/><path d="M6 41h48v11H6z" fill="#2f7fd6"/></svg><dt>Three bars</dt><dd>PLANE is your strength. GUNS is how hot your guns are, so stop firing before it is full. BOOST is how much extra speed you have.</dd></div>
+<div><svg viewBox="0 0 60 60" fill="#ffe06b"><ellipse cx="15" cy="30" rx="6" ry="11"/><ellipse cx="30" cy="30" rx="6" ry="11"/><ellipse cx="45" cy="30" rx="6" ry="11"/></svg><dt>Yellow ovals</dt><dd>The bombs you have left. They fill up again by themselves.</dd></div>
+</dl>
+<h3>Buttons</h3><dl>
+<div><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#1d2a44"/><circle cx="30" cy="30" r="14" fill="#1f3d94"/><circle cx="30" cy="30" r="12" fill="#fff8e6"/><circle cx="30" cy="30" r="6" fill="#c8202a"/></svg><dt>Round stick</dt><dd>Steer with your left thumb.</dd></div>
+<div><span class="k" style="background:#c8202a">FIRE</span><dt>Machine guns</dt><dd>Hold it. Short bursts are best.</dd></div>
+<div><span class="k" style="background:#2b2f36">BOMB</span><dt>Drop a bomb</dt><dd>For tents, tanks, trucks and trains.</dd></div>
+<div><span class="k" style="background:#1f3d94">LOOP</span><dt>Fly a loop</dt><dd>Use it when an enemy is on your tail. You come down behind him.</dd></div>
+<div><span class="k" style="background:#c96a1c">BOOST</span><dt>Go faster</dt><dd>Hold it to catch him, or to get away.</dd></div>
+<div><span class="k s">VIEW</span><dt>Change the view</dt><dd>See from the cockpit, or from behind the plane.</dd></div>
+<div><span class="k s">II</span><dt>Pause</dt><dd>Stop for a rest. Your plane will wait.</dd></div>
+</dl>
+<h3>On a computer</h3><table><tr><th>Steer<td>Arrow keys<tr><th>Machine guns<td>Space<tr><th>Bomb<td>B<tr><th>Loop<td>L<tr><th>Boost<td>Shift<tr><th>View<td>C<tr><th>Pause<td>P</table>
+</div></div></div></section>
+
+<section class="get" id="download"><div class="w"><h2>How to download</h2><div class="dev">
+<div><h3>Android</h3><ol><li>Open the game in Chrome.</li><li>Tap ⋮ at the top right, then Add to Home screen. If Chrome asks, choose Create shortcut.</li><li>Tap the new icon to play.</li></ol></div>
+<div><h3>iPhone and iPad</h3><ol><li>Open the game in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open the new icon once while you are online.</li></ol></div>
+<div><h3>Computer</h3><ol><li>Open the game in Chrome or Edge.</li><li>Click Download, then Install game.</li><li>Or download the game file below and double-click it.</li></ol></div></div>
+<p>After that, it plays without internet.</p>
+<div class="r"><a class="b p" href="OnYourTail1917.html">Open the game</a><a class="b" href="OnYourTail1917.html" download="Dogfight1917.html">Download the game file</a></div></div></section>
+
+<section class="don" id="donate"><div class="w two"><div><h2>Like the game? Please donate.</h2>
+<p>Dogfight 1917 is free for everyone. If you enjoy it, a donation helps me make more old school games. Any amount is welcome.</p>
+<p>Scan the QR with your banking app or e-wallet. If you are reading this on the same phone, save the QR picture and open it from your gallery inside your banking app.</p>
+<a class="b" href="dogfight1917/donate-qr.png" download="Izzuddin-donation-QR.png">Save the QR picture</a></div>
+<img src="dogfight1917/donate-qr.png" width="1080" height="1350" loading="lazy" alt="Donation QR code for Izzuddin"></div></section>
+
+<section id="link"><div class="w"><h2>Thank you, everyone</h2>
+<p>Thank you for playing, for sharing, and for every donation. Terima kasih.</p><p>Izzuddin</p>
+<p class="bye">Enjoy the game.</p>
+<a class="url" href="https://izzuddinjalil-boop.github.io/Izzuddin/Dogfight1917.html">izzuddinjalil-boop.github.io<wbr>/Izzuddin<wbr>/Dogfight1917.html</a>
+<div class="r"><a class="b p" href="OnYourTail1917.html">Play free now</a><button class="b" id="s">Share the game</button></div></div></section>
+</main>
+<script>
+const url='https://izzuddinjalil-boop.github.io/Izzuddin/Dogfight1917.html',text="He's behind you. Can you shake him off? Dogfight 1917 is a free old school WW1 game by Izzuddin.";
+document.getElementById('s').onclick=async e=>{const b=e.currentTarget,t=b.textContent;if(navigator.share){try{await navigator.share({title:'Dogfight 1917',text,url})}catch(_){}return}try{await navigator.clipboard.writeText(text+'\n\n'+url);b.textContent='Link copied'}catch(_){b.textContent='Copy the link above'}setTimeout(()=>b.textContent=t,2500)};
+</script>
+</body></html>

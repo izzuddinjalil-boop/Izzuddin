@@ -1,5 +1,5 @@
-const CACHE='onyourtail1917-v6',PAGE='OnYourTail1917.html';
-const FILES=[PAGE,'OnYourTail1917.webmanifest','OnYourTail1917-192.png','OnYourTail1917-512.png'];
+const CACHE='onyourtail1917-v7',PAGE='OnYourTail1917.html';
+const FILES=[PAGE,'OnYourTail1917.webmanifest','OnYourTail1917-android.webmanifest','OnYourTail1917-192.png','OnYourTail1917-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('onyourtail1917-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.includes('/OnYourTail1917'))return;

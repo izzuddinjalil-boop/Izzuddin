@@ -1,4 +1,4 @@
-const CACHE='onyourtail1917-v2';
+const CACHE='onyourtail1917-v3';
 const FILES=['OnYourTail1917.html','OnYourTail1917.webmanifest','OnYourTail1917-192.png','OnYourTail1917-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('onyourtail1917-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

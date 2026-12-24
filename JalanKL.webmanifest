@@ -1,0 +1,25 @@
+{
+ "id": "JalanKL.html",
+ "name": "Berjalan-jalan di Kuala Lumpur",
+ "short_name": "Jalan KL",
+ "description": "Bersiar-siar di Kuala Lumpur siang dan malam bersama Pak Din.",
+ "lang": "ms",
+ "start_url": "JalanKL.html",
+ "scope": "./JalanKL",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0f3138",
+ "theme_color": "#0f3138",
+ "icons": [
+  {
+   "src": "JalanKL-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "JalanKL-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

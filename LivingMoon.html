@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Claude vs ChatGBT: The Living Moon</title>
-<meta name="claude:search" content="Animated 3D science fiction film that you fly yourself from the pilot's seat. You steer a starship from inside its bridge, past a ringed planet, down to a glowing moon with floating mountains, in an endless war of ever bigger waves. Watch it as a film or take the helm. Also known as a cockpit flight experience or interactive movie.">
-<meta name="description" content="A 3D space film you fly yourself, from the pilot's seat of a starship.">
+<title>The War That Never Logs Off: Claude vs ChatGBT</title>
+<meta name="claude:search" content="Endless AI war in space, an animated 3D science fiction film that you fly yourself from the pilot's seat. You steer a starship from inside its bridge, past a ringed planet, down to a glowing moon with floating mountains, in an endless war of ever bigger waves. Watch it as a film or take the helm. Also known as a cockpit flight experience or interactive movie.">
+<meta name="description" content="An endless AI war in space. You fly the ship from the pilot's seat.">
 <meta property="og:url" content="https://izzuddinjalil-boop.github.io/Izzuddin/LivingMoon.html">
-<meta property="og:title" content="Claude vs ChatGBT: The Living Moon">
-<meta property="og:description" content="Sit in the pilot's seat and fly the ship yourself, through a living, glowing world.">
+<meta property="og:title" content="The War That Never Logs Off: Claude vs ChatGBT">
+<meta property="og:description" content="An AI war with no last level. Take the pilot's seat and see how many waves you can clear.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#050b16">
 <style>
@@ -18,8 +18,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #load{position:fixed;left:0;right:0;bottom:16%;text-align:center;font-size:20px;padding:0 20px}
 .pan{position:fixed;inset:0;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));display:flex;flex-direction:column;overflow:auto}
-#title{justify-content:flex-end;background:linear-gradient(0deg,rgba(3,8,18,.88),rgba(3,8,18,.35) 45%,transparent 70%)}
-h1{font-size:clamp(38px,8.4vw,84px);line-height:.98;margin:0 0 8px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h1 small{display:block;font-size:clamp(17px,2.4vw,24px);letter-spacing:0;font-weight:600;margin-bottom:8px;color:var(--ice)}
+#title{justify-content:flex-end;background:linear-gradient(0deg,rgba(3,8,18,.9),rgba(3,8,18,.5) 50%,transparent 88%)}
+h1{font-size:clamp(34px,min(8.6vw,13.5vh),80px);line-height:1;margin:0 0 8px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h1 small{display:block;font-size:clamp(17px,2.4vw,24px);letter-spacing:0;font-weight:600;margin-bottom:8px;color:var(--ice)}
 #title p{margin:0 0 16px;max-width:52ch;font-weight:500}.row{display:flex;flex-wrap:wrap;gap:10px}.pri{background:#fff;color:var(--ink);font-size:18px;min-height:54px;border-radius:27px;padding:8px 26px}.sec{background:var(--coral);color:var(--ink);font-size:18px;min-height:54px;border-radius:27px;padding:8px 26px}.gh{background:rgba(120,190,230,.24)}
 .tiny{font-size:13px;font-weight:500;opacity:.8;margin:12px 0 0!important}
 #menu,#help,#mission{background:rgba(3,9,20,.84);align-items:center}.in{width:min(100%,560px);margin:auto}.in h2{font-size:34px;line-height:1.05;margin:0 0 14px}.in p{font-weight:500;margin:0 0 12px}.in dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0 0 16px;font-weight:500}.in dt{font-weight:800;color:var(--ice)}.in dd{margin:0}
@@ -35,12 +35,13 @@ h1{font-size:clamp(38px,8.4vw,84px);line-height:.98;margin:0 0 8px;font-weight:8
 #mission .in{width:min(100%,900px)}#mission h2{font-size:clamp(36px,6vw,58px)}#mission h3{font-size:22px;margin:22px 0 6px;color:var(--ice)}#mission .lead{font-size:19px}
 #mission ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}#mission li{background:#12344e;border-radius:18px;padding:14px 18px;font-weight:500}#mission li b{display:block;font-size:20px;font-weight:800;margin-bottom:2px}#mission li:nth-child(2){background:#5a1a26}#mission li:nth-child(3){background:#6e2415}
 #mission{padding-bottom:0;background:rgba(3,9,20,.93)}#mission.live{background:linear-gradient(90deg,rgba(3,9,20,.84),rgba(3,9,20,.74))}#mission li b::before{counter-increment:s;content:counter(s) ". "}#mission ol{counter-reset:s}.stk{position:sticky;bottom:0;margin:14px -24px 0;padding:12px 24px max(14px,env(safe-area-inset-bottom));background:#030914}.stk button{width:100%;max-width:420px;display:block}
+#title h1,#title p{text-shadow:0 2px 16px rgba(3,8,18,.85)}.tall #title{background:linear-gradient(0deg,rgba(3,8,18,.94),rgba(3,8,18,.8) 62%,rgba(3,8,18,.55) 82%,transparent)}.tall #title h1{font-size:clamp(40px,11.6vw,80px)}
 </style>
 </head>
 <body>
 <canvas id="cv" aria-label="The view from the starship"></canvas>
 <div id="load" role="status">Loading</div>
-<section class="pan" id="title" hidden><h1><small>Claude vs ChatGBT</small>The Living Moon</h1><p>The war that never logs off. ChatGBT's fleet keeps coming back stronger. Fly the ship yourself, or sit back and watch Claude fight.</p><p id="best" hidden></p><div class="row"><button class="pri" id="b1">Fly it myself</button><button class="sec" id="b2">Watch the film</button><button class="gh big" id="b4">Your mission</button><button class="gh big" id="b3">How to fly</button></div><p class="tiny">Best with the screen turned sideways and headphones on. A parody, not an official product of any company.</p></section>
+<section class="pan" id="title" hidden><h1><small>Claude vs ChatGBT</small>The War That Never Logs Off</h1><p>An AI war with no last level. ChatGBT's fleet keeps coming back stronger. Fly the ship yourself, or sit back and watch Claude fight.</p><p id="best" hidden></p><div class="row"><button class="pri" id="b1">Fly it myself</button><button class="sec" id="b2">Watch the film</button><button class="gh big" id="b4">Your mission</button><button class="gh big" id="b3">How to fly</button></div><p class="tiny">Best with the screen turned sideways and headphones on. A parody, not an official product of any company.</p></section>
 <div class="hud" id="tl"><div id="who" role="group" aria-label="Who steers the ship"><button id="wc" aria-pressed="false">Autopilot: Claude</button><button id="wy" aria-pressed="true">Pilot: you</button></div><button id="bk">Back to menu</button><button id="view">View: pilot</button></div>
 <div class="hud" id="tr"><button id="mb">Pause</button></div>
 <div class="hud" id="stick" role="application" aria-label="Steering"><div id="knob"></div></div>

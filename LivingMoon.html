@@ -4223,11 +4223,13 @@ function makeBridge(){
  const cone=new THREE.Mesh(new THREE.CylinderGeometry(.13,.05,.22,24,1,true),new THREE.ShaderMaterial({...ADD,side:THREE.DoubleSide,uniforms:holoU,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform vec3 uC;void main(){gl_FragColor=vec4(uC*(1.-v.y)*.35,1.);}'}));cone.position.y=-.22;holo.add(cone);holo.scale.setScalar(.62);holo.position.set(.93,1.2,DZ2-.95);room.add(holo);
  const ped=new THREE.Mesh(mergeGeometries([cyl(.07,.1,.05).translate(0,0,0),cyl(.05,.05,.07)]),M.cop);ped.scale.setScalar(.7);ped.position.set(.93,1.0,DZ2-.95);room.add(ped);
  /* steering yoke */
- yoke=new THREE.Group();const yg=[],cap=(r,l)=>new THREE.CapsuleGeometry(r,l,5,12),put=(g,...t)=>g.applyMatrix4(TM(...t)).toNonIndexed();const hand=[],cuffs=[],ylt=[];
+ yoke=new THREE.Group();const yg=[],cap=(r,l)=>new THREE.CapsuleGeometry(r,l,5,12),put=(g,...t)=>g.applyMatrix4(TM(...t)).toNonIndexed();const hand=[[],[]],cuffs=[[],[]],ylt=[];
  yg.push(put(cap(.026,.26),0,-.03,0,0,0,PI/2),put(cyl(.05,.06,.05),0,-.03,.0,PI/2),put(cap(.03,.3),0,-.17,-.06,.35));for(const s of[-1,1]){yg.push(put(cap(.024,.13),s*.175,.04,.0,-.15,0,-s*.12));ylt.push(put(cyl(.012,.012,.012),s*.183,.128,.012,.3));
-  for(let k=0;k<4;k++){const y=.082-k*.027;hand.push(put(cap(.0135,.034),s*.176-s*.026,y,-.022,PI/2-.15,0,0),put(cap(.0135,.03),s*.17+s*.002,y,-.036,0,0,PI/2),put(cap(.0125,.018),s*.176+s*.024*-1+s*.05,y-.002,-.02,PI/2+.3,0,0))}
-  hand.push(put(cap(.03,.05),s*.196,.04,.03,.1,0,0,.8,1,1.1),put(cap(.0145,.045),s*.17,.11,.022,.9,s*.4,s*.3));cuffs.push(put(cyl(.036,.041,.05,18),s*.212,.012,.075,PI/2-.35,0,s*.1))}
- ylt.push(put(cyl(.03,.03,.01),0,-.028,.027,PI/2));const ym=(g,m)=>{const q=new THREE.Mesh(mergeGeometries(g),m);q.castShadow=q.receiveShadow=true;yoke.add(q)};ym(yg,M.dark);ym(hand,M.glove);ym(cuffs,M.org);ym(ylt,strip2);yoke.position.set(0,.955,EYE.z-.62);room.add(yoke);
+  for(let k=0;k<4;k++){const y=.082-k*.027;hand[s>0?1:0].push(put(cap(.0135,.034),s*.176-s*.026,y,-.022,PI/2-.15,0,0),put(cap(.0135,.03),s*.17+s*.002,y,-.036,0,0,PI/2),put(cap(.0125,.018),s*.176+s*.024*-1+s*.05,y-.002,-.02,PI/2+.3,0,0))}
+  hand[s>0?1:0].push(put(cap(.03,.05),s*.196,.04,.03,.1,0,0,.8,1,1.1),put(cap(.0145,.045),s*.17,.11,.022,.9,s*.4,s*.3));cuffs[s>0?1:0].push(put(cyl(.036,.041,.05,18),s*.212,.012,.075,PI/2-.35,0,s*.1))}
+ ylt.push(put(cyl(.03,.03,.01),0,-.028,.027,PI/2));const ym=(g,m)=>{const q=new THREE.Mesh(mergeGeometries(g),m);q.castShadow=q.receiveShadow=true;yoke.add(q)};ym(yg,M.dark);for(const s of[-1,1]){const h=new THREE.Group();for(const[a,m]of[[hand,M.glove],[cuffs,M.org]]){const q=new THREE.Mesh(mergeGeometries(a[s>0?1:0]).translate(-s*.19,-.04,0),m);q.castShadow=q.receiveShadow=true;h.add(q)}room.add(h);hands[s>0?1:0]=h;
+  const pad=new THREE.Mesh(cyl(.062,.066,.014,28),M.dark),lit=new THREE.Mesh(cyl(.050,.050,.018,28),new THREE.MeshBasicMaterial({color:s>0?'#ff7a48':'#5fd0ff'}));pad.add(lit);pad.position.set(s*.42,.862,EYE.z-.87);pad.rotation.x=.38;room.add(pad);pads[s>0?1:0]=lit}
+ ym(ylt,strip2);yoke.position.set(0,.955,EYE.z-.62);room.add(yoke);
  /* arms: [upper, fore] each side, re-aimed every frame */
  const limb=(r0,r1,l,m)=>{const q=new THREE.Mesh(mergeGeometries([cyl(r1,r0,l,16).translate(0,l/2,0).toNonIndexed(),new THREE.SphereGeometry(r0,14,10).toNonIndexed(),new THREE.SphereGeometry(r1,14,10).translate(0,l,0).toNonIndexed()]),m);q.castShadow=true;q.receiveShadow=true;q.len=l;room.add(q);return q};
  for(const s of[-1,1]){const u=limb(.062,.05,.28,M.suit),f=limb(.05,.037,.26,M.suit),b=new THREE.Mesh(cyl(.054,.054,.05,16),M.blue);u.add(b);b.position.y=.17;const e=new THREE.Mesh(cyl(.0475,.0475,.035,16),M.org);f.add(e);e.position.y=.1;arms.push({s,u,f})}
@@ -4243,10 +4245,13 @@ function makeBridge(){
  ambL=new THREE.HemisphereLight('#bcd6ff','#4a3a34',.55);room.add(ambL);ceilL=new THREE.PointLight('#ffe9cf',9,12,1.6);ceilL.position.set(0,3.2,.2);room.add(ceilL);redL=new THREE.PointLight('#5fc8ff',1.6,4,1.8);redL.position.set(0,1.25,-3.75);room.add(redL);
  sunL=new THREE.DirectionalLight('#fff',3);sunL.castShadow=true;sunL.shadow.mapSize.set(1024,1024);const sc=sunL.shadow.camera;sc.left=sc.bottom=-7.5;sc.right=sc.top=7.5;sc.near=1;sc.far=34;sunL.shadow.bias=-.002;sunL.shadow.normalBias=.03;room.add(sunL,sunL.target);
 }
+const hands=[],pads=[],_qa=new THREE.Quaternion(),_qb=new THREE.Quaternion(),_eu=new THREE.Euler();
 const UP=V3(0,1,0),_a=V3(0,0,0),_b=V3(0,0,0),_c=V3(0,0,0),_d=V3(0,0,0);
 const aim=(m,a,b)=>{m.position.copy(a);_d.copy(b).sub(a);const l=_d.length();m.quaternion.setFromUnitVectors(UP,_d.divideScalar(l));m.scale.set(1,l/m.len,1)};
-function poseBridge(sx,sy,t){yoke.rotation.set(-sy*.22,0,-sx*.55);yoke.position.z=EYE.z-.62+sy*.03;yoke.updateMatrixWorld();
- for(const q of arms){const s=q.s;_b.set(s*.213,.008,.08).applyMatrix4(yoke.matrixWorld);_a.set(s*.205,1.0,EYE.z+.12);_c.copy(_a).add(_b).multiplyScalar(.5);_c.x+=s*.09;_c.y-=.13;_c.z+=.05;aim(q.u,_a,_c);aim(q.f,_c,_b)}
+/* k = 0: hands on the wheel. k = 1: Claude is steering, so the hands rest on the Boost and Fire pads */
+function poseBridge(sx,sy,t,k=0,tapL=0,tapR=0){yoke.rotation.set(-sy*.22,0,-sx*.55);yoke.position.z=EYE.z-.62+sy*.03;yoke.updateMatrixWorld();k=k*k*(3-2*k);
+ for(const q of arms){const s=q.s,h=hands[s>0?1:0],tap=s>0?tapR:tapL;_a.set(s*.19,.04,0).applyMatrix4(yoke.matrixWorld);_b.set(s*.415,.925-tap*.018+Math.sin(t*1.1+s)*.0025,EYE.z-.80);h.position.lerpVectors(_a,_b,k);h.position.y+=Math.sin(k*Math.PI)*.07;_qa.setFromEuler(yoke.rotation);_qb.setFromEuler(_eu.set(.22,-s*.30,s*1.36));h.quaternion.slerpQuaternions(_qa,_qb,k);h.updateMatrixWorld();pads[s>0?1:0].material.color.set(s>0?'#ff7a48':'#5fd0ff').multiplyScalar(.35+tap*2.2);
+  _b.set(s*.023,-.032,.08).applyMatrix4(h.matrixWorld);_a.set(s*.205,1.0,EYE.z+.12);_c.copy(_a).add(_b).multiplyScalar(.5);_c.x+=s*(.09+k*.05);_c.y-=.13-k*.02;_c.z+=.05;aim(q.u,_a,_c);aim(q.f,_c,_b)}
  pilot.rotation.z=-sx*.03;for(const c of crew)c.rotation.y=c.b+Math.sin(t*.35+c.ph)*.06;holo.position.y=1.19+Math.sin(t*1.3)*.012;holo.rotation.y=t*.4}
 
 /* ---------- music, engine, effects, voices ---------- */
@@ -4409,7 +4414,7 @@ let hudN=0;function readout(){const g=hudG,c=S.alert?'#ff8c7a':'#7fe0ff';g.fillS
 /* ---------- one step of time ---------- */
 function step(dt){S.dtN=dt;U.uT.value+=dt;S.ct+=S.ch>=0?dt:0;S.auto=S.mode!='fly';if(S.ch>=0){const c=CH[S.ch];c.tick(S.ct);if(S.wIn>0&&c==CH[S.ch]){S.wIn-=dt/2.4;S.white=Math.max(S.white,sst(0,1,S.wIn))}if(c==CH[S.ch]){for(let i=0;i<S.says.length;i++){const q=S.says[i];if(S.ct>=q[0]&&!S.said.has(i)){S.said.add(i);if(S.ct<q[0]+3)say(q[1],q[2])}}if(S.ct>(S.ch==1&&S.R?150:S.ch==6&&S.R?22:c.d)&&S.ch<7&&!S.moDead)next()}}else{S.speed=95;S.alt=210;S.todTo=1.02+Math.sin(U.uT.value*.03)*.12}
  S.tod+=(S.todTo-S.tod)*(1-Math.exp(-dt*1.5));light0();fly(dt);actorsStep(dt);faceStep(dt);
- S.shake=Math.max(0,S.shake-dt*1.5);S.hit=Math.max(0,S.hit-dt*1.4);S.muz=Math.max(0,(S.muz||0)-dt*9);S.black=Math.max(0,S.black-dt*.9);S.al=mix(S.al||0,S.alert,1-Math.exp(-dt*2));if(S.cap>0)S.cap-=dt;
+ S.shake=Math.max(0,S.shake-dt*1.5);S.rel=cl((S.rel??1)+(S.st?dt:-dt)*1.7,0,1);S.fireP=mix(S.fireP||0,S.muz>.2?1:0,1-Math.exp(-dt*14));S.hit=Math.max(0,S.hit-dt*1.4);S.muz=Math.max(0,(S.muz||0)-dt*9);S.black=Math.max(0,S.black-dt*.9);S.al=mix(S.al||0,S.alert,1-Math.exp(-dt*2));if(S.cap>0)S.cap-=dt;
  VEL.value.copy(fwd).multiplyScalar(ship.sp);U.uShip.value.copy(ship.p);setCam(dt);U.uCam.value.copy(cam.position);
  engine(ship.sp/300,S.world=='moon'?1:0,S.fire);music();if((hudN+=dt)>.12){hudN=0;readout()}}
 function render(){const T=U.uT.value;
@@ -4419,7 +4424,7 @@ function render(){const T=U.uT.value;
  if(S.inside){const al=S.al*(.55+.45*Math.sin(T*5)),pw=S.pw,sp=strip.color.setRGB(2.3,1.95,1.6).multiplyScalar(pw*(1-S.al*.45)+.02);strip2.color.setRGB(mix(.35,3.2*al+.3,S.al),mix(1.5,.25,S.al),mix(2.8,.2,S.al)).multiplyScalar(.12+pw*.88);const lum=(U.uSun.value.r+U.uSun.value.g+U.uSun.value.b)/3;
   sunL.color.copy(U.uSun.value).multiplyScalar(1/Math.max(lum,.01));sunL.intensity=lum*1.7*(S.world=='moon'?.85:1)+S.white*3;q1.copy(ship.q).invert();sunL.position.copy(U.uSunD.value).applyQuaternion(q1).multiplyScalar(16);sunL.target.position.set(0,1,-1.5);const day=S.world=='moon'?(U.uHor.value.r+U.uHor.value.g+U.uHor.value.b)*.35:.05;ambL.intensity=.14+pw*.30+day*.7;ambL.color.setRGB(.7+S.fire*.6,.82,1).lerp(U.uHor.value,S.world=='moon'?.25:0);ceilL.intensity=pw*7*(1-S.al*.6);redL.color.setRGB(mix(.35,1.6,S.al)+S.fire,mix(.8,.2,S.al)+S.fire*.35,mix(1,.15,S.al));redL.intensity=1.4*pw+al*S.al*4+S.fire*7+(S.muz||0)*3;room.environmentIntensity=.12+pw*.42;
   scr.uK.value=pw*1.05;scr.uA.value.setRGB(mix(.25,1,S.al),mix(.8,.32,S.al),mix(1,.25,S.al));holoU.uC.value.setRGB(...(S.who=='ChatGBT'&&S.cap>0?[1.4,.12,.18]:[.3,.75,1.05])).multiplyScalar(pw+.15);holoU.uV.value=S.cap>0&&S.who!='Pilot'?.5+.5*Math.sin(T*13)*Math.sin(T*5.3):0;glassU.uFire.value=S.fire;glassU.uHit.value=S.hit;ret.material.uniforms.uR.value=ship.roll;ret.material.uniforms.uP.value=ship.pitch*.4;ret.visible=S.cv=='eyes'&&pw>.5;
-  poseBridge(S.sx,S.sy,T);R.clearDepth();R.render(room,icam)}
+  poseBridge(S.sx,S.sy,T,S.rel??1,S.bst||0,(S.fireP||0));R.clearDepth();R.render(room,icam)}
  const u=pB.uniforms,bp=(s,d,x,y,th)=>{u.t.value=s.texture;u.d.value.set(x/s.width,y/s.height);u.th.value=th;draw(pB,d)};bp(rt,bl[0],2,0,1.05);bp(bl[0],bl[1],0,1.1,0);bp(bl[1],bl[2],3,0,0);bp(bl[2],bl[3],0,1.3,0);
  const f=pF.uniforms;f.t.value=rt.texture;f.a.value=bl[1].texture;f.b.value=bl[3].texture;f.ex.value=expo*(S.inside?1:1.05);f.fw.value=S.white;f.fk.value=S.black;f.ab.value=.012+S.shake*.03+S.bst*.02+S.fire*.03;draw(pF,null)}
 

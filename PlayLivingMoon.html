@@ -40,7 +40,7 @@ img{display:block;width:100%}h1,h2{margin:0;line-height:1.02;letter-spacing:-.02
 @media(min-width:860px){.how{grid-template-columns:repeat(3,1fr)}}
 </style>
 <section class="dl" id="download"><div class="w"><h2>Download the game</h2><p>Free, and only about 4 MB. Once you have it, you can play without internet.</p><a class="b" id="dl" href="https://izzuddinjalil-boop.github.io/Izzuddin/LivingMoon.html" download="The-War-That-Never-Logs-Off.html">Download the game</a><p class="st" id="st" role="status"></p>
-<div class="how"><div data-d="android"><h3>Android phone or tablet</h3><ol><li>Open <a href="https://izzuddinjalil-boop.github.io/Izzuddin/LivingMoon.html">the game</a> in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap Add to Home screen, then Install.</li><li>Open the game from its new icon.</li></ol></div>
+<div class="how"><div data-d="android"><h3>Android phone or tablet</h3><ol><li>Press the Download button above, then Install the game.</li><li>If there is no Install button, open <a href="https://izzuddinjalil-boop.github.io/Izzuddin/LivingMoon.html">the game</a> in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap Add to Home screen, then Install.</li><li>Open the game from its new icon.</li></ol></div>
 <div data-d="ios"><h3>iPhone or iPad</h3><ol><li>Open <a href="https://izzuddinjalil-boop.github.io/Izzuddin/LivingMoon.html">the game</a> in Safari.</li><li>Tap the Share button, the square with an arrow pointing up.</li><li>Tap Add to Home Screen, then Add.</li><li>Open the game from its new icon once while you are online.</li></ol></div>
 <div data-d="pc"><h3>Computer</h3><ol><li>Press the Download button above.</li><li>Open your Downloads folder.</li><li>Double-click The-War-That-Never-Logs-Off. It opens in your browser.</li><li>Press Start the war.</li></ol></div></div>
 <p class="nb">Came here from Threads? Threads can block downloads. Tap the three dots at the top of the screen and open this page in your browser first.</p></div></section>
@@ -67,7 +67,8 @@ const d2=$('dl2'),stuck=()=>setTimeout(()=>{if(!document.hidden){say('If your br
 if(app&&and)d2.href=b.href;d2.onclick=e=>{if(app&&and){stuck();return}e.preventDefault();$('download').scrollIntoView({behavior:'smooth'});b.click()};
 b.onclick=async e=>{if(app&&and){stuck();return}if(ios){e.preventDefault();say(app?'First tap the three dots at the top and open this page in Safari. Then follow the iPhone steps below.':'iPhone adds the game from Safari. Follow the 4 steps below.');mine.scrollIntoView({behavior:'smooth',block:'center'});return}
 if(ask){e.preventDefault();const a=ask;ask=null;a.prompt();const r=await a.userChoice;if(r.outcome!='accepted')say('Not installed. Press again to save the game as a file.');return}
-say(and?'Downloading. Then open your Downloads and tap the file.':'Downloading. Then open your Downloads folder and double-click the file.')}}
+if(and){e.preventDefault();location.href='LivingMoon.html?install';return}
+say('Downloading. Then open your Downloads folder and double-click the file.')}}
 </script>
 </body>
 </html>

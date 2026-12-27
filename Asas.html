@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Asas</title>
-<meta name="claude:search" content="Aplikasi mudah dalam bahasa Melayu untuk menyelesaikan masalah harian, lima langkah pendek dengan contoh senang untuk sekolah, kawan, keluarga, duit, kerja, niaga dan rumah. Pengguna menulis yang betul, membuang yang cuma agak, mencari cara baru dan memilih satu. Halaman kuning dengan gambar rumah yang dibina sedikit demi sedikit. Also a simple Malay first principles problem solver for kids and adults.">
+<meta name="claude:search" content="Aplikasi mudah dalam bahasa Melayu untuk menyelesaikan masalah harian, lima langkah pendek dengan contoh senang untuk sekolah, kawan, keluarga, duit, kerja, niaga dan rumah, dan kotak kosong untuk menulis seberapa banyak masalah sendiri. Pengguna menulis yang betul, membuang yang cuma agak, mencari cara baru dan memilih satu. Halaman kuning dengan gambar rumah yang dibina sedikit demi sedikit. Also a simple Malay first principles problem solver for kids and adults.">
 <meta name="description" content="Ada masalah? Jom selesaikan. Lima soalan pendek dengan contoh senang untuk sekolah, kawan, keluarga, duit, kerja, niaga dan rumah. Percuma."><meta property="og:title" content="Asas: ada masalah? Jom selesaikan."><meta property="og:description" content="Ada masalah? Jom selesaikan. Lima soalan pendek dengan contoh senang untuk sekolah, kawan, keluarga, duit, kerja, niaga dan rumah. Percuma."><meta property="og:type" content="website"><meta property="og:url" content="https://izzuddinjalil-boop.github.io/Izzuddin/Asas.html"><meta property="og:image" content="https://izzuddinjalil-boop.github.io/Izzuddin/Asas-512.png"><meta name="theme-color" content="#ffc629">
 <link rel="manifest" href="Asas.webmanifest"><link rel="icon" href="Asas-192.png"><link rel="apple-touch-icon" href="Asas-180.png"><meta name="apple-mobile-web-app-title" content="Asas">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
@@ -22,7 +22,7 @@ header{background:var(--sun);padding-top:12px}.top{display:flex;justify-content:
 header svg{display:block;width:100%;height:clamp(150px,34vw,215px)}svg g{transition:opacity .4s,transform .45s ease-out}svg .off{opacity:0;transform:translateY(-22px)}svg .ghost{opacity:.16}
 #cap{background:var(--soil);color:#fff;font-weight:700;font-size:16px;padding:8px 0}
 </style>
-<header><div class="w"><div class="top"><b>Asas</b><button id="home">Mula semula</button></div></div>
+<header><div class="w"><div class="top"><b>Asas</b><button id="home">Semua masalah</button></div></div>
 <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Gambar rumah yang sedang dibina">
 <circle cx="338" cy="42" r="21" fill="var(--bg)" opacity=".75"/>
 <rect x="-900" y="184" width="2200" height="20" fill="var(--soil)"/>
@@ -34,7 +34,8 @@ header svg{display:block;width:100%;height:clamp(150px,34vw,215px)}svg g{transit
 <g id="g-flag"><path d="M210 44V12" stroke="var(--ink)" stroke-width="3"/><path d="M211 12h28l-8 8 8 8h-28z" fill="var(--fact)"/></g>
 </svg><div id="cap" role="status"><div class="w"></div></div></header>
 <style>
-main{padding:26px 0 40px}#app{display:grid;gap:17px}#app>p{color:var(--soft)}
+main{padding:26px 0 40px}#app{display:grid;gap:17px}#app>p{color:var(--soft)}#app>.now{color:var(--ink);font-weight:700;font-size:17px;overflow-wrap:anywhere;margin-bottom:-6px}
+h2{font:700 25px/1.15 Gabarito,Figtree,sans-serif;margin:12px 0 0}.many{display:grid;gap:10px}.many label{font-weight:700}.many small{font-size:16px;color:var(--soft)}textarea{font:inherit;color:inherit;width:100%;min-height:150px;border:4px solid var(--ink);border-radius:16px;background:var(--bg);padding:13px 15px;resize:vertical}textarea::placeholder{color:var(--soft);opacity:.75}.old small{display:block;font-weight:500;font-size:15px;color:var(--soft);margin-top:3px}
 .uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.uses button{text-align:left;min-height:86px;background:var(--card);border-color:transparent;padding:12px 15px;line-height:1.2}.uses small{display:block;font-weight:500;font-size:15px;color:var(--soft);margin-top:4px;line-height:1.3}@media(max-width:599px){.uses button:last-child{grid-column:1/-1}}@media(min-width:600px){.uses{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .eg{background:var(--card);border-radius:16px;padding:14px 15px;display:grid;gap:9px}.eg>b{font-size:17px}.eg button{background:var(--bg);border-color:var(--line);text-align:left;font-weight:600;padding:9px 14px;line-height:1.3;font-size:18px}
 .add{display:flex;gap:8px}.add button{flex:none;padding-inline:16px}
@@ -59,8 +60,10 @@ Keluarga:['Adik ambil barang saya','Adik selalu ambil barang saya tanpa minta',[
 Duit:['Duit cepat habis','Duit belanja saya habis sebelum hari Jumaat',['Saya dapat RM25 seminggu','Saya beli air manis RM2 setiap hari'],['Saya perlu duit lebih banyak','Saya tak pandai simpan duit'],['Bawa air dari rumah','Asingkan RM5 pada hari Isnin','Tulis setiap kali saya belanja']],
 Kerja:['Kerja tak siap','Kerja saya tak pernah siap',['Saya ada 5 tugas hari ini','Telefon saya selalu berbunyi'],['Semua mesti siap hari ini','Bos akan marah kalau saya tanya'],['Tanya bos mana satu paling penting','Senyapkan telefon selama satu jam','Siapkan satu kerja dulu']],
 Niaga:['Jualan tak habis','Nasi lemak saya tak habis dijual',['Saya masak 50 bungkus','Cuma 30 bungkus terjual'],['Harga saya mahal','Orang tak suka nasi lemak saya'],['Masak 35 bungkus dulu','Ambil tempahan malam sebelumnya','Tanya 5 pelanggan apa yang mereka suka']],
-Rumah:['Rumah bersepah','Rumah saya selalu bersepah',['Kami 5 orang di rumah','Cuma seorang yang mengemas'],['Saya tak ada masa','Semua orang memang malas'],['Semua orang kemas 10 minit lepas makan malam','Sediakan satu bakul untuk setiap orang','Buang barang yang sudah rosak']]};
-const CAP=['Pilih satu untuk mula','Langkah 1 daripada 5: cari tanah','Langkah 2 daripada 5: buat tapak','Langkah 3 daripada 5: buang batu','Langkah 4 daripada 5: naikkan dinding','Langkah 5 daripada 5: pasang bumbung','Siap! Rumah awak sudah berdiri'];
+Rumah:['Rumah bersepah','Rumah saya selalu bersepah',['Kami 5 orang di rumah','Cuma seorang yang mengemas'],['Saya tak ada masa','Semua orang memang malas'],['Semua orang kemas 10 minit lepas makan malam','Sediakan satu bakul untuk setiap orang','Buang barang yang sudah rosak']],
+Lain:['','',['Perkara ini berlaku setiap minggu','Saya belum tanya sesiapa'],['Tak ada orang boleh tolong saya','Perkara ini takkan berubah'],['Tanya orang yang pernah selesaikan masalah ini','Cuba satu perkara kecil dulu','Minta tolong orang yang saya percaya']]};
+const ST=p=>p.done=='yes'?'Sudah selesai':p.step==6?'Akan cuba: '+p.pick:p.f.length?'Belum siap. Tekan untuk sambung':'Tekan untuk selesaikan';
+const CAP=['Tulis masalah awak untuk mula','Langkah 1 daripada 5: cari tanah','Langkah 2 daripada 5: buat tapak','Langkah 3 daripada 5: buang batu','Langkah 4 daripada 5: naikkan dinding','Langkah 5 daripada 5: pasang bumbung','Siap! Rumah awak sudah berdiri'];
 const DAY=['Hari ini','Esok','Minggu ini'],K=[,,'f','g','i'];
 let D={list:[],cur:null},draft='';
 const id=()=>Math.random().toString(36).slice(2,9),P=()=>D.list.find(p=>p.id==D.cur),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
@@ -71,20 +74,20 @@ const mine=(a,k)=>a.length?`<div class="mine ${k}">${a.map((x,n)=>`<div><span>${
 const box=(ph,l)=>`<form class="add"><input id="in" aria-label="${l}" placeholder="${ph}" maxlength="120" autocomplete="off" value="${E(draft)}"><button>Tambah</button></form>`;
 const ft=(t='Seterusnya')=>`<p id="msg" role="alert"></p><div class="ft"><button data-a="back">Balik</button><button class="go" data-a="next">${t}</button></div>`;
 const V=[
- ()=>`<h1>Ada masalah? Jom selesaikan.</h1><p>Masalah awak tentang apa?</p><div class="uses">${Object.entries(U).map(([k,v])=>`<button data-a="new" data-v="${k}">${k}<small>${v[0]}</small></button>`).join('')}</div>${D.list.length?`<p><b>Yang saya sudah buat</b></p><div class="old">${D.list.map(p=>`<div><button data-a="open" data-i="${p.id}">${E(p.t||p.u)}</button><button data-a="rm" data-i="${p.id}" aria-label="Padam ${E(p.t||p.u)}">Padam</button></div>`).join('')}</div>`:''}`,
- (p,u)=>`<h1>Apa masalah awak?</h1><p>Tulis satu ayat pendek.</p><input id="t" aria-label="Masalah awak" maxlength="140" autocomplete="off" placeholder="Tulis di sini" value="${E(p.t)}">${eg([u[1]],[p.t])}${ft()}`,
+ ()=>`<h1>Ada masalah? Jom selesaikan.</h1><form class="many"><label for="many">Tulis semua masalah awak di sini</label><textarea id="many" rows="4" aria-describedby="mh" placeholder="Saya selalu lupa kunci&#10;Jiran saya bising&#10;Bil elektrik naik">${E(draft)}</textarea><small id="mh">Satu baris untuk satu masalah. Tulis seberapa banyak yang awak suka.</small><button class="go">Simpan masalah saya</button><p id="msg" role="alert"></p></form>${D.list.length?`<h2>Masalah saya (${D.list.length})</h2><div class="old">${D.list.map(p=>`<div><button data-a="open" data-i="${p.id}">${E(p.t||p.u)}<small>${E(ST(p))}</small></button><button data-a="rm" data-i="${p.id}" aria-label="Padam ${E(p.t||p.u)}">Padam</button></div>`).join('')}</div>`:''}<h2>Atau cuba satu contoh</h2><div class="uses">${Object.entries(U).filter(([k])=>k!='Lain').map(([k,v])=>`<button data-a="new" data-v="${k}">${k}<small>${v[0]}</small></button>`).join('')}</div>`,
+ (p,u)=>`<h1>Apa masalah awak?</h1><p>Tulis satu ayat pendek.</p><input id="t" aria-label="Masalah awak" maxlength="140" autocomplete="off" placeholder="Tulis di sini" value="${E(p.t)}">${eg(u[1]?[u[1]]:[],[p.t])}${ft()}`,
  (p,u)=>`<h1>Apa yang memang betul?</h1><p>Betul maksudnya awak boleh lihat, kira atau tanya.</p>${mine(p.f,'f')}${box('Yang betul ialah...','Yang memang betul')}${eg(u[2],p.f)}${ft()}`,
  (p,u)=>`<h1>Apa yang awak cuma agak?</h1><p>Agak maksudnya awak rasa begitu, tapi belum tentu betul. Kita buang yang ini.</p>${mine(p.g,'g')}${box('Saya rasa...','Yang cuma agak')}${eg(u[3],p.g)}${ft()}`,
  (p,u)=>`<h1>Apa cara baru?</h1><p>Fikir begini: kalau yang awak agak tadi salah, apa yang awak boleh buat?</p>${mine(p.i,'i')}${box('Saya boleh...','Cara baru')}${eg(u[4],p.i)}${ft()}`,
  p=>`<h1>Pilih satu saja</h1><p>Pilih yang paling senang untuk dibuat dulu.</p><div class="pick">${p.i.map((x,n)=>`<button data-a="pick" data-i="${n}" aria-pressed="${x==p.pick}">${E(x)}</button>`).join('')}</div><p><b>Bila nak buat?</b></p><div class="when">${DAY.map(d=>`<button data-a="when" data-v="${d}" aria-pressed="${d==p.when}">${d}</button>`).join('')}</div>${ft('Siap')}`,
  p=>`<dl class="res"><div><dt>Saya akan cuba</dt><dd class="big">${E(p.pick)}</dd></div>${p.when?`<div><dt>Bila</dt><dd>${E(p.when)}</dd></div>`:''}<div><dt>Masalah saya</dt><dd>${E(p.t)}</dd></div><div><dt>Yang memang betul</dt><dd>${p.f.map(E).join('\n')}</dd></div></dl><p id="msg" role="status"></p><div class="ft"><button data-a="back">Ubah</button><button class="go" data-a="copy">Salin untuk kongsi</button></div><p><b>Sudah cuba? Jadi tak?</b></p><div class="ft" style="margin:0"><button data-a="done" data-v="yes" style="flex:1">Jadi</button><button data-a="done" data-v="no" style="flex:1">Belum</button></div>${p.done=='yes'?'<p><b>Bagus! Satu masalah selesai.</b></p>':p.done=='no'?'<p>Tak apa. Cuba cara lain dulu.</p><button data-a="retry">Pilih cara lain</button>':''}`];
-function draw(focus){const p=P(),s=p?p.step:0;$('app').innerHTML=V[s](p,p&&U[p.u]);$('cap').firstElementChild.textContent=CAP[s];$('home').hidden=!s;
+function draw(focus){const p=P(),s=p?p.step:0;$('app').innerHTML=(s>1&&s<6?`<p class="now">Masalah: ${E(p.t)}</p>`:'')+V[s](p,p&&U[p.u]);$('cap').firstElementChild.textContent=CAP[s];$('home').hidden=!s;
  const on={sign:s<2,base:!s||s>=2,rock:s<4,wall:!s||s>=4,roof:!s||s>=5,flag:s==6};for(const k in on){$('g-'+k).classList.toggle('off',!on[k]);$('g-'+k).classList.toggle('ghost',!s&&/base|wall|roof/.test(k))}
  if(focus)$(focus)?.focus();save()}
 const to=n=>{const p=P();draft='';p.step=n;draw();scrollTo(0,0)},say=t=>$('msg').textContent=t;
 const put=x=>{const p=P(),a=p[K[p.step]];x=x.trim();if(x&&!a.includes(x))a.push(x);draft=''};
 const A={
- new(b){const p={id:id(),u:b.dataset.v,t:'',f:[],g:[],i:[],pick:'',when:'',done:'',step:1};D.list.unshift(p);D.cur=p.id;to(1)},
+ new(b){draft='';const p={id:id(),u:b.dataset.v,t:'',f:[],g:[],i:[],pick:'',when:'',done:'',step:1};D.list.unshift(p);D.cur=p.id;to(1)},
  use(b){const p=P();if(p.step==1){p.t=b.dataset.v;draw()}else{const d=draft;put(b.dataset.v);draft=d;draw()}},
  del(b){const p=P(),x=p[K[p.step]].splice(+b.dataset.i,1)[0];if(p.pick==x)p.pick='';draw()},
  back(){const p=P();if(p.step==1){tidy();D.cur=null;draw();scrollTo(0,0)}else to(p.step-1)},
@@ -96,9 +99,11 @@ const A={
 const tidy=()=>{D.list=D.list.filter(p=>p.t.trim()||p.f.length||p.i.length)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
 $('home').onclick=()=>{tidy();D.cur=null;draft='';draw();scrollTo(0,0)};
-document.addEventListener('submit',e=>{e.preventDefault();put(draft);draw('in')});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.className!='many'){put(draft);draw('in');return}
+ const l=[...new Set($('many').value.split('\n').map(x=>x.trim().slice(0,140)).filter(x=>x&&!D.list.some(p=>p.t==x)))];if(!l.length){say('Tulis sekurang-kurangnya satu masalah baru.');$('many').focus();return}
+ D.list.unshift(...l.map(t=>({id:id(),u:'Lain',t,f:[],g:[],i:[],pick:'',when:'',done:'',step:2})));draft='';draw();document.querySelector('.old').previousElementSibling.scrollIntoView({block:'start',behavior:'smooth'})});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='t')A.next()});
-document.addEventListener('input',e=>{if(e.target.id=='t'){P().t=e.target.value;save()}else if(e.target.id=='in')draft=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id=='t'){P().t=e.target.value;save()}else if(e.target.id=='in'||e.target.id=='many')draft=e.target.value});
 const start=d=>{load();if(d?.D){D=d.D;draft=d.draft||''}draw()},hot=window.claude?.hot;hot?.snapshot?.(()=>({D,draft}));hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script><script>

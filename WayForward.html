@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Way Forward: goals, problems and decisions</title>
+<meta name="description" content="Reach a goal, solve a problem or make a decision. Eight simple questions, then a clear plan you can follow. Free, no sign-up.">
+<meta property="og:title" content="Way Forward: eight questions, one clear plan"><meta property="og:description" content="Reach a goal, solve a problem or make a decision. Free, no sign-up."><meta property="og:type" content="website"><meta property="og:url" content="https://izzuddinjalil-boop.github.io/Izzuddin/WayForward.html"><meta property="og:image" content="https://izzuddinjalil-boop.github.io/Izzuddin/WayForward-share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="WayForward.webmanifest"><link rel="icon" href="WayForward-192.png"><link rel="apple-touch-icon" href="WayForward-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14130d;--soft:#57533f;--line:#d9d3b8;--field:#fffbe8;--y:#ffd21f;--k:#14130d;--b:#1546c8;--bt:#fff;--r:#b3201b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17160f;--ink:#f6f2e2;--soft:#bdb798;--line:#3d3a2a;--field:#221f14;--b:#8fb0ff;--bt:#0c1640;--r:#ff9a90}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(32px,7vw,46px);font-weight:800;line-height:1.05}h2{font-size:clamp(26px,5.5vw,34px);font-weight:800;line-height:1.12}h3{font-size:19px;font-weight:800}
+.in{max-width:720px;margin:auto;padding-inline:18px}
+button,.btn{font:800 17px/1.2 Overpass,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:var(--b);border-color:var(--b);color:var(--bt)}.txt{border-color:transparent;padding-inline:6px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+input,textarea{width:100%;font:17px/1.45 Overpass,system-ui,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:10px;padding:12px}textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--b);outline:0}[hidden]{display:none!important}
+header{background:var(--y);color:var(--k)}header :focus-visible{outline-color:var(--k)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:14px 4px}.bar button{color:var(--k);border-color:var(--k);min-height:44px;font-size:15px;padding:8px 14px}
+#name{border:0;padding:0;font-size:24px}#lead{padding-block:10px 2px}#lead p{margin-top:8px;font-size:18px}
+#road{display:block;width:100%;max-width:600px;margin:auto}#road g[role=button]{cursor:pointer}#road text{font:800 14px Overpass,sans-serif;text-anchor:middle}
+main{padding-block:26px 60px}
+.card{display:grid;gap:6px;width:100%;text-align:start;justify-content:stretch;justify-items:start;border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;font-weight:400;background:var(--field)}
+.card b{font-size:20px;font-weight:800;overflow-wrap:anywhere}.card.go{background:var(--b);border-color:var(--b)}.soft{color:var(--soft)}
+.prog{width:100%;height:10px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--b)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}.sp{justify-content:space-between}
+.eg{background:var(--y);color:var(--k);border-radius:12px;padding:12px 14px;margin-block:14px!important}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-top:10px;align-items:start}.item>div{display:grid;gap:6px}.item button{padding:0;font-size:22px;border-color:var(--line)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input,.tick input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--b)}
+.sec{border-top:2px solid var(--line);padding-block:18px}.sec p{margin-top:4px;white-space:pre-wrap}
+.next{background:var(--y);color:var(--k);border-radius:14px;padding:18px;margin-block:18px}.next b{display:block;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.tick{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding-block:10px;min-height:48px;align-items:center;cursor:pointer}.tick input:checked+span{text-decoration:line-through;color:var(--soft)}
+input[type=range]{padding:0;height:44px;border:0;background:none;accent-color:var(--b)}
+.nums{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.nums b{font-size:38px;line-height:1;display:block}
+.way{border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.rate button{padding:6px;border-color:var(--line)}.rate button[aria-pressed=true],.card[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--bt)}.card[aria-pressed=true] .soft{color:inherit}.card[aria-pressed=true] .prog i{background:var(--y)}
+.err{color:var(--r);font-weight:600;margin-top:10px}ul{margin:6px 0 0;padding-inline-start:22px}li{margin-top:4px}
+.pro{background:var(--field);border:2px solid var(--ink);border-radius:14px;padding:18px;margin-top:6px}
+</style></head><body>
+<header><div class="in"><div class="bar"><button id="name" type="button">Way Forward</button><button id="lang" type="button"></button></div>
+<div id="lead"><h1 id="t1"></h1><p id="t2"></p></div>
+<svg id="road" viewBox="0 0 360 158" role="group"><path id="rp" d="M22 128C96 128 72 48 142 48S196 128 246 118S282 44 322 44" fill="none" stroke="#14130d" stroke-width="30" stroke-linecap="round"/><path d="M22 128C96 128 72 48 142 48S196 128 246 118S282 44 322 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 8"/><path d="M340 46V6" stroke="#14130d" stroke-width="4" stroke-linecap="round"/><path d="M340 7C328 2 322 13 308 8V25C322 30 328 19 340 24Z" fill="#c4231d"/><g id="stops"></g><path id="me" d="M0-19L-8-31H8Z" fill="#c4231d" stroke="#14130d" stroke-width="1.5"/></svg></div></header>
+<main class="in" id="app"></main>
+<script>
+{
+const PHONE='60189136483',KEY='wayforward-1';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={en:{other:'Bahasa Melayu',h:'Eight questions. One clear plan.',p:'Answer one at a time. At the end you get a plan you can follow and tick off.',what:'What do you need today?',
+goal:'Reach a goal',goalp:'Turn something you want into steps and a date.',prob:'Solve a problem',probp:'Find the real cause, then fix it.',dec:'Make a decision',decp:'Compare your choices fairly, then pick one.',
+mine:'Your plans',exs:'See an example',next:'Next',back:'Back',home:'Home',finish:'See my plan',eg:'Example',of:'Question',need:'Please answer this first. A few words is enough.',
+add:'Add another',rm:'Remove',fix:'What will you do about it?',sug:'Give me ideas',hide:'Hide ideas',use:'Tap an idea to use it. Change the words to fit you.',undo1:'Undo',big:'Very important',
+conf:'How sure are you, from 1 to 10?',lowc:'Below 7? Make the goal smaller or give yourself more time.',okc:'Good. You believe in this goal.',by:'By when?',
+q7:'1 week',q30:'1 month',q90:'3 months',q180:'6 months',past:'This date has already passed. Choose a new one.',
+r0:'Poor',r1:'Fair',r2:'Good',norate:'First go back and add at least two choices and one thing that matters.',pts:'points',left2:'Some ratings are missing, so the points are not complete.',tie:'The top choices have the same points. Go with the one you would regret least.',lead:'Most points',yours:'The points only help you think. The choice is yours.',chosen:'Your choice',nopick:'You have not chosen yet.',
+nexts:'Do this next',alld:'All your steps are done.',nostep:'Add your first step, so you know where to begin.',left:'days left',over:'days late',today:'Today is the day',done:'steps done',sure:'how sure',
+edit:'Change my answers',copy:'Copy my plan',copied:'Copied',nocopy:'Could not copy. Use the WhatsApp button.',wa:'Send on WhatsApp',del:'Delete this plan',delq:'Delete this plan for good?',yes:'Yes, delete',no:'No, keep it',
+got:'It is done',ungot:'Not finished yet',won:'Done. Well done.',empty:'Not answered yet.',ans:'Answer it now',iff:'If',then:'Then I will',
+chk:'Check your plan',good:'Your plan is complete. Start with the first step.',
+c_num:'Your end result has no number. Can you add one, so you know when you are there?',c_date:'There is no date yet.',c_past:'Your date has passed. Choose a new one.',c_conf:'You are not very sure. Try a smaller goal or a later date.',c_steps:'You have fewer than two steps. Break it down more.',c_fix:'One of your obstacles has no answer yet.',c_stop:'You have not listed anything that could get in the way.',c_cause:'You have not written the cause. Without it, the problem may come back.',c_pick:'You have not chosen yet.',c_rate:'Some choices are not rated yet.',
+alt:'Show me other ways',althide:'Hide other ways',alth:'Other ways to get there',altp:'There is more than one road. Use one of these as a start, then change the words to fit you.',plus:'Good',hard:'Hard',useit:'Use this way',usedit:'Your steps have been changed.',undo:'Put my old steps back',
+ses:'Want someone to go through this with you?',sesp:'Izzuddin Jalil is a consultant and author. Ask him about a one-to-one session on your plan.',sesb:'Message Izzuddin on WhatsApp',sesm:'Hello Izzuddin, I made a plan with Way Forward and I would like to ask about a one-to-one session. My plan is about: ',
+care:'For health, legal or big money matters, please also ask a qualified person.',saved:'Your plans are saved only on this device. Nobody else can see them.',nosave:'This browser is not saving. Copy your plan before you close the page.',inst:'Put this app on my phone'},
+ms:{other:'English',h:'Lapan soalan. Satu pelan yang jelas.',p:'Jawab satu demi satu. Di akhir, anda dapat pelan untuk diikut dan ditanda.',what:'Apa yang anda perlukan hari ini?',
+goal:'Capai matlamat',goalp:'Tukar kemahuan kepada langkah dan tarikh.',prob:'Selesaikan masalah',probp:'Cari punca sebenar, kemudian baiki.',dec:'Buat keputusan',decp:'Banding pilihan dengan adil, kemudian pilih satu.',
+mine:'Pelan anda',exs:'Tengok contoh',next:'Seterusnya',back:'Kembali',home:'Laman utama',finish:'Tengok pelan saya',eg:'Contoh',of:'Soalan',need:'Jawab yang ini dahulu. Beberapa perkataan pun cukup.',
+add:'Tambah lagi',rm:'Buang',fix:'Apa yang anda akan buat?',sug:'Beri saya idea',hide:'Tutup idea',use:'Tekan satu idea untuk menggunakannya. Ubah ayatnya ikut keadaan anda.',undo1:'Batal',big:'Sangat penting',
+conf:'Berapa yakin anda, dari 1 hingga 10?',lowc:'Bawah 7? Kecilkan matlamat atau beri lebih masa.',okc:'Bagus. Anda percaya pada matlamat ini.',by:'Sebelum bila?',
+q7:'1 minggu',q30:'1 bulan',q90:'3 bulan',q180:'6 bulan',past:'Tarikh ini sudah lepas. Pilih tarikh baharu.',
+r0:'Lemah',r1:'Sederhana',r2:'Baik',norate:'Kembali dahulu dan tambah sekurang-kurangnya dua pilihan dan satu perkara yang penting.',pts:'mata',left2:'Ada pilihan yang belum dinilai, jadi mata belum lengkap.',tie:'Pilihan teratas sama mata. Pilih yang paling kurang anda akan kesalkan.',lead:'Mata tertinggi',yours:'Mata hanya membantu anda berfikir. Pilihan tetap di tangan anda.',chosen:'Pilihan anda',nopick:'Anda belum memilih.',
+nexts:'Buat ini dahulu',alld:'Semua langkah sudah siap.',nostep:'Tambah langkah pertama, supaya anda tahu di mana hendak mula.',left:'hari lagi',over:'hari lewat',today:'Hari ini harinya',done:'langkah siap',sure:'tahap yakin',
+edit:'Ubah jawapan',copy:'Salin pelan',copied:'Sudah disalin',nocopy:'Tidak dapat salin. Guna butang WhatsApp.',wa:'Hantar di WhatsApp',del:'Padam pelan ini',delq:'Padam pelan ini terus?',yes:'Ya, padam',no:'Tidak, simpan',
+got:'Sudah selesai',ungot:'Belum selesai',won:'Sudah selesai. Syabas.',empty:'Belum dijawab.',ans:'Jawab sekarang',iff:'Jika',then:'Saya akan',
+chk:'Semak pelan anda',good:'Pelan anda lengkap. Mula dengan langkah pertama.',
+c_num:'Hasil akhir anda tiada nombor. Boleh tambah satu, supaya anda tahu bila sudah sampai?',c_date:'Belum ada tarikh.',c_past:'Tarikh sudah lepas. Pilih tarikh baharu.',c_conf:'Anda kurang yakin. Cuba matlamat yang lebih kecil atau tarikh yang lebih lewat.',c_steps:'Langkah anda kurang daripada dua. Pecahkan lagi.',c_fix:'Ada halangan yang belum ada jawapan.',c_stop:'Anda belum senaraikan apa yang boleh menghalang.',c_cause:'Anda belum tulis puncanya. Tanpa punca, masalah boleh berulang.',c_pick:'Anda belum memilih.',c_rate:'Ada pilihan yang belum dinilai.',
+alt:'Tunjukkan cara lain',althide:'Tutup cara lain',alth:'Cara lain untuk sampai',altp:'Ada lebih daripada satu jalan. Guna satu sebagai permulaan, kemudian ubah ikut keadaan anda.',plus:'Bagus',hard:'Susah',useit:'Guna cara ini',usedit:'Langkah anda sudah ditukar.',undo:'Kembalikan langkah lama saya',
+ses:'Mahu seseorang teliti pelan ini bersama anda?',sesp:'Izzuddin Jalil ialah konsultan dan penulis. Tanya beliau tentang sesi empat mata untuk pelan anda.',sesb:'WhatsApp Izzuddin',sesm:'Salam Izzuddin, saya buat pelan dengan Way Forward dan ingin bertanya tentang sesi empat mata. Pelan saya tentang: ',
+care:'Untuk hal kesihatan, undang-undang atau wang yang besar, tanya juga orang yang bertauliah.',saved:'Pelan anda disimpan dalam peranti ini sahaja. Orang lain tidak boleh melihatnya.',nosave:'Pelayar ini tidak menyimpan. Salin pelan anda sebelum menutup halaman ini.',inst:'Letak aplikasi ini di telefon saya'}};
+// key, question, help, example
+const Q={en:{goal:[
+['what','What do you want to achieve?','Write one goal, in one short sentence.','Save 1,000 for a family holiday.'],
+['end','What is the end result?','Describe what you will see on the day it is done. Use a number if you can.','There is 1,000 in a separate account, and I have no new debt.'],
+['believe','Why do you believe you will achieve it?','Think of something you have, know, or have done before.','I saved 500 last year, and my pay comes every month.'],
+['why','Why do you want it?','Write the real reason. It will keep you going on hard days.','I want time with my children without borrowing money.'],
+['how','How will you achieve it?','Break it into small steps. Put the easiest one first.','Open a separate account. Move 50 into it every Friday.'],
+['date','When do you want to achieve it?','Choose a date. Without one, it is only a wish.','Twenty weeks from today.'],
+['stop','What is stopping you?','List each thing, then write what you will do about it.','I order food too often. I will cook at home three days a week.'],
+['ifnot','What if you don\u2019t achieve it?','Be honest. What will it cost you? What will you do then?','If I only reach 700, we will take a shorter trip.']],
+prob:[
+['what','What is the problem?','Describe one problem, in one short sentence. Say what is wrong, not who is to blame.','I am late for work two or three times a week.'],
+['end','What will it look like when it is solved?','Describe the day the problem is gone. Use a number if you can.','I arrive ten minutes early, every day for a month.'],
+['believe','What do you know for sure?','Write facts only. When does it happen? Where? How often? When does it not happen?','It happens on Mondays and rainy days. I am never late when I leave by 7.'],
+['why','Why is it happening?','Ask \u201cwhy?\u201d again and again until you reach the real cause.','I leave late, because I look for my things, because I pack in the morning.'],
+['how','What will you do to fix it?','Aim your steps at the cause. Put the easiest one first.','Pack my bag at night. Set one alarm for 6.15.'],
+['date','When should it be solved?','Choose a date to check if it is really gone.','One month from today.'],
+['stop','What could get in the way?','List each thing, then write what you will do about it.','I may forget to pack. I will put the bag by the bed.'],
+['ifnot','What if this does not work?','Write what happens if nothing changes, and what you will try next.','I will ask my manager to start and finish half an hour later.']],
+dec:[
+['what','What do you have to decide?','Write it as one question.','Should I repair my old car, buy a used one, or go by train?'],
+['why','Why does this decision matter?','What happens if you decide badly, or not at all?','I need to reach work safely, and repairs keep eating my savings.'],
+['crit','What matters most to you?','List what a good choice must give you. Tick the ones that are very important.','Low cost. Safe. Easy every day.'],
+['opts','What are your choices?','List at least two. Doing nothing is also a choice.','Repair the car. Buy a used one. Go by train.'],
+['rate','How good is each choice?','Rate every choice on each thing that matters to you.','Going by train: cost is good, safe is good, easy is fair.'],
+['pick','Which one do you choose?','Look at the points, and listen to your own feeling. Then tap one.','Go by train.'],
+['stop','What could go wrong with this choice?','List each thing, then write what you will do about it.','Trains may be late. I will take the one before.'],
+['how','What will you do first, and by when?','A decision is only real when you act on it.','Buy a monthly ticket this Friday.']]},
+ms:{goal:[
+['what','Apa yang anda mahu capai?','Tulis satu matlamat, dalam satu ayat pendek.','Simpan 1,000 untuk percutian keluarga.'],
+['end','Apakah hasil akhirnya?','Terangkan apa yang anda akan nampak pada hari ia siap. Guna nombor kalau boleh.','Ada 1,000 dalam akaun berasingan, dan saya tiada hutang baharu.'],
+['believe','Kenapa anda percaya anda akan berjaya?','Fikirkan sesuatu yang anda ada, tahu, atau pernah buat.','Tahun lepas saya simpan 500, dan gaji saya masuk setiap bulan.'],
+['why','Kenapa anda mahukannya?','Tulis sebab yang sebenar. Ia akan beri semangat pada hari yang susah.','Saya mahu masa bersama anak-anak tanpa meminjam duit.'],
+['how','Bagaimana anda akan mencapainya?','Pecahkan kepada langkah kecil. Letak yang paling mudah dahulu.','Buka akaun berasingan. Masukkan 50 setiap Jumaat.'],
+['date','Bila anda mahu mencapainya?','Pilih satu tarikh. Tanpa tarikh, ia hanya angan-angan.','Dua puluh minggu dari hari ini.'],
+['stop','Apa yang menghalang anda?','Senaraikan setiap halangan, kemudian tulis apa yang anda akan buat.','Saya selalu pesan makanan. Saya akan masak di rumah tiga hari seminggu.'],
+['ifnot','Bagaimana jika anda tidak mencapainya?','Jujur dengan diri. Apa kesannya? Apa yang anda akan buat?','Kalau dapat 700 sahaja, kami bercuti lebih pendek.']],
+prob:[
+['what','Apakah masalahnya?','Terangkan satu masalah, dalam satu ayat pendek. Tulis apa yang tidak kena, bukan siapa yang salah.','Saya lewat ke tempat kerja dua atau tiga kali seminggu.'],
+['end','Bagaimana keadaannya bila sudah selesai?','Terangkan hari masalah itu hilang. Guna nombor kalau boleh.','Saya sampai sepuluh minit awal, setiap hari selama sebulan.'],
+['believe','Apa yang anda tahu dengan pasti?','Tulis fakta sahaja. Bila ia berlaku? Di mana? Berapa kerap? Bila ia tidak berlaku?','Ia berlaku pada hari Isnin dan hari hujan. Saya tidak pernah lewat kalau keluar sebelum pukul 7.'],
+['why','Kenapa ia berlaku?','Tanya \u201ckenapa?\u201d berulang kali sehingga jumpa punca sebenar.','Saya keluar lewat, sebab mencari barang, sebab saya berkemas pada waktu pagi.'],
+['how','Apa yang anda akan buat untuk membaikinya?','Tuju langkah anda kepada punca. Letak yang paling mudah dahulu.','Kemas beg pada waktu malam. Kunci jam pukul 6.15.'],
+['date','Bila ia patut selesai?','Pilih tarikh untuk semak sama ada ia betul-betul hilang.','Sebulan dari hari ini.'],
+['stop','Apa yang boleh menghalang?','Senaraikan setiap halangan, kemudian tulis apa yang anda akan buat.','Saya mungkin lupa berkemas. Saya akan letak beg di tepi katil.'],
+['ifnot','Bagaimana jika cara ini tidak berjaya?','Tulis apa jadi jika tiada perubahan, dan apa yang anda akan cuba selepas itu.','Saya akan minta ketua benarkan saya mula dan balik setengah jam lewat.']],
+dec:[
+['what','Apa yang anda perlu putuskan?','Tulis sebagai satu soalan.','Patutkah saya baiki kereta lama, beli kereta terpakai, atau naik tren?'],
+['why','Kenapa keputusan ini penting?','Apa jadi jika anda salah pilih, atau tidak memilih langsung?','Saya perlu sampai ke tempat kerja dengan selamat, dan duit simpanan habis untuk baiki kereta.'],
+['crit','Apa yang paling penting bagi anda?','Senaraikan apa yang pilihan yang baik mesti beri. Tanda yang sangat penting.','Kos rendah. Selamat. Mudah setiap hari.'],
+['opts','Apakah pilihan anda?','Senaraikan sekurang-kurangnya dua. Tidak buat apa-apa juga satu pilihan.','Baiki kereta. Beli kereta terpakai. Naik tren.'],
+['rate','Sejauh mana baiknya setiap pilihan?','Nilai setiap pilihan bagi setiap perkara yang penting kepada anda.','Naik tren: kos baik, selamat baik, mudah sederhana.'],
+['pick','Yang mana satu anda pilih?','Tengok matanya, dan dengar juga hati anda. Kemudian tekan satu.','Naik tren.'],
+['stop','Apa yang boleh jadi masalah dengan pilihan ini?','Senaraikan setiap satu, kemudian tulis apa yang anda akan buat.','Tren mungkin lewat. Saya akan naik tren yang lebih awal.'],
+['how','Apa yang anda akan buat dahulu, dan bila?','Keputusan hanya jadi nyata bila anda bertindak.','Beli tiket bulanan Jumaat ini.']]}};
+// written ideas; "a|b" is an obstacle with its answer
+const I={en:{goal:{what:['Save a set amount each month','Walk for 20 minutes, five days a week','Learn one new skill for work','Finish a project I started','Spend more time with my family'],
+end:['I can show the finished work to someone','I have done it every week for three months','I have the full amount, with no new debt'],
+believe:['I have done something like this before','I know someone who can help me','I have a little time every day','I have finished harder things than this'],
+why:['I want to feel proud of myself','I want my family to have an easier life','I am tired of putting it off','I want more choices in the future'],
+how:['Write down where I am today','Do the smallest part first, for ten minutes','Choose a fixed day and time each week','Tell one person about my goal','Check my progress every Sunday'],
+stop:['I do not have enough time|do ten minutes a day instead of waiting for a free day','I lose interest after a few weeks|ask a friend to check on me every Sunday','I do not know how to start|ask someone who has done it','Money is tight|start with the part that costs nothing'],
+ifnot:['I will keep what I have reached and set a new date','I will make the goal smaller and try again','I will ask someone what I missed']},
+prob:{what:['I never have enough time','My money runs out before the end of the month','Something at home keeps breaking','A task at work is always late','Someone close to me and I keep arguing'],
+end:['It has not happened for one full month','It happens once a month, not every week','I no longer worry about it at night'],
+believe:['It started when something changed','It happens at the same time of day','It happens in one place but not in others','It does not happen when someone helps'],
+why:['Because nobody is clearly in charge of it','Because I only act when it is urgent','Because we never talked about it openly','Because one step is missing or done too late'],
+how:['Write down each time it happens for one week','Remove one cause, then watch what changes','Talk to the person involved, calmly','Ask someone who has solved the same thing','Agree on who does what'],
+stop:['Other people may not agree|listen first, then ask for one small change','I may go back to old habits|put a reminder where I can see it','It may cost too much|try the cheapest fix first','I may have the wrong cause|test one cause at a time'],
+ifnot:['I will go back and look for another cause','I will ask for expert help','I will find a way to live with a smaller version of it']},
+dec:{what:['Should I stay in my job or look for another?','Should we move house or stay?','Should I repair it or buy a new one?','Should I say yes to this offer?'],
+why:['It affects my family, not only me','It is hard to undo later','Waiting is costing me money','I keep thinking about it'],
+crit:['Low cost','Safe','Easy to undo later','Good for my family','Gives me peace of mind','Saves time'],
+opts:['Do nothing for now','Try it in a small way first','Ask for more time','Mix two of the choices','Ask someone to share the cost or work'],
+stop:['It may cost more than I think|set a limit before I start','I may regret it|choose a date to look at it again','Someone may be unhappy|explain my reasons to them early','I may be missing a fact|check it before I commit'],
+how:['Tell the people it affects','Check the one fact I am not sure about','Make the first call or booking','Choose a date to look back at this decision']}},
+ms:{goal:{what:['Simpan jumlah tetap setiap bulan','Berjalan 20 minit, lima hari seminggu','Belajar satu kemahiran baharu','Siapkan projek yang tertangguh','Lebih masa bersama keluarga'],
+end:['Saya boleh tunjuk hasil yang siap kepada orang lain','Saya sudah buat setiap minggu selama tiga bulan','Jumlahnya cukup, tanpa hutang baharu'],
+believe:['Saya pernah buat perkara seperti ini','Saya kenal orang yang boleh membantu','Saya ada sedikit masa setiap hari','Saya pernah siapkan perkara yang lebih susah'],
+why:['Saya mahu bangga dengan diri sendiri','Saya mahu hidup keluarga lebih senang','Saya penat bertangguh','Saya mahu lebih banyak pilihan nanti'],
+how:['Tulis di mana saya berada hari ini','Buat bahagian paling kecil dahulu, sepuluh minit','Pilih hari dan masa tetap setiap minggu','Beritahu seorang tentang matlamat saya','Semak kemajuan setiap Ahad'],
+stop:['Saya tidak cukup masa|buat sepuluh minit sehari, tidak tunggu hari lapang','Saya hilang minat selepas beberapa minggu|minta kawan tanya khabar setiap Ahad','Saya tidak tahu hendak mula|tanya orang yang pernah buat','Duit tidak cukup|mula dengan bahagian yang percuma'],
+ifnot:['Saya simpan apa yang sudah dicapai dan tetapkan tarikh baharu','Saya kecilkan matlamat dan cuba lagi','Saya tanya seseorang apa yang saya terlepas']},
+prob:{what:['Saya sentiasa tidak cukup masa','Duit habis sebelum hujung bulan','Barang di rumah asyik rosak','Satu tugas di tempat kerja selalu lewat','Saya dan orang yang rapat asyik bertengkar'],
+end:['Ia tidak berlaku selama sebulan penuh','Ia berlaku sebulan sekali, bukan setiap minggu','Saya tidak lagi risau pada waktu malam'],
+believe:['Ia bermula bila ada sesuatu yang berubah','Ia berlaku pada waktu yang sama','Ia berlaku di satu tempat sahaja','Ia tidak berlaku bila ada orang membantu'],
+why:['Kerana tiada siapa yang bertanggungjawab','Kerana saya hanya bertindak bila sudah terdesak','Kerana kami tidak pernah berbincang','Kerana ada langkah yang tertinggal atau lewat'],
+how:['Catat setiap kali ia berlaku selama seminggu','Buang satu punca, kemudian tengok apa berubah','Berbincang dengan orang berkenaan, dengan tenang','Tanya orang yang pernah menyelesaikannya','Tetapkan siapa buat apa'],
+stop:['Orang lain mungkin tidak setuju|dengar dahulu, kemudian minta satu perubahan kecil','Saya mungkin kembali kepada tabiat lama|letak peringatan di tempat yang saya nampak','Kosnya mungkin tinggi|cuba cara paling murah dahulu','Puncanya mungkin salah|uji satu punca pada satu masa'],
+ifnot:['Saya akan cari punca yang lain','Saya akan minta bantuan pakar','Saya akan cari jalan supaya masalah itu jadi lebih kecil']},
+dec:{what:['Patutkah saya kekal kerja atau cari yang lain?','Patutkah kami pindah atau kekal?','Patutkah saya baiki atau beli baharu?','Patutkah saya terima tawaran ini?'],
+why:['Ia memberi kesan kepada keluarga, bukan saya sahaja','Ia susah diubah kemudian','Menunggu membuat saya rugi duit','Saya asyik memikirkannya'],
+crit:['Kos rendah','Selamat','Mudah diubah kemudian','Baik untuk keluarga','Hati tenang','Jimat masa'],
+opts:['Tidak buat apa-apa dahulu','Cuba secara kecil dahulu','Minta lebih masa','Gabungkan dua pilihan','Minta orang kongsi kos atau kerja'],
+stop:['Kosnya mungkin lebih daripada jangkaan|tetapkan had sebelum mula','Saya mungkin menyesal|pilih tarikh untuk menilai semula','Ada orang mungkin tidak gembira|terangkan sebab saya dari awal','Saya mungkin terlepas satu fakta|semak dahulu sebelum setuju'],
+how:['Beritahu orang yang terlibat','Semak satu fakta yang saya belum pasti','Buat panggilan atau tempahan pertama','Pilih tarikh untuk menilai semula keputusan ini']}}};
+const W={en:{goal:[['Slow and steady',['Choose the smallest version of the goal','Do ten minutes of it every day','Mark each day on a calendar','Do a little more each month'],'Easy to keep up.','It takes patience.'],
+['With other people',['List three people who could help','Ask one of them this week','Agree on a day to meet or call','Show them your progress every week'],'You are less likely to give up.','You must be willing to ask.'],
+['One strong push',['Clear one weekend or one week','Put everything else on hold','Finish the hardest part first','Rest, then finish the small parts'],'You see results quickly.','It is tiring, and hard with a busy home.']],
+prob:[['Fix the cause',['Write down each time it happens','Look for what is the same each time','Change that one thing','Check again after two weeks'],'The problem is less likely to come back.','It takes longer to start.'],
+['Stop the harm first',['Do one thing today that makes it less bad','Tell the people it affects','Set a date to look for the real cause','Fix the cause on that date'],'Quick relief.','It may return if you stop here.'],
+['Solve it together',['Invite the people involved to talk','Let each person say what they see','Agree on one change to try','Meet again to see if it worked'],'Everyone supports the answer.','It needs calm and time.']]},
+ms:{goal:[['Perlahan tetapi tetap',['Pilih bentuk matlamat yang paling kecil','Buat sepuluh minit setiap hari','Tanda setiap hari di kalendar','Tambah sedikit setiap bulan'],'Mudah diteruskan.','Perlukan kesabaran.'],
+['Bersama orang lain',['Senaraikan tiga orang yang boleh membantu','Tanya seorang daripadanya minggu ini','Tetapkan hari untuk berjumpa atau bertelefon','Tunjuk kemajuan anda setiap minggu'],'Anda kurang mudah berputus asa.','Anda perlu berani meminta.'],
+['Satu usaha besar',['Kosongkan satu hujung minggu atau satu minggu','Tangguhkan perkara lain','Siapkan bahagian paling susah dahulu','Rehat, kemudian siapkan yang kecil'],'Cepat nampak hasil.','Memenatkan, dan susah jika rumah sibuk.']],
+prob:[['Baiki puncanya',['Catat setiap kali ia berlaku','Cari apa yang sama setiap kali','Ubah satu perkara itu','Semak semula selepas dua minggu'],'Masalah kurang mungkin berulang.','Lambat sedikit untuk bermula.'],
+['Kurangkan kesannya dahulu',['Buat satu perkara hari ini supaya ia kurang teruk','Beritahu orang yang terkesan','Tetapkan tarikh untuk mencari punca sebenar','Baiki punca pada tarikh itu'],'Cepat lega.','Boleh berulang jika berhenti di sini.'],
+['Selesaikan bersama',['Ajak orang yang terlibat berbincang','Biar setiap orang cerita apa yang dilihat','Setuju untuk cuba satu perubahan','Jumpa lagi untuk tengok hasilnya'],'Semua orang menyokong jawapannya.','Perlukan ketenangan dan masa.']]}};
+const LISTS={how:()=>({t:'',d:false}),stop:()=>({t:'',f:''}),crit:()=>({id:rid(),t:'',w:false}),opts:()=>({id:rid(),t:'',r:{}})};
+const rid=()=>Math.random().toString(36).slice(2,9),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},daysTo=s=>Math.round((pd(s)-pd(iso(new Date())))/864e5);
+let G={},lang='en',canSave=true,S={v:'home',id:null,n:0};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');G=o.g||{};lang=o.l==='ms'?'ms':'en'}catch{canSave=false}
+const t=k=>T[lang][k],qs=g=>Q[lang][g.m];
+function local(){try{localStorage.setItem(KEY,JSON.stringify({g:G,l:lang}));canSave=true}catch{canSave=false}}
+function save(g){g.u=Date.now();G[g.id]=g;local()}
+const blank=m=>({id:'p'+Date.now().toString(36)+rid(),m,u:Date.now(),what:'',end:'',believe:'',conf:7,why:'',how:[LISTS.how()],date:'',stop:[LISTS.stop()],crit:[LISTS.crit()],opts:[LISTS.opts(),LISTS.opts()],pick:'',ifnot:'',won:false});
+const split=s=>s.split('. ').map(x=>x.replace(/\.$/,''));
+function example(m){const q=Q[lang][m],e=k=>(q.find(x=>x[0]===k)||[])[3]||'',g=blank(m);g.id='ex-'+m;g.ex=1;['what','end','believe','why','ifnot'].forEach(k=>g[k]=e(k));g.conf=8;
+g.how=split(e('how')).map((t,i)=>({t,d:m!=='dec'&&!i}));g.date=plus(m==='goal'?140:m==='prob'?30:7);const s=split(e('stop'));g.stop=[{t:s[0],f:s[1].replace(/^(I will|Saya akan) /,'')}];
+if(m==='dec'){g.crit=split(e('crit')).map((t,i)=>({id:'c'+i,t,w:i<2}));const R=[[0,1,2],[0,1,2],[2,2,1]];g.opts=split(e('opts')).map((t,i)=>({id:'o'+i,t,r:{c0:R[i][0],c1:R[i][1],c2:R[i][2]}}));g.pick='o2'}return g}
+const cur=()=>S.id?.startsWith('ex-')?example(S.id.slice(3)):G[S.id],fl=(g,k)=>g[k].filter(x=>x.t.trim());
+const scores=g=>{const c=fl(g,'crit'),max=c.reduce((a,x)=>a+(x.w?4:2),0);let miss=false;const l=fl(g,'opts').map(o=>{let p=0;c.forEach(x=>{const r=o.r[x.id];if(r==null)miss=true;else p+=r*(x.w?2:1)});return{o,p}}).sort((a,b)=>b.p-a.p);return{l,max,miss,tie:!miss&&l.length>1&&l[0].p===l[1].p}};
+const canRate=g=>fl(g,'crit').length>0&&fl(g,'opts').length>1,picked=g=>fl(g,'opts').find(o=>o.id===g.pick);
+const has=(g,k)=>k==='rate'?canRate(g)&&!scores(g).miss:k==='pick'?!!picked(g):LISTS[k]?fl(g,k).length>0:!!String(g[k]||'').trim();
+const fmt=s=>pd(s).toLocaleDateString(lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+function road(){const p=$('rp'),L=p.getTotalLength(),g=S.v==='q'?cur():null,pt=i=>p.getPointAtLength(L*(.02+i*.955/7));
+$('stops').innerHTML=Q[lang][g?g.m:'goal'].map((q,i)=>{const c=pt(i),d=!g||has(g,q[0]),on=g&&i===S.n;return`<g ${g?`role="button" tabindex="0" data-go="${i}" aria-label="${i+1}. ${esc(q[1])}"`:'aria-hidden="true"'} transform="translate(${c.x} ${c.y})"><circle r="21" fill="transparent"/><circle r="13.5" fill="${on?'#c4231d':d?'#fff':'#6b6549'}" stroke="#14130d" stroke-width="2"/><text y="5" fill="${on||!d?'#fff':'#14130d'}">${i+1}</text></g>`}).join('');
+const c=pt(g?S.n:0);$('me').setAttribute('transform',`translate(${c.x} ${c.y})`);$('me').style.display=g?'':'none'}
+function render(top){if(S.v!=='home'&&!cur())S={v:'home',id:null,n:0};document.documentElement.lang=lang;$('lang').textContent=t('other');$('t1').textContent=t('h');$('t2').textContent=t('p');$('lead').hidden=S.v!=='home';$('road').style.display=S.v==='plan'?'none':'';
+$('app').innerHTML=S.v==='home'?home():S.v==='q'?quest():plan();road();if(top)scrollTo(0,0)}
+const when=g=>{const n=daysTo(g.date);return n>0?n+' '+t('left'):n<0?-n+' '+t('over'):t('today')};
+function card(g){const a=fl(g,'how'),d=a.filter(x=>x.d).length;return`<button class="card" type="button" data-open="${esc(g.id)}"><span class="soft">${t(g.m)}</span><b>${esc(g.what||'\u2026')}</b>${g.ex?'':`<span class="soft">${g.won?t('won'):esc([g.date?when(g):'',a.length?d+'/'+a.length+' '+t('done'):''].filter(Boolean).join(' \u00b7 '))}</span><span class="prog"><i style="width:${g.won?100:a.length?d/a.length*100:0}%"></i></span>`}</button>`}
+function home(){const l=Object.values(G).sort((a,b)=>(a.won?1:0)-(b.won?1:0)||b.u-a.u);
+return`<h2>${t('what')}</h2>${['goal','prob','dec'].map(m=>`<button class="card go" type="button" data-new="${m}"><b>${t(m)}</b><span>${t(m+'p')}</span></button>`).join('')}
+${l.length?`<h2 style="margin-top:34px">${t('mine')}</h2>${l.map(card).join('')}`:''}<h2 style="margin-top:34px">${t('exs')}</h2>${['goal','prob','dec'].map(m=>card(example(m))).join('')}
+<div class="row"><button type="button" id="inst" ${ask?'':'hidden'}>${t('inst')}</button></div><p class="soft" style="margin-top:22px">${canSave?t('saved'):t('nosave')}</p>`}
+const dateBox=(g,q)=>`<input id="dt" type="date" data-k="date" value="${esc(g.date)}" aria-label="${esc(q)}"><div class="row">${[7,30,90,180].map(n=>`<button type="button" data-plus="${n}">${t('q'+n)}</button>`).join('')}</div><p class="err" id="past" ${g.date&&daysTo(g.date)<0?'':'hidden'}>${t('past')}</p>`;
+const bar=(p,m)=>`<span class="prog"><i style="width:${m?p/m*100:0}%"></i></span>`;
+function field(g,k,q){
+if(LISTS[k])return g[k].map((x,i)=>`<div class="item"><div><input id="${k}${i}" data-l="${k}" data-i="${i}" data-f="t" value="${esc(x.t)}" aria-label="${esc(q)} ${i+1}" placeholder="${i+1}.">${k==='stop'?`<input data-l="stop" data-i="${i}" data-f="f" value="${esc(x.f)}" aria-label="${t('fix')} ${i+1}" placeholder="${t('fix')}">`:k==='crit'?`<label class="chk"><input type="checkbox" data-l="crit" data-i="${i}" data-f="w" ${x.w?'checked':''}>${t('big')}</label>`:''}</div><button type="button" data-rm="${k}" data-i="${i}" aria-label="${t('rm')} ${i+1}">\u00d7</button></div>`).join('')+(k==='how'&&g.m==='dec'?`<h3 style="margin:22px 0 8px">${t('by')}</h3>${dateBox(g,t('by'))}`:'');
+if(k==='date')return dateBox(g,q);
+if(k==='rate'||k==='pick'){if(!canRate(g))return`<p class="err">${t('norate')}</p>`;
+if(k==='rate')return fl(g,'opts').map(o=>`<div class="way"><h3>${esc(o.t)}</h3>${fl(g,'crit').map(c=>`<p style="margin-top:12px">${esc(c.t)}</p><div class="rate" role="group" aria-label="${esc(o.t+': '+c.t)}">${[0,1,2].map(r=>`<button type="button" data-o="${o.id}" data-c="${c.id}" data-r="${r}" aria-pressed="${o.r[c.id]===r}">${t('r'+r)}</button>`).join('')}</div>`).join('')}</div>`).join('');
+const s=scores(g);return s.l.map((x,i)=>`<button class="card" type="button" data-pick="${x.o.id}" aria-pressed="${g.pick===x.o.id}"><b>${esc(x.o.t)}</b><span class="soft">${x.p} / ${s.max} ${t('pts')}${!i&&!s.miss&&!s.tie?' \u00b7 '+t('lead'):''}</span>${bar(x.p,s.max)}</button>`).join('')+`<p class="soft" style="margin-top:14px">${s.miss?t('left2')+' ':''}${s.tie?t('tie')+' ':''}${t('yours')}</p>`}
+return(k==='what'?`<input id="a" data-k="what" maxlength="160" value="${esc(g.what)}" aria-label="${esc(q)}">`:`<textarea id="a" data-k="${k}" aria-label="${esc(q)}">${esc(g[k])}</textarea>`)+(k==='believe'&&g.m==='goal'?`<label style="display:block;margin-top:16px"><b>${t('conf')} <span id="cv">${+g.conf}</span></b><input type="range" min="1" max="10" value="${+g.conf}" data-k="conf"></label><p class="soft" id="cm">${g.conf<7?t('lowc'):t('okc')}</p>`:'')}
+function quest(){const g=cur(),[k,q,h,e]=qs(g)[S.n],id=I[lang][g.m][k];
+return`<p class="soft">${t(g.m)} \u00b7 ${t('of')} ${S.n+1} / 8</p><h2>${esc(q)}</h2><p style="margin-top:8px">${esc(h)}</p><p class="eg"><b>${t('eg')}:</b> ${esc(e)}</p>${field(g,k,q)}
+<div class="row">${LISTS[k]?`<button type="button" data-add="${k}">${t('add')}</button>`:''}${id?`<button type="button" id="sug" aria-expanded="${!!S.ideas}">${S.ideas?t('hide'):t('sug')}</button>`:''}</div>
+${id&&S.ideas?`<p class="soft" style="margin-top:14px">${t('use')}</p>${S.old?`<button type="button" id="undo1" style="margin-top:10px">${t('undo1')}</button>`:''}${id.map((x,i)=>{const[a,b]=x.split('|');return LISTS[k]?g[k].some(y=>y.t===a)?'':idea(i,a,b):String(g[k]).includes(a)?'':idea(i,a)}).join('')}`:''}
+<p class="err" id="need" role="alert" hidden>${t('need')}</p><div class="row sp"><button type="button" id="bk">${S.n?t('back'):t('home')}</button><button class="go" type="button" id="nx">${S.n<7?t('next'):t('finish')}</button></div>`}
+const idea=(i,a,b)=>`<button class="card" type="button" data-idea="${i}"><span>${esc(a)}${b?`<br><span class="soft">${t('then')} ${esc(b)}</span>`:''}</span></button>`;
+function checks(g){const o=[],c=k=>o.push(t('c_'+k)),m=g.m;if(m==='prob'&&!has(g,'why'))c('cause');if(m!=='dec'&&!/\d/.test(g.end))c('num');if(m==='dec'){if(canRate(g)&&scores(g).miss)c('rate');if(!picked(g))c('pick')}
+if(!g.date)c('date');else if(daysTo(g.date)<0)c('past');if(m==='goal'&&g.conf<7)c('conf');if(m!=='dec'&&fl(g,'how').length<2)c('steps');if(!has(g,'stop'))c('stop');else if(fl(g,'stop').some(x=>!x.f.trim()))c('fix');return o}
+function plan(){const g=cur(),a=fl(g,'how'),d=a.filter(x=>x.d).length,nx=a.find(x=>!x.d),x=g.ex,ql=qs(g),pk=g.m==='dec'&&picked(g),ch=checks(g);
+const body=k=>{if(!has(g,k)&&k!=='rate')return'';if(k==='how')return g.how.map((s,i)=>s.t.trim()?`<label class="tick"><input type="checkbox" data-tick="${i}" ${s.d?'checked':''} ${x?'disabled':''}><span>${esc(s.t)}</span></label>`:'').join('')+(g.m==='dec'&&g.date?`<p>${t('by')} ${fmt(g.date)}</p>`:'')+(g.old?`<div class="row"><span role="status">${t('usedit')}</span><button type="button" id="undo">${t('undo')}</button></div>`:'');
+if(k==='date')return`<p>${fmt(g.date)}</p>`;if(k==='stop')return fl(g,'stop').map(s=>`<p style="margin-top:10px"><b>${t('iff')}:</b> ${esc(s.t)}${s.f?`<br><b>${t('then')}:</b> ${esc(s.f)}`:''}</p>`).join('');
+if(k==='crit')return`<ul>${fl(g,'crit').map(c=>`<li>${esc(c.t)}${c.w?` <b>(${t('big').toLowerCase()})</b>`:''}</li>`).join('')}</ul>`;
+if(k==='rate'){if(!canRate(g))return'';const s=scores(g);return s.l.map(y=>`<p style="margin:10px 0 4px">${esc(y.o.t)}: ${y.p} / ${s.max} ${t('pts')}</p>${bar(y.p,s.max).replace(/span/g,'div')}`).join('')+(s.miss?`<p class="soft">${t('left2')}</p>`:'')}
+return`<p>${esc(g[k])}</p>`};
+const order={goal:['how','end','date','why','believe','stop','ifnot'],prob:['why','how','end','date','believe','stop','ifnot'],dec:['how','rate','crit','why','stop']}[g.m];
+const sec=k=>{const i=ql.findIndex(q=>q[0]===k),b=body(k);return`<div class="sec"><h3>${esc(ql[i][1])}</h3>${b||`<p class="soft">${t('empty')}</p>`+(x?'':`<button class="txt" type="button" data-step="${i}">${t('ans')}</button>`)}</div>`};
+const ways=W[lang][g.m];
+return`<button class="txt" type="button" id="hm">${t('home')}</button><p class="soft">${t(g.m)}${x?' \u00b7 '+t('eg'):''}</p><h1 style="margin-top:6px">${esc(g.what)}</h1>
+<div class="nums">${g.date&&!g.won?`<div><b>${Math.abs(daysTo(g.date))}</b>${daysTo(g.date)>0?t('left'):daysTo(g.date)<0?t('over'):t('today')}</div>`:''}<div><b>${d}/${a.length}</b>${t('done')}</div>${g.m==='goal'?`<div><b>${+g.conf}/10</b>${t('sure')}</div>`:''}</div>
+${g.m==='dec'?`<div class="next">${t('chosen')}<b>${pk?esc(pk.t):t('nopick')}</b></div>`:''}
+<div class="next">${g.won?`<b>${t('won')}</b>`:nx?`${t('nexts')}<b>${esc(nx.t)}</b>`:`<b>${a.length?t('alld'):t('nostep')}</b>`}</div>
+${order.map(sec).join('')}
+${x?`<div class="row"><button class="go" type="button" data-new="${g.m}">${t(g.m)}</button></div>`:`<div class="sec"><h3>${t('chk')}</h3>${ch.length?`<ul>${ch.map(c=>`<li>${c}</li>`).join('')}</ul>`:`<p>${t('good')}</p>`}</div>
+${ways?`<div class="sec"><button type="button" id="alt" aria-expanded="${!!S.alt}">${S.alt?t('althide'):t('alt')}</button>${S.alt?`<h3 style="margin-top:18px">${t('alth')}</h3><p>${t('altp')}</p>${ways.map((w,i)=>`<div class="way"><h3>${w[0]}</h3><ul>${w[1].map(s=>`<li>${s}</li>`).join('')}</ul><p style="margin-top:10px"><b>${t('plus')}:</b> ${w[2]}</p><p><b>${t('hard')}:</b> ${w[3]}</p><div class="row" style="margin-top:12px"><button type="button" data-way="${i}">${t('useit')}</button></div></div>`).join('')}`:''}</div>`:''}
+<div class="sec"><div class="row" style="margin-top:0"><button class="go" type="button" id="won">${g.won?t('ungot'):t('got')}</button><button type="button" data-step="0">${t('edit')}</button><button type="button" id="cp">${t('copy')}</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text(g))}">${t('wa')}</a></div></div>
+<div class="pro"><h3>${t('ses')}</h3><p style="margin:6px 0 14px">${t('sesp')}</p><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(t('sesm')+g.what)}">${t('sesb')}</a></div>
+<p class="soft" style="margin-top:18px">${t('care')}</p><div class="row" id="dz"><button class="txt" type="button" id="del" style="color:var(--r)">${t('del')}</button></div>`}`}
+function text(g){const o=['*'+g.what+'*',''];qs(g).slice(1).forEach(([k,q])=>{if(!has(g,k)&&!(k==='rate'&&canRate(g)))return;let v;if(k==='how')v=fl(g,k).map(s=>(s.d?'\u2713 ':'- ')+s.t).join('\n')+(g.m==='dec'&&g.date?'\n'+t('by')+' '+fmt(g.date):'');else if(k==='stop')v=fl(g,k).map(s=>'- '+s.t+(s.f?' \u2192 '+s.f:'')).join('\n');else if(k==='crit')v=fl(g,k).map(s=>'- '+s.t+(s.w?' ('+t('big').toLowerCase()+')':'')).join('\n');else if(k==='opts')v=fl(g,k).map(s=>'- '+s.t).join('\n');else if(k==='rate'){const s=scores(g);v=s.l.map(y=>y.o.t+': '+y.p+'/'+s.max).join('\n')}else if(k==='pick')v=picked(g).t;else if(k==='date')v=fmt(g.date);else v=g[k];o.push('*'+q+'*',v,'')});return o.join('\n').trim()}
+const go=n=>{if(n>0&&!cur().what.trim()){$('need').hidden=false;$('a')?.focus();return}S.n=n;S.ideas=false;S.old=null;render(1)};
+const leave=()=>{const g=G[S.id];if(g&&S.v==='q'&&!g.what.trim()){delete G[g.id];local()}S={v:'home',id:null,n:0};render(1)};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-go]');if(s)return go(+s.dataset.go);const b=e.target.closest('button');if(!b)return;const d=b.dataset,g=S.id?cur():null,k=g&&S.v==='q'?qs(g)[S.n][0]:'';
+if(b.id==='lang'){lang=lang==='en'?'ms':'en';local();render()}else if(b.id==='name'||b.id==='hm')leave();else if(b.id==='inst'){ask?.prompt();ask=null;b.hidden=true}
+else if(d.new){const n=blank(d.new);G[n.id]=n;S={v:'q',id:n.id,n:0};render(1);$('a').focus({preventScroll:true})}
+else if(d.open){S={v:'plan',id:d.open,n:0};render(1)}else if(d.step){S={v:'q',id:S.id,n:+d.step};render(1)}
+else if(b.id==='bk')S.n?go(S.n-1):leave();else if(b.id==='nx'){if(S.n<7)go(S.n+1);else if(g.what.trim()){S={v:'plan',id:g.id,n:0};render(1)}else{S.n=0;render(1);$('need').hidden=false}}
+else if(d.add){g[d.add].push(LISTS[d.add]());save(g);render();$(d.add+(g[d.add].length-1)).focus()}
+else if(d.rm){g[d.rm].splice(+d.i,1);if(!g[d.rm].length)g[d.rm].push(LISTS[d.rm]());save(g);render()}
+else if(d.plus){g.date=plus(+d.plus);save(g);render()}
+else if(d.r){g.opts.find(o=>o.id===d.o).r[d.c]=+d.r;save(g);b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));road()}
+else if(d.pick){g.pick=d.pick;save(g);render()}
+else if(b.id==='sug'){S.ideas=!S.ideas;S.old=null;render()}
+else if(d.idea){const[a,f]=I[lang][g.m][k][+d.idea].split('|');S.old=JSON.stringify(g[k]);if(LISTS[k]){const v=Object.assign(LISTS[k](),{t:a},f?{f}:{}),i=g[k].findIndex(y=>!y.t.trim());i<0?g[k].push(v):g[k][i]=v}else g[k]=k==='what'||!g[k].trim()?a:g[k].trim()+'\n'+a;save(g);render()}
+else if(b.id==='undo1'){g[k]=JSON.parse(S.old);S.old=null;save(g);render()}
+else if(b.id==='alt'){S.alt=!S.alt;render()}else if(d.way){if(!g.old)g.old=g.how;g.how=W[lang][g.m][+d.way][1].map(t=>({t,d:false}));S.alt=false;save(g);render(1)}
+else if(b.id==='undo'){g.how=g.old;g.old=null;save(g);render()}
+else if(b.id==='won'){g.won=!g.won;save(g);render(1)}
+else if(b.id==='cp'){const ok=k=>{b.textContent=t(k);setTimeout(()=>{if(b.isConnected)b.textContent=t('copy')},2500)};try{navigator.clipboard.writeText(text(g)).then(()=>ok('copied'),()=>ok('nocopy'))}catch{ok('nocopy')}}
+else if(b.id==='del')$('dz').innerHTML=`<b>${t('delq')}</b><button type="button" id="dy">${t('yes')}</button><button type="button" id="dn">${t('no')}</button>`;
+else if(b.id==='dn')render();else if(b.id==='dy'){delete G[g.id];local();S={v:'home',id:null,n:0};render(1)}});
+document.addEventListener('keydown',e=>{const s=e.target.closest?.('[data-go]');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+s.dataset.go)}else if(e.key==='Enter'&&e.target.dataset?.k==='what')$('nx').click()});
+document.addEventListener('input',e=>{const d=e.target.dataset,g=S.id&&cur();if(!g||g.ex)return;if(d.k){g[d.k]=d.k==='conf'?+e.target.value:e.target.value;if(d.k==='conf'){$('cv').textContent=g.conf;$('cm').textContent=g.conf<7?t('lowc'):t('okc')}if(d.k==='date')$('past').hidden=!(g.date&&daysTo(g.date)<0);if(d.k==='what')$('need').hidden=true}
+else if(d.l)g[d.l][+d.i][d.f]=e.target.type==='checkbox'?e.target.checked:e.target.value;else if(d.tick)g.how[+d.tick].d=e.target.checked;else return;save(g);d.tick?render():road()});
+var ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('inst'))$('inst').hidden=false});
+if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('WayForward-sw.js',{scope:'./WayForward'}).catch(()=>{});
+render();
+}
+</script></body></html>
